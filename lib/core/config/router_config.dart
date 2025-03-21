@@ -1,47 +1,82 @@
-
-
-import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
-import 'package:transplusconnect/screens/Role_Choosig/choose_role.dart';
+import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/screens/auth/login_screen.dart';
+import 'package:transplusconnect/screens/auth/mail_verification_screen.dart';
+import 'package:transplusconnect/screens/auth/mail_verification_sucessfull_screen.dart';
+import 'package:transplusconnect/screens/auth/register_screen.dart';
+import 'package:transplusconnect/screens/auth/reset-password/forget_password_screen.dart';
+import 'package:transplusconnect/screens/auth/reset-password/reset_password_screen.dart';
+import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
 
 import '../../screens/home/home_screen.dart';
-import '../utils/app_constants.dart';
 
 final myGoRouter = GoRouter(
-    debugLogDiagnostics: true,
-    initialLocation: "/splash-screen",
-    //navigatorKey: _rootNavigatorKey,
-    routes: [
-      ShellRoute(
-        //navigatorKey: _shellNavigatorKey,
-          builder: (context, state, child) {
-            return child;
-          },
-          routes: [
-            GoRoute(
-              path: '/',
-              builder: (context, state) => const HomeScreen(),
-              routes: []),
-                // add post
+  debugLogDiagnostics: true,
+  initialLocation: "/splash-screen",
+  //navigatorKey: _rootNavigatorKey,
+  routes: [
+    ShellRoute(
+      //navigatorKey: _shellNavigatorKey,
+      builder: (context, state, child) {
+        return child;
+      },
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => const HomeScreen(),
+          routes: [],
+        ),
+        // add post
 
-      /*GoRoute(
+        /*GoRoute(
         path: '/login',
         builder: (context, state) => const LoginRegisterScreen(),
       ),*/
-    GoRoute(
-        path: '/splash-screen',
-        builder: (context, state) => const SplashScreen(),
-      ),
-    GoRoute(
-              path: '/choose-role',
-              builder: (context, state) => const ChooseRoleScreen(),
+        GoRoute(
+          path: '/splash-screen',
+          builder: (context, state) => const SplashScreen(),
+        ),
+        GoRoute(
+          path: '/choose-role',
+          builder: (context, state) => const ChooseRoleScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.onBoarding,
+          builder: (context, state) => OnboardingScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.register,
+          builder: (context, state) => RegisterScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.mailVerification,
+          builder:
+              (context, state) => MailVerificationScreen(
+                isPasswordForget: (state.extra as bool? ?? false),
+              ),
+        ),
+        GoRoute(
+          path: AppRoute.mailVerificationSuccess,
+          builder: (context, state) => MailVerificationSucessfullScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.login,
+          builder: (context, state) => LoginScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.forgetPassword,
+          builder: (context, state) => ForgetPasswordScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.resetPassword,
+          builder: (context, state) => ResetPasswordScreen(),
+        ),
+      ],
     ),
-    ]
-
-    )
-    ],
-   /* redirect: (context, state) async {
+  ],
+  /* redirect: (context, state) async {
       if (state.uri.path == '/forgot-password' ||
           state.uri.path == "/verify-code" ||
           state.uri.path == "/reset-password" ||
@@ -56,4 +91,4 @@ final myGoRouter = GoRouter(
             : null;
       }
     }*/
-    );
+);

@@ -1,0 +1,9 @@
+class AppRoute{
+  static String onBoarding = '/onboarding';
+  static String register = '/register';
+  static String login = '/login';
+  static String forgetPassword = '/forgetpassword';
+  static String resetPassword = '/resetpassword';
+  static String mailVerification = '/mail-verification';
+  static String mailVerificationSuccess = '/mail-verification-success';
+}

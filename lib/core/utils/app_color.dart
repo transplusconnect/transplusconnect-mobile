@@ -1,20 +1,15 @@
-
-
-
 import 'package:flutter/material.dart';
 
-class AppColors{
-
+class AppColors {
   // Orange
   static const Color orange50 = Color(0xfffff6e6);
   static const Color orange100 = Color(0xffffe4b0);
   static const Color orange200 = Color(0xfff9b98a);
   static const Color orange300 = Color(0xfff15454);
   static const Color orange400 = Color(0xfff1833f);
-  static const Color orange500 = Color(0xfff7300);
+  static const Color orange500 = Color(0xffff7300);
   static const Color orange600 = Color(0xffe86900);
-  static const Color orange700 = Color(0xffb55202);
-
+  static const Color orange700 = Color(0xffB55200);
 
   // Grey
   static const Color grey50 = Color(0xffe8e8e9);
@@ -32,6 +27,13 @@ class AppColors{
   static const Color white400 = Color(0xfff8f8f8);
   static const Color white500 = Color(0xfff6f6f6);
 
+  // Black
+  // static const Color black50 = Color(0xfffefefe);
+  static const Color black100 = Color(0xffBBBBBB);
+  // static const Color black200 = Color(0xfffbfbfb);
+  static const Color black300 = Color(0xff6C6C6C);
+  static const Color black400 = Color(0xff505050);
+  static const Color black500 = Color(0xff242424);
 
   // Red
   static const Color red50 = Color(0xfffff7f7);
@@ -53,11 +55,10 @@ class AppColors{
   static const Color green600 = Color(0xff4a5d3d);
   static const Color green700 = Color(0xff358130);
 
-
   static MaterialColor customOrange = const MaterialColor(
     0xffe86900, // Couleur principale (orange-600)
     <int, Color>{
-      50: Color(0xfffff6e6),  // orange-50
+      50: Color(0xfffff6e6), // orange-50
       100: Color(0xffffd4a0), // orange-100
       200: Color(0xffffb98a), // orange-200
       300: Color(0xfff15400), // orange-300
@@ -67,8 +68,4 @@ class AppColors{
       700: Color(0xffb55200), // orange-700
     },
   );
-
-
-
-
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+// import 'package:google_fonts/google_fonts.dart';
+import 'package:transplusconnect/gen/fonts.gen.dart';
 
 class AppText extends StatelessWidget {
   final String text;
@@ -13,17 +14,19 @@ class AppText extends StatelessWidget {
   final TextOverflow overflow;
   final bool textPolice;
 
-  const AppText(this.text,
-      {super.key,
-        this.align = TextAlign.start,
-        this.size = 15,
-        this.isNormal = true,
-        this.weight = FontWeight.normal,
-        this.maxLines = 50,
-        this.overflow = TextOverflow.visible,
-        this.decoration = TextDecoration.none,
-        this.color,
-        this.textPolice = false});
+  const AppText(
+    this.text, {
+    super.key,
+    this.align = TextAlign.start,
+    this.size = 15,
+    this.isNormal = true,
+    this.weight = FontWeight.normal,
+    this.maxLines = 50,
+    this.overflow = TextOverflow.visible,
+    this.decoration = TextDecoration.none,
+    this.color,
+    this.textPolice = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +35,23 @@ class AppText extends StatelessWidget {
       textAlign: align,
       overflow: overflow,
       maxLines: maxLines,
-      style: GoogleFonts.figtree(
-          color: color ,
-          fontSize: size,
-          decoration: decoration,
-          fontWeight: weight,
-          decorationColor: color,
-          textBaseline: TextBaseline.alphabetic)
-
+      style: TextStyle(
+        fontFamily: FontFamily.figtree,
+        color: color,
+        fontSize: size,
+        decoration: decoration,
+        fontWeight: weight,
+        decorationColor: color,
+        textBaseline: TextBaseline.alphabetic,
+      ),
+      // style: GoogleFonts.figtree(
+      //   color: color,
+      //   fontSize: size,
+      //   decoration: decoration,
+      //   fontWeight: weight,
+      //   decorationColor: color,
+      //   textBaseline: TextBaseline.alphabetic,
+      // ),
     );
   }
 }

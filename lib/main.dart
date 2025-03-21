@@ -1,23 +1,21 @@
-
-
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/gen/fonts.gen.dart';
+import 'package:transplusconnect/l10n/app_localizations.dart';
 
 import 'core/config/router_config.dart';
 import 'core/utils/app_color.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await GetStorage.init();
 
-  runApp(
-    ProviderScope(overrides: [
-    ], child: const MyApp()),
-  );
+  runApp(ProviderScope(overrides: [], child: const MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
@@ -25,23 +23,43 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
-    return Sizer(builder: (context, orientation, deviceType) {
-      return MaterialApp.router(
-        title: "TransPlusConnect",
-        debugShowCheckedModeBanner: false,
-
-        theme:ThemeData(
+    return Sizer(
+      builder: (context, orientation, deviceType) {
+        return MaterialApp.router(
+          title: "TransPlusConnect",
+          debugShowCheckedModeBanner: false,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const [Locale('en'), Locale('fr')],
+          locale: const Locale('fr'),
+          theme: ThemeData(
+            fontFamily: FontFamily.figtree,
+            inputDecorationTheme: InputDecorationTheme(
+              contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+              hintStyle: TextStyle(
+                fontFamily: FontFamily.figtree,
+                fontSize: 16,
+                color: AppColors.black300,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide(color: AppColors.black100),
+              ),
+            ),
             primarySwatch: AppColors.customOrange,
             colorScheme: ColorScheme.fromSeed(
-                seedColor: AppColors.customOrange
+              seedColor: AppColors.customOrange,
             ),
-            useMaterial3: true
-        ),
-        routerConfig: myGoRouter,
-        builder: FToastBuilder(),
-
-      );
-    });
+            useMaterial3: true,
+          ),
+          routerConfig: myGoRouter,
+          builder: FToastBuilder(),
+        );
+      },
+    );
   }
 }

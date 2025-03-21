@@ -1,0 +1,390 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('fr')
+  ];
+
+  /// No description provided for @selectRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez votre rôle'**
+  String get selectRole;
+
+  /// No description provided for @client.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get client;
+
+  /// No description provided for @clientRoleMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Particuliers ou entreprises souhaitant déplacer des marchandises.'**
+  String get clientRoleMsg;
+
+  /// No description provided for @drivers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conducteurs'**
+  String get drivers;
+
+  /// No description provided for @driverRoleMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propriétaires de camions utilitaires (indépendants ou affiliés).'**
+  String get driverRoleMsg;
+
+  /// No description provided for @beginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La garantie pour vos expéditions sans stress'**
+  String get beginTitle;
+
+  /// No description provided for @beginSubTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvez un utilitaire parfaitement adapté à vos besoins : choisissez votre destination, nous nous occupons du reste'**
+  String get beginSubTitle;
+
+  /// No description provided for @dragToBegin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glissez pour commencer'**
+  String get dragToBegin;
+
+  /// No description provided for @userAccountCreation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Création de compte utilisateur'**
+  String get userAccountCreation;
+
+  /// No description provided for @name.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get name;
+
+  /// No description provided for @firstNameS.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom(s)'**
+  String get firstNameS;
+
+  /// No description provided for @email.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @phone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get phone;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de téléphone'**
+  String get phoneNumber;
+
+  /// No description provided for @password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get password;
+
+  /// No description provided for @createMyAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon compte'**
+  String get createMyAccount;
+
+  /// No description provided for @or.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get or;
+
+  /// No description provided for @continuousWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get continuousWithGoogle;
+
+  /// No description provided for @alreadyAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà un compte ?'**
+  String get alreadyAccount;
+
+  /// No description provided for @login.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous !'**
+  String get login;
+
+  /// No description provided for @termPart1.
+  ///
+  /// In fr, this message translates to:
+  /// **'En créant votre compte, vous acceptez les'**
+  String get termPart1;
+
+  /// No description provided for @usingTermes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Termes d\'utilisations'**
+  String get usingTermes;
+
+  /// No description provided for @and.
+  ///
+  /// In fr, this message translates to:
+  /// **'et'**
+  String get and;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politiques de confidentialité'**
+  String get privacyPolicy;
+
+  /// No description provided for @termPart2.
+  ///
+  /// In fr, this message translates to:
+  /// **'de TransPlusConnect.'**
+  String get termPart2;
+
+  /// No description provided for @verifYourMails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier vos mails'**
+  String get verifYourMails;
+
+  /// No description provided for @codeSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code à 05 chiffres vient d\'être envoyé à l\'adresse'**
+  String get codeSend;
+
+  /// No description provided for @codeNotReceive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez pas eu de code ?'**
+  String get codeNotReceive;
+
+  /// No description provided for @resend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le code'**
+  String get resend;
+
+  /// No description provided for @verifCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier le code'**
+  String get verifCode;
+
+  /// No description provided for @emailVerifSuccessfully.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre adresse email est vérifié avec succès'**
+  String get emailVerifSuccessfully;
+
+  /// No description provided for @beginApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez commencer votre expérience avec TransPlusConnect'**
+  String get beginApp;
+
+  /// No description provided for @continous.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continous;
+
+  /// No description provided for @connection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get connection;
+
+  /// No description provided for @forgetPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get forgetPassword;
+
+  /// No description provided for @connect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me connecter'**
+  String get connect;
+
+  /// No description provided for @notHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez pas encore de compte ?'**
+  String get notHaveAccount;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez-en un !'**
+  String get createAccount;
+
+  /// No description provided for @forgetPasswordMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrer votre adresse mail. Nous vous enverrons un code pour vous authentifier'**
+  String get forgetPasswordMsg;
+
+  /// No description provided for @sendMeCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'M\'envoyer le code'**
+  String get sendMeCode;
+
+  /// No description provided for @changingPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modification de mot de passe'**
+  String get changingPassword;
+
+  /// No description provided for @changingPasswordMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un nouveau mot de passe que vous utilisez pour vous connecter'**
+  String get changingPasswordMsg;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get confirmPassword;
+
+  /// No description provided for @createPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le mot de passe'**
+  String get createPassword;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'fr': return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
+}
