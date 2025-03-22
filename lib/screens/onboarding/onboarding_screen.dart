@@ -62,7 +62,7 @@ class OnboardingScreen extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: 15.h,
+            top: 6.h,
             left: 6.w,
             child: Assets.icons.logoOrange.image(height: 60, width: 60),
           ),

@@ -57,12 +57,12 @@ class _SlideButtonState extends State<SlideButton>
 
     setState(() {
       _position += details.delta.dx;
-      _position = _position.clamp(0, myWidth); // Limite du glissement
+      _position = _position.clamp(0, myWidth - 70); // Limite du glissement
     });
   }
 
   void _onPanEnd(DragEndDetails details) {
-    if (_position >= myWidth) {
+    if (_position >= myWidth - 70) {
       setState(() {
         _isCompleted = true;
       });
@@ -105,9 +105,34 @@ class _SlideButtonState extends State<SlideButton>
             ),
             child: CardLoading(
               height: 75,
+              cardLoadingTheme: CardLoadingTheme(
+                colorOne: AppColors.black300,
+                colorTwo: AppColors.black400,
+              ),
               width: myWidth - _position,
               borderRadius: BorderRadius.circular(40),
               curve: Curves.decelerate,
+              child:
+                  !(_position >= myWidth - 100)
+                      ? Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              color: AppColors.black100,
+                              size: 20,
+                            ),
+                            Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              color: AppColors.white100,
+                              size: 20,
+                            ),
+                          ],
+                        ),
+                      )
+                      : SizedBox(),
             ),
           ),
         ),
@@ -116,12 +141,13 @@ class _SlideButtonState extends State<SlideButton>
           alignment: Alignment.center,
           child: AnimatedOpacity(
             duration: const Duration(milliseconds: 100),
-            opacity: 1 - (_position / myWidth), // Diminue progressivement
+            opacity:
+                1 - (_position / (myWidth - 70)), // Diminue progressivement
             child: AppText(
               appLocalizations.dragToBegin,
               weight: FontWeight.w600,
               size: 14,
-              color: AppColors.white50,
+              color: AppColors.white100,
             ),
           ),
         ),
