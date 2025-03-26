@@ -139,4 +139,77 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get createPassword => 'Créer le mot de passe';
+
+  @override
+  String get home => 'Accueil';
+
+  @override
+  String get orders => 'Commandes';
+
+  @override
+  String get profile => 'Profil';
+
+  @override
+  String helloUser(Object user) {
+    return 'Hello $user !';
+  }
+
+  @override
+  String get appSlogan => 'TransPlusConnecte pour vos expéditions sans stress';
+
+  @override
+  String promoStarter(Object percent) {
+    return 'Bénéficier de $percent% de réduction sur votre première expédition';
+  }
+
+  @override
+  String get get => 'Obtenir';
+
+  @override
+  String get newOrder => 'Nouvelle commande';
+
+  @override
+  String get followWare => 'Suivi de marchandise';
+
+  @override
+  String get noDeliveryActive => 'Aucune livraison active';
+
+  @override
+  String get deliveriesActives => 'Livraisons actives';
+
+  @override
+  String get seeAll => 'Voir tout';
+
+  @override
+  String get id => 'Identifiant';
+
+  @override
+  String get inAttent => 'En attente';
+
+  @override
+  String get accepted => 'Accepté';
+
+  @override
+  String get inRoad => 'En chemin';
+
+  @override
+  String get recover => 'Récupéré';
+
+  @override
+  String get inProgess => 'En cours';
+
+  @override
+  String get delivered => 'Livré';
+
+  @override
+  String get estimatedOncomingHour => 'Heure d\'arrivée estimée';
+
+  @override
+  String get withdrawalPoint => 'Point de retrait';
+
+  @override
+  String get depositPoint => 'Point de dépôt';
+
+  @override
+  String get transporter => 'Transporteur';
 }

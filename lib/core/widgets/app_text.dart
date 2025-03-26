@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:transplusconnect/core/utils/app_color.dart';
 // import 'package:google_fonts/google_fonts.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 
@@ -37,7 +38,7 @@ class AppText extends StatelessWidget {
       maxLines: maxLines,
       style: TextStyle(
         fontFamily: FontFamily.figtree,
-        color: color,
+        color: color ?? AppColors.black500,
         fontSize: size,
         decoration: decoration,
         fontWeight: weight,

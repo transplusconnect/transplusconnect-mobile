@@ -29,9 +29,19 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/avatar.png
+  AssetGenImage get avatar => const AssetGenImage('assets/images/avatar.png');
+
+  /// File path: assets/images/boxes.png
+  AssetGenImage get boxes => const AssetGenImage('assets/images/boxes.png');
+
   /// File path: assets/images/customer_image.png
   AssetGenImage get customerImage =>
       const AssetGenImage('assets/images/customer_image.png');
+
+  /// File path: assets/images/delivery_pile_boxes.png
+  AssetGenImage get deliveryPileBoxes =>
+      const AssetGenImage('assets/images/delivery_pile_boxes.png');
 
   /// File path: assets/images/driver_image.png
   AssetGenImage get driverImage =>
@@ -45,27 +55,87 @@ class $AssetsImagesGen {
       const AssetGenImage('assets/images/placeholder.png');
 
   /// List of all assets
-  List<AssetGenImage> get values =>
-      [customerImage, driverImage, image1, placeholder];
+  List<AssetGenImage> get values => [
+        avatar,
+        boxes,
+        customerImage,
+        deliveryPileBoxes,
+        driverImage,
+        image1,
+        placeholder
+      ];
 }
 
 class $AssetsSvgsGen {
   const $AssetsSvgsGen();
 
+  /// File path: assets/svgs/arrow_right.svg
+  SvgGenImage get arrowRight =>
+      const SvgGenImage('assets/svgs/arrow_right.svg');
+
+  /// File path: assets/svgs/avatar.svg
+  SvgGenImage get avatar => const SvgGenImage('assets/svgs/avatar.svg');
+
+  /// File path: assets/svgs/call.svg
+  SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
+
   /// File path: assets/svgs/fast_car.svg
   SvgGenImage get fastCar => const SvgGenImage('assets/svgs/fast_car.svg');
+
+  /// File path: assets/svgs/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
+
+  /// File path: assets/svgs/home_active.svg
+  SvgGenImage get homeActive =>
+      const SvgGenImage('assets/svgs/home_active.svg');
+
+  /// File path: assets/svgs/map_sample.png
+  AssetGenImage get mapSample =>
+      const AssetGenImage('assets/svgs/map_sample.png');
+
+  /// File path: assets/svgs/more.svg
+  SvgGenImage get more => const SvgGenImage('assets/svgs/more.svg');
 
   /// File path: assets/svgs/notSee.svg
   SvgGenImage get notSee => const SvgGenImage('assets/svgs/notSee.svg');
 
+  /// File path: assets/svgs/notification.svg
+  SvgGenImage get notification =>
+      const SvgGenImage('assets/svgs/notification.svg');
+
   /// File path: assets/svgs/pack.svg
   SvgGenImage get pack => const SvgGenImage('assets/svgs/pack.svg');
+
+  /// File path: assets/svgs/pack_black.svg
+  SvgGenImage get packBlack => const SvgGenImage('assets/svgs/pack_black.svg');
+
+  /// File path: assets/svgs/pack_white.svg
+  SvgGenImage get packWhite => const SvgGenImage('assets/svgs/pack_white.svg');
+
+  /// File path: assets/svgs/profile.svg
+  SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
 
   /// File path: assets/svgs/see.svg
   SvgGenImage get see => const SvgGenImage('assets/svgs/see.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [fastCar, notSee, pack, see];
+  List<dynamic> get values => [
+        arrowRight,
+        avatar,
+        call,
+        fastCar,
+        home,
+        homeActive,
+        mapSample,
+        more,
+        notSee,
+        notification,
+        pack,
+        packBlack,
+        packWhite,
+        profile,
+        see
+      ];
 }
 
 class Assets {

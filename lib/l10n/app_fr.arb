@@ -44,5 +44,30 @@
     "changingPassword": "Modification de mot de passe",
     "changingPasswordMsg": "Créez un nouveau mot de passe que vous utilisez pour vous connecter",
     "confirmPassword": "Confirmer le mot de passe",
-    "createPassword": "Créer le mot de passe"
+    "createPassword": "Créer le mot de passe",
+
+    "home": "Accueil",
+    "orders": "Commandes",
+    "profile": "Profil",
+
+    "helloUser": "Hello {user} !",
+    "appSlogan": "TransPlusConnecte pour vos expéditions sans stress",
+    "promoStarter": "Bénéficier de {percent}% de réduction sur votre première expédition",
+    "get": "Obtenir",
+    "newOrder": "Nouvelle commande",
+    "followWare": "Suivi de marchandise",
+    "noDeliveryActive": "Aucune livraison active",
+    "deliveriesActives": "Livraisons actives",
+    "seeAll": "Voir tout",
+    "id": "Identifiant",
+    "inAttent": "En attente",
+    "accepted": "Accepté",
+    "inRoad": "En chemin",
+    "recover": "Récupéré",
+    "inProgess": "En cours",
+    "delivered": "Livré",
+    "estimatedOncomingHour": "Heure d'arrivée estimée",
+    "withdrawalPoint": "Point de retrait",
+    "depositPoint": "Point de dépôt",
+    "transporter": "Transporteur"
 }

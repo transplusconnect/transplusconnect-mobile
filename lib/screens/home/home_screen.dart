@@ -1,5 +1,13 @@
-
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/widgets/app_button.dart';
+import 'package:transplusconnect/core/widgets/app_text.dart';
+import 'package:transplusconnect/gen/assets.gen.dart';
+import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,8 +19,229 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text("home"),
+    final appLocalizations = AppLocalizations.of(context)!;
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        child: Column(
+          children: [
+            // My custom App Bar
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 2.h),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppText(
+                          appLocalizations.helloUser('Enick'),
+                          color: AppColors.black400,
+                          weight: FontWeight.w600,
+                          size: 14,
+                        ),
+                        AppText(
+                          'Angers, Rue 123 Parfum des fleurs',
+                          color: AppColors.orange700,
+                          weight: FontWeight.w600,
+                          size: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  Container(
+                    height: 50,
+                    width: 50,
+                    decoration: BoxDecoration(
+                      color: AppColors.orange50,
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: AppColors.orange100),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Assets.svgs.notification.svg(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // body
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    // container white
+                    Container(
+                      height: 150,
+                      margin: EdgeInsets.only(top: 10, bottom: 40),
+                      decoration: BoxDecoration(
+                        color: AppColors.white50,
+                        border: Border.all(color: AppColors.black50),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 3,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 12,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    appLocalizations.appSlogan,
+                                    weight: FontWeight.w700,
+                                    size: 13,
+                                  ),
+
+                                  //
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                      top: 10,
+                                      bottom: 8,
+                                    ),
+                                    child: AppText(
+                                      appLocalizations.promoStarter(30),
+                                      size: 9,
+                                    ),
+                                  ),
+
+                                  //
+                                  SizedBox(
+                                    height: 30,
+                                    width: 90,
+                                    child: AppButton(
+                                      backgroundColor: AppColors.orange700,
+                                      onPressed: () {},
+                                      child: AppText(
+                                        appLocalizations.get,
+                                        color: AppColors.white50,
+                                        weight: FontWeight.w700,
+                                        size: 11,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: Assets.images.boxes.provider(),
+                                  fit: BoxFit.cover,
+                                  alignment: Alignment.centerLeft,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // button
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _buildCircularButtonText(
+                          icon: Assets.svgs.more,
+                          title: appLocalizations.newOrder,
+                        ),
+                        _buildCircularButtonText(
+                          icon: Assets.svgs.pack,
+                          title: appLocalizations.followWare,
+                        ),
+                      ],
+                    ),
+
+                    // Deliveries actives
+                    Padding(
+                      padding: const EdgeInsets.only(top: 30, bottom: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText(
+                                appLocalizations.deliveriesActives,
+                                weight: FontWeight.w600,
+                                size: 20,
+                              ),
+                              AppText(
+                                'Dernières mise à jour il y a 1 min',
+                                weight: FontWeight.w400,
+                                size: 14,
+                              ),
+                            ],
+                          ),
+
+                          TextButton(
+                            onPressed: () {
+                              context.go(AppRoute.tempRoute);
+                            },
+                            child: AppText(
+                              appLocalizations.seeAll,
+                              color: AppColors.orange700,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    DeliveryWidget(deliveryState: DeliveryState.pending),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCircularButtonText({
+    required SvgGenImage icon,
+    required String title,
+    void Function()? onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Container(
+            margin: EdgeInsets.only(bottom: 10),
+            height: 60,
+            width: 60,
+            decoration: BoxDecoration(
+              color: AppColors.orange50,
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: AppColors.orange700),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: icon.svg(),
+            ),
+          ),
+          AppText(
+            title,
+            weight: FontWeight.w700,
+            size: 13,
+            color: AppColors.black500,
+          ),
+        ],
+      ),
     );
   }
 }

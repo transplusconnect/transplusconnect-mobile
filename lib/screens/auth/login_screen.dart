@@ -157,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () {
                               if (_key.currentState!.validate()) {
                                 log("onPressed");
-                                // context.go(AppRoute.mailVerification);
+                                context.go(AppRoute.startUpView);
                               }
                             },
                             backgroundColor: AppColors.orange700,

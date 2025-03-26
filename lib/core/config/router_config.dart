@@ -6,11 +6,11 @@ import 'package:transplusconnect/screens/auth/mail_verification_sucessfull_scree
 import 'package:transplusconnect/screens/auth/register_screen.dart';
 import 'package:transplusconnect/screens/auth/reset-password/forget_password_screen.dart';
 import 'package:transplusconnect/screens/auth/reset-password/reset_password_screen.dart';
+import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
-
-import '../../screens/home/home_screen.dart';
+import 'package:transplusconnect/screens/start_up_view.dart';
 
 final myGoRouter = GoRouter(
   debugLogDiagnostics: true,
@@ -25,8 +25,12 @@ final myGoRouter = GoRouter(
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, state) => const HomeScreen(),
+          builder: (context, state) => const StartUpView(),
           routes: [],
+        ),
+        GoRoute(
+          path: AppRoute.tempRoute,
+          builder: (context, state) => DeliveriesActivesTempPage(),
         ),
         // add post
 
