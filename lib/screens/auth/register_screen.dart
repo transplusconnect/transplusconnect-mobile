@@ -45,7 +45,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 children: [
                   Padding(
-                    padding: EdgeInsets.only(top: 4.h, bottom: 3.h),
+                    padding: EdgeInsets.only(top: 2.h, bottom: 2.h),
                     child: Assets.icons.logoOrange.image(
                       height: 100,
                       width: 100,
@@ -323,7 +323,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
 
                   Padding(
-                    padding: const EdgeInsets.only(top: 50, bottom: 60),
+                    padding: const EdgeInsets.only(top: 20, bottom: 20),
                     child: Text.rich(
                       textAlign: TextAlign.center,
                       TextSpan(
