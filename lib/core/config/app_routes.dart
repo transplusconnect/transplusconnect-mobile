@@ -1,4 +1,4 @@
-class AppRoute{
+class AppRoute {
   static String onBoarding = '/onboarding';
   static String register = '/register';
   static String login = '/login';
@@ -6,4 +6,8 @@ class AppRoute{
   static String resetPassword = '/resetpassword';
   static String mailVerification = '/mail-verification';
   static String mailVerificationSuccess = '/mail-verification-success';
+
+  // Start Up View
+  static String startUpView = '/';
+  static String tempRoute = '/temp';
 }

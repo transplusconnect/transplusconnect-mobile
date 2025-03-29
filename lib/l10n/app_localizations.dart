@@ -356,6 +356,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Créer le mot de passe'**
   String get createPassword;
+
+  /// No description provided for @home.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get home;
+
+  /// No description provided for @orders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get orders;
+
+  /// No description provided for @profile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get profile;
+
+  /// No description provided for @helloUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hello {user} !'**
+  String helloUser(Object user);
+
+  /// No description provided for @appSlogan.
+  ///
+  /// In fr, this message translates to:
+  /// **'TransPlusConnecte pour vos expéditions sans stress'**
+  String get appSlogan;
+
+  /// No description provided for @promoStarter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénéficier de {percent}% de réduction sur votre première expédition'**
+  String promoStarter(Object percent);
+
+  /// No description provided for @get.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obtenir'**
+  String get get;
+
+  /// No description provided for @newOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle commande'**
+  String get newOrder;
+
+  /// No description provided for @followWare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi de marchandise'**
+  String get followWare;
+
+  /// No description provided for @noDeliveryActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune livraison active'**
+  String get noDeliveryActive;
+
+  /// No description provided for @deliveriesActives.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraisons actives'**
+  String get deliveriesActives;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get seeAll;
+
+  /// No description provided for @id.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant'**
+  String get id;
+
+  /// No description provided for @inAttent.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get inAttent;
+
+  /// No description provided for @accepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepté'**
+  String get accepted;
+
+  /// No description provided for @inRoad.
+  ///
+  /// In fr, this message translates to:
+  /// **'En chemin'**
+  String get inRoad;
+
+  /// No description provided for @recover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récupéré'**
+  String get recover;
+
+  /// No description provided for @inProgess.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get inProgess;
+
+  /// No description provided for @delivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré'**
+  String get delivered;
+
+  /// No description provided for @estimatedOncomingHour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure d\'arrivée estimée'**
+  String get estimatedOncomingHour;
+
+  /// No description provided for @withdrawalPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de retrait'**
+  String get withdrawalPoint;
+
+  /// No description provided for @depositPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de dépôt'**
+  String get depositPoint;
+
+  /// No description provided for @transporter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transporteur'**
+  String get transporter;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

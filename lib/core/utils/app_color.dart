@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Orange
-  static const Color orange50 = Color(0xfffff6e6);
+  static const Color orange50 = Color(0xffFFF1E6);
   static const Color orange100 = Color(0xffffe4b0);
   static const Color orange200 = Color(0xfff9b98a);
   static const Color orange300 = Color(0xfff15454);
@@ -28,7 +28,7 @@ class AppColors {
   static const Color white500 = Color(0xfff6f6f6);
 
   // Black
-  // static const Color black50 = Color(0xfffefefe);
+  static const Color black50 = Color(0xffE9E9E9);
   static const Color black100 = Color(0xffBBBBBB);
   // static const Color black200 = Color(0xfffbfbfb);
   static const Color black300 = Color(0xff6C6C6C);
@@ -44,6 +44,15 @@ class AppColors {
   static const Color red500 = Color(0xffff0f0f);
   static const Color red600 = Color(0xffe00e0e);
   static const Color red700 = Color(0xffb00b0b);
+
+  // Purple
+  static const Color purple = Color(0xffAF52DE);
+
+  // Indigo
+  static const Color indigo = Color(0xff5856D6);
+
+  // Brown
+  static const Color brown = Color(0xffA2845E);
 
   // Green
   static const Color green50 = Color(0xffedf8ec);
