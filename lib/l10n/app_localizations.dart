@@ -444,7 +444,7 @@ abstract class AppLocalizations {
   /// No description provided for @accepted.
   ///
   /// In fr, this message translates to:
-  /// **'Accepté'**
+  /// **'Acceptée'**
   String get accepted;
 
   /// No description provided for @inRoad.
@@ -456,7 +456,7 @@ abstract class AppLocalizations {
   /// No description provided for @recover.
   ///
   /// In fr, this message translates to:
-  /// **'Récupéré'**
+  /// **'Récupérée'**
   String get recover;
 
   /// No description provided for @inProgess.
@@ -468,7 +468,7 @@ abstract class AppLocalizations {
   /// No description provided for @delivered.
   ///
   /// In fr, this message translates to:
-  /// **'Livré'**
+  /// **'Livrée'**
   String get delivered;
 
   /// No description provided for @estimatedOncomingHour.
@@ -494,6 +494,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Transporteur'**
   String get transporter;
+
+  /// No description provided for @deliveriesHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des livraisons'**
+  String get deliveriesHistory;
+
+  /// No description provided for @all.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get all;
+
+  /// No description provided for @orderDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de commande'**
+  String get orderDetails;
+
+  /// No description provided for @packageDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails du colis'**
+  String get packageDetails;
+
+  /// No description provided for @nature.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nature'**
+  String get nature;
+
+  /// No description provided for @weight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get weight;
+
+  /// No description provided for @additionnalDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description additionnelle'**
+  String get additionnalDescription;
+
+  /// No description provided for @history.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get history;
+
+  /// No description provided for @created.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créée'**
+  String get created;
+
+  /// No description provided for @payment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get payment;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
