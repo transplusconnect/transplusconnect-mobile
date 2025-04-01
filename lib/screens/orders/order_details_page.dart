@@ -185,6 +185,10 @@ class OrderDetailsPage extends StatelessWidget {
                                 ),
                                 _buildHistoryItem(
                                   title: appLocalizations.accepted,
+                                  subtitle:
+                                      deliveryState == DeliveryState.accepted
+                                          ? 'Denis Chateau'
+                                          : null,
                                   date:
                                       deliveryState == DeliveryState.accepted
                                           ? '19 mars 2025 8:15'
