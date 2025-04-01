@@ -8,6 +8,7 @@ import 'package:transplusconnect/screens/auth/reset-password/forget_password_scr
 import 'package:transplusconnect/screens/auth/reset-password/reset_password_screen.dart';
 import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
+import 'package:transplusconnect/screens/orders/create_order.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
 import 'package:transplusconnect/screens/start_up_view.dart';
@@ -27,6 +28,10 @@ final myGoRouter = GoRouter(
           path: '/',
           builder: (context, state) => const StartUpView(),
           routes: [],
+        ),
+        GoRoute(
+          path: AppRoute.createOrder,
+          builder : (context,state)=> CreateOrder(),
         ),
         GoRoute(
           path: AppRoute.tempRoute,

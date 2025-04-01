@@ -6,6 +6,7 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/home_screen.dart';
+import 'package:transplusconnect/screens/orders/orders_history.dart';
 import 'package:transplusconnect/screens/orders/orders_page.dart';
 import 'package:transplusconnect/screens/profile/profile_page.dart';
 
@@ -17,7 +18,7 @@ class StartUpView extends ConsumerStatefulWidget {
 }
 
 class _StartUpViewState extends ConsumerState<StartUpView> {
-  final pages = [HomeScreen(), OrdersPage(), ProfilePage()];
+  final pages = [HomeScreen(), OrdersHistory(), ProfilePage()];
 
   @override
   Widget build(BuildContext context) {
