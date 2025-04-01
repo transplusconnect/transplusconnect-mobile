@@ -201,6 +201,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
 
                     DeliveryWidget(deliveryState: DeliveryState.pending),
+                    DeliveryWidget(deliveryState: DeliveryState.accepted),
+
+                    //bottom padding
+                    SizedBox(height: 77),
                   ],
                 ),
               ),
