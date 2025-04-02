@@ -11,8 +11,6 @@ class DeliveryWidget extends StatelessWidget {
   final DeliveryState deliveryState;
   @override
   Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
-
     return GestureDetector(
       onTap: () {
         context.go(AppRoute.orderDetails, extra: deliveryState);
@@ -53,65 +51,13 @@ class DeliveryWidget extends StatelessWidget {
               ),
 
             if (deliveryState != DeliveryState.delivered)
-              DeliveryOnComingTimeEstimation(),
+              DeliveryOnComingTimeEstimation(deliveryState: deliveryState),
 
             DeliveryWithdrawalDepositPoints(),
 
             // Transporter
             if (deliveryState != DeliveryState.pending)
-              Padding(
-                padding: const EdgeInsets.only(top: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          height: 36,
-                          width: 36,
-                          margin: EdgeInsets.only(right: 5),
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: Assets.images.avatar.provider(),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppText(
-                              appLocalizations.transporter,
-                              weight: FontWeight.w400,
-                              size: 11,
-                            ),
-                            AppText(
-                              'Denis Chateau',
-                              weight: FontWeight.w600,
-                              size: 14,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Container(
-                      margin: EdgeInsets.only(bottom: 10),
-                      height: 45,
-                      width: 45,
-                      decoration: BoxDecoration(
-                        color: AppColors.orange50,
-                        borderRadius: BorderRadius.circular(22.5),
-                        border: Border.all(color: AppColors.orange700),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: Assets.svgs.call.svg(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              DeliveryTransporterWidget(),
           ],
         ),
       ),
@@ -237,8 +183,13 @@ class DeliveryIDWidget extends StatelessWidget {
 }
 
 class DeliveryOnComingTimeEstimation extends StatelessWidget {
-  const DeliveryOnComingTimeEstimation({super.key, this.time = '08:40'});
+  const DeliveryOnComingTimeEstimation({
+    super.key,
+    this.time = '08:40',
+    required this.deliveryState,
+  });
   final String time;
+  final DeliveryState deliveryState;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -250,7 +201,15 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
             weight: FontWeight.w600,
             size: 16,
           ),
-          AppText(time, weight: FontWeight.w700, size: 41),
+          AppText(
+            deliveryState == DeliveryState.inProgress
+                ? '08:45'
+                : deliveryState == DeliveryState.delivered
+                ? '08:50'
+                : time,
+            weight: FontWeight.w700,
+            size: 41,
+          ),
         ],
       ),
     );
@@ -305,6 +264,66 @@ class DeliveryWithdrawalDepositPoints extends StatelessWidget {
               ),
               AppText(depositPoint, weight: FontWeight.w600, size: 14),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DeliveryTransporterWidget extends StatelessWidget {
+  const DeliveryTransporterWidget({
+    super.key,
+    this.driverName = 'Denis Chateau',
+  });
+  final String driverName;
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Container(
+                height: 36,
+                width: 36,
+                margin: EdgeInsets.only(right: 5),
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: Assets.images.avatar.provider(),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    AppLocalizations.of(context)!.transporter,
+                    weight: FontWeight.w400,
+                    size: 11,
+                  ),
+                  AppText(driverName, weight: FontWeight.w600, size: 14),
+                ],
+              ),
+            ],
+          ),
+          Container(
+            margin: EdgeInsets.only(bottom: 10),
+            height: 45,
+            width: 45,
+            decoration: BoxDecoration(
+              color: AppColors.orange50,
+              borderRadius: BorderRadius.circular(22.5),
+              border: Border.all(color: AppColors.orange700),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(15.0),
+              child: Assets.svgs.call.svg(),
+            ),
           ),
         ],
       ),

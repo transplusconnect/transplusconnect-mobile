@@ -39,10 +39,6 @@ class $AssetsImagesGen {
   AssetGenImage get customerImage =>
       const AssetGenImage('assets/images/customer_image.png');
 
-  /// File path: assets/images/delivery_pile_boxes.png
-  AssetGenImage get deliveryPileBoxes =>
-      const AssetGenImage('assets/images/delivery_pile_boxes.png');
-
   /// File path: assets/images/driver_image.png
   AssetGenImage get driverImage =>
       const AssetGenImage('assets/images/driver_image.png');
@@ -50,20 +46,16 @@ class $AssetsImagesGen {
   /// File path: assets/images/image1.jpeg
   AssetGenImage get image1 => const AssetGenImage('assets/images/image1.jpeg');
 
+  /// File path: assets/images/map.png
+  AssetGenImage get map => const AssetGenImage('assets/images/map.png');
+
   /// File path: assets/images/placeholder.png
   AssetGenImage get placeholder =>
       const AssetGenImage('assets/images/placeholder.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [
-        avatar,
-        boxes,
-        customerImage,
-        deliveryPileBoxes,
-        driverImage,
-        image1,
-        placeholder
-      ];
+  List<AssetGenImage> get values =>
+      [avatar, boxes, customerImage, driverImage, image1, map, placeholder];
 }
 
 class $AssetsSvgsGen {

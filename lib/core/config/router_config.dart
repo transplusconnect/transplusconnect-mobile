@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
@@ -32,13 +33,28 @@ final myGoRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoute.tempRoute,
-          builder: (context, state) => DeliveriesActivesTempPage(),
+          builder:
+              (context, state) => PopScope(
+                onPopInvokedWithResult: (didPop, result) {
+                  if (didPop) {
+                    context.go('/');
+                  }
+                },
+                child: DeliveriesActivesTempPage(),
+              ),
         ),
         GoRoute(
           path: AppRoute.orderDetails,
           builder:
-              (context, state) => OrderDetailsPage(
-                deliveryState: (state.extra as DeliveryState),
+              (context, state) => PopScope(
+                onPopInvokedWithResult: (didPop, result) {
+                  if (didPop) {
+                    context.go('/');
+                  }
+                },
+                child: OrderDetailsPage(
+                  deliveryState: (state.extra as DeliveryState),
+                ),
               ),
         ),
 
@@ -88,19 +104,11 @@ final myGoRouter = GoRouter(
       ],
     ),
   ],
-  /* redirect: (context, state) async {
-      if (state.uri.path == '/forgot-password' ||
-          state.uri.path == "/verify-code" ||
-          state.uri.path == "/reset-password" ||
-          state.uri.path == "/social-auth" ||
-          state.uri.path == "/splash-screen" ||
-      state.uri.path == "/choose-role"
-      ) {
-        return null;
-      } else {
-        return GetStorage().read(AppConstants.ACCESSTOKEN) == null
-            ? "/login"
-            : null;
-      }
-    }*/
+  /*redirect: (context, state) async {
+    if (state.uri.path == AppRoute.orderDetails ||
+        state.uri.path == AppRoute.tempRoute) {
+      return AppRoute.startUpView;
+    }
+    return null;
+  },*/
 );
