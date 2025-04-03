@@ -143,6 +143,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _buildCircularButtonText(
+                          onTap: (){
+                            context.go(AppRoute.createOrder);
+                          },
                           icon: Assets.svgs.more,
                           title: appLocalizations.newOrder,
                         ),

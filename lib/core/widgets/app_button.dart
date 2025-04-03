@@ -8,11 +8,13 @@ class AppButton extends StatelessWidget {
     required this.child,
     this.backgroundColor,
     this.borderColor,
+    this.shadow,
     required this.onPressed,
   });
   final Widget child;
   final Color? backgroundColor;
   final Color? borderColor;
+  final bool? shadow ;
   final void Function()? onPressed;
 
   @override
@@ -23,6 +25,7 @@ class AppButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
+          elevation: shadow!=null ? (shadow! ? 1:0) : 1,
           backgroundColor: backgroundColor ?? AppColors.orange700,
           shape: RoundedRectangleBorder(
             side:

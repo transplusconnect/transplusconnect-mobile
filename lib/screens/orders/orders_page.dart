@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
@@ -8,6 +9,8 @@ import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_all_view.dart';
 import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_in_progress_view.dart';
 import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_pending_view.dart';
+
+import '../../core/config/app_routes.dart';
 
 class OrdersPage extends StatelessWidget {
   const OrdersPage({super.key});
@@ -76,7 +79,10 @@ class OrdersPage extends StatelessWidget {
         floatingActionButton: Padding(
           padding: const EdgeInsets.only(bottom: 77),
           child: FloatingActionButton(
-            onPressed: () {},
+            onPressed: () {
+              context.go(AppRoute.createOrder);
+
+            },
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(30),
             ),
