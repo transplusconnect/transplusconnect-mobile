@@ -10,4 +10,5 @@ class AppRoute {
   // Start Up View
   static String startUpView = '/';
   static String tempRoute = '/temp';
+  static String orderDetails = '/order-details';
 }

@@ -5,6 +5,7 @@ import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
+import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
@@ -51,19 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  Container(
-                    height: 50,
-                    width: 50,
-                    decoration: BoxDecoration(
-                      color: AppColors.orange50,
-                      borderRadius: BorderRadius.circular(25),
-                      border: Border.all(color: AppColors.orange100),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Assets.svgs.notification.svg(),
-                    ),
-                  ),
+                  CircularAppBarBotton(iconSvg: Assets.svgs.notification),
                 ],
               ),
             ),
@@ -201,6 +190,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
 
                     DeliveryWidget(deliveryState: DeliveryState.pending),
+                    DeliveryWidget(deliveryState: DeliveryState.accepted),
+
+                    //bottom padding
+                    SizedBox(height: 77),
                   ],
                 ),
               ),

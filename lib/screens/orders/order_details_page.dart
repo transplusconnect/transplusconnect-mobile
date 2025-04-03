@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
+import 'package:transplusconnect/gen/assets.gen.dart';
+import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
+import 'package:transplusconnect/screens/orders/widgets/order_details_body.dart';
+
+class OrderDetailsPage extends StatelessWidget {
+  const OrderDetailsPage({super.key, required this.deliveryState});
+  final DeliveryState deliveryState;
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.all(4.0),
+          child: CircularAppBarBotton(
+            onTap: () {
+              context.go('/');
+            },
+          ),
+        ),
+        title: Text(
+          appLocalizations.orderDetails,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black400,
+          ),
+        ),
+      ),
+      body:
+          (deliveryState == DeliveryState.pending ||
+                  deliveryState == DeliveryState.accepted)
+              ? OrderDetailsBody(deliveryState: deliveryState)
+              : Stack(
+                children: [
+                  Container(
+                    height: 100.h,
+                    width: 100.w,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: Assets.images.map.provider(),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  LayoutBuilder(
+                    builder:
+                        (context, constraints) => DraggableScrollableSheet(
+                          initialChildSize: 0.5,
+                          maxChildSize: 1,
+                          minChildSize: 0.3,
+                          expand: true,
+                          // snap: true,
+                          // snapSizes: [60 / constraints.maxHeight, 0.5],
+                          builder:
+                              (context, scrollController) =>
+                                  SingleChildScrollView(
+                                    controller: scrollController,
+
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppColors.white50,
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(20.sp),
+                                          topRight: Radius.circular(20.sp),
+                                        ),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Container(
+                                            height: 4,
+                                            width: 32,
+                                            margin: EdgeInsets.symmetric(
+                                              vertical: 15,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.orange600,
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
+                                            ),
+                                          ),
+                                          OrderDetailsBody(
+                                            deliveryState: deliveryState,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                        ),
+                  ),
+                ],
+              ),
+    );
+  }
+}
