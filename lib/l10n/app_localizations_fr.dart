@@ -187,19 +187,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inAttent => 'En attente';
 
   @override
-  String get accepted => 'Accepté';
+  String get accepted => 'Acceptée';
 
   @override
   String get inRoad => 'En chemin';
 
   @override
-  String get recover => 'Récupéré';
+  String get recover => 'Récupérée';
 
   @override
   String get inProgess => 'En cours';
 
   @override
-  String get delivered => 'Livré';
+  String get delivered => 'Livrée';
 
   @override
   String get estimatedOncomingHour => 'Heure d\'arrivée estimée';
@@ -212,4 +212,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get transporter => 'Transporteur';
+
+  @override
+  String get deliveriesHistory => 'Historique des livraisons';
+
+  @override
+  String get all => 'Tous';
+
+  @override
+  String get orderDetails => 'Détails de commande';
+
+  @override
+  String get packageDetails => 'Détails du colis';
+
+  @override
+  String get nature => 'Nature';
+
+  @override
+  String get weight => 'Poids';
+
+  @override
+  String get additionnalDescription => 'Description additionnelle';
+
+  @override
+  String get history => 'Historique';
+
+  @override
+  String get created => 'Créée';
+
+  @override
+  String get payment => 'Paiement';
 }

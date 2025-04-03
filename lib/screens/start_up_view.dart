@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
@@ -25,8 +27,59 @@ class _StartUpViewState extends ConsumerState<StartUpView> {
     int selectedPage = ref.watch(pageStateProvider);
 
     return Scaffold(
-      body: IndexedStack(index: selectedPage, children: pages),
-      bottomNavigationBar: Container(
+      extendBody: true,
+      body: Stack(
+        children: [
+          IndexedStack(index: selectedPage, children: pages),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                child: Container(
+                  height: 77,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    // ignore: deprecated_member_use
+                    color: AppColors.white50.withOpacity(.2),
+                    // boxShadow: [BoxShadow(blurRadius: 8)],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildBottomNavigationItem(
+                        icon: Assets.svgs.home,
+                        label: appLocalizations.home,
+                        index: 0,
+                        selectedPage: selectedPage,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 32),
+                        child: _buildBottomNavigationItem(
+                          icon: Assets.svgs.packBlack,
+                          label: appLocalizations.orders,
+                          index: 1,
+                          selectedPage: selectedPage,
+                        ),
+                      ),
+                      _buildBottomNavigationItem(
+                        icon: Assets.svgs.profile,
+                        label: appLocalizations.profile,
+                        index: 2,
+                        selectedPage: selectedPage,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      /*bottomNavigationBar: Container(
         height: 77,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         decoration: BoxDecoration(
@@ -61,6 +114,7 @@ class _StartUpViewState extends ConsumerState<StartUpView> {
           ],
         ),
       ),
+    */
     );
   }
 

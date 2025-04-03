@@ -28,13 +28,13 @@ class MyApp extends ConsumerWidget {
         return MaterialApp.router(
           title: "TransPlusConnect",
           debugShowCheckedModeBanner: false,
+          supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: const [Locale('en'), Locale('fr')],
           locale: const Locale('fr'),
           theme: ThemeData(
             fontFamily: FontFamily.figtree,
