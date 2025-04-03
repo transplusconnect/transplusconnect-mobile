@@ -12,5 +12,6 @@ class AppRoute {
   static String tempRoute = '/temp';
 
   //Orders
-  static String createOrder = 'create-order';
+  static String createOrder = '/create-order';
+  static String successfulOrder = '/order-success';
 }
