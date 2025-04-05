@@ -107,3 +107,7 @@ flutter_gen:
     flare_flutter: true
     rive: true
     lottie: true
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/Logo_launcher.png"

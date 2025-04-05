@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
@@ -12,8 +13,10 @@ import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
 import 'package:transplusconnect/screens/start_up_view.dart';
 
+import '../../screens/home/widgets/delivery_widget.dart';
 import '../../screens/orders/create_order.dart';
 import '../../screens/orders/order_creation_success.dart';
+import '../../screens/orders/order_details_page.dart';
 
 final myGoRouter = GoRouter(
   debugLogDiagnostics: true,
@@ -29,8 +32,38 @@ final myGoRouter = GoRouter(
         GoRoute(
           path: '/',
           builder: (context, state) => const StartUpView(),
-          routes: [],
+          routes: [
+
+          ],
         ),
+
+        GoRoute(
+          path: AppRoute.tempRoute,
+          builder:
+              (context, state) => PopScope(
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop) {
+                context.go('/');
+              }
+            },
+            child: DeliveriesActivesTempPage(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoute.orderDetails,
+          builder:
+              (context, state) => PopScope(
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop) {
+                context.go('/');
+              }
+            },
+            child: OrderDetailsPage(
+              deliveryState: (state.extra as DeliveryState),
+            ),
+          ),
+        ),
+
         GoRoute(
           path: AppRoute.createOrder,
           builder : (context,state)=> CreateOrder(),
