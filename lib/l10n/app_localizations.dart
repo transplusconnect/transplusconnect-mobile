@@ -554,6 +554,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Paiement'**
   String get payment;
+
+  /// No description provided for @edit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Editer'**
+  String get edit;
+
+  /// No description provided for @user_info.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes informations'**
+  String get user_info;
+
+  /// No description provided for @myOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes commandes'**
+  String get myOrders;
+
+  /// No description provided for @myNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes notifications'**
+  String get myNotifications;
+
+  /// No description provided for @support.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide & assistance'**
+  String get support;
+
+  /// No description provided for @privacy_policy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politiques de confidentialité'**
+  String get privacy_policy;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

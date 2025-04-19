@@ -18,17 +18,19 @@ class OnboardingScreen extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              image: DecorationImage(
+              /*image: DecorationImage(
                 image: Assets.images.image1.provider(),
                 fit: BoxFit.cover,
-              ),
+              ),*/
             ),
             child: Container(
               decoration: BoxDecoration(
+              color: AppColors.black50,
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
+                    AppColors.black50,
                     AppColors.white50.withAlpha(0),
                     AppColors.grey500.withAlpha(180),
                     AppColors.grey500,
@@ -40,9 +42,11 @@ class OnboardingScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
+                    Image.asset("assets/images/car_with_screens.png", width: double.maxFinite,),
+                    SizedBox(height: 2.h,),
                     AppText(
                       appLocalizations.beginTitle,
-                      size: 41,
+                      size: 40,
                       weight: FontWeight.w700,
                       color: AppColors.white50,
                     ),

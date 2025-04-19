@@ -242,4 +242,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payment => 'Paiement';
+
+  @override
+  String get edit => 'Editer';
+
+  @override
+  String get user_info => 'Mes informations';
+
+  @override
+  String get myOrders => 'Mes commandes';
+
+  @override
+  String get myNotifications => 'Mes notifications';
+
+  @override
+  String get support => 'Aide & assistance';
+
+  @override
+  String get privacy_policy => 'Politiques de confidentialité';
 }
