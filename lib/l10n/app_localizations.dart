@@ -129,11 +129,23 @@ abstract class AppLocalizations {
   /// **'La garantie pour vos expéditions sans stress'**
   String get beginTitle;
 
+  /// No description provided for @beginTitleDriver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez votre livraison et prenez le volant'**
+  String get beginTitleDriver;
+
   /// No description provided for @beginSubTitle.
   ///
   /// In fr, this message translates to:
   /// **'Trouvez un utilitaire parfaitement adapté à vos besoins : choisissez votre destination, nous nous occupons du reste'**
   String get beginSubTitle;
+
+  /// No description provided for @beginSubTitleDriver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez vos courses, roulez quand vous voulez, et gagnez à votre rythme.'**
+  String get beginSubTitleDriver;
 
   /// No description provided for @dragToBegin.
   ///

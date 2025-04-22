@@ -27,7 +27,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get beginTitle => 'La garantie pour vos expéditions sans stress';
 
   @override
+  String get beginTitleDriver => 'Choisissez votre livraison et prenez le volant';
+
+  @override
   String get beginSubTitle => 'Trouvez un utilitaire parfaitement adapté à vos besoins : choisissez votre destination, nous nous occupons du reste';
+
+  @override
+  String get beginSubTitleDriver => 'Choisissez vos courses, roulez quand vous voulez, et gagnez à votre rythme.';
 
   @override
   String get dragToBegin => 'Glissez pour commencer';

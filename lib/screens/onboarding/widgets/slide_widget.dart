@@ -100,7 +100,7 @@ class _SlideButtonState extends State<SlideButton>
             width: myWidth - _position,
             height: 75,
             decoration: BoxDecoration(
-              color: AppColors.black400,
+              color: AppColors.black100,
               borderRadius: BorderRadius.circular(40),
             ),
             child: CardLoading(
