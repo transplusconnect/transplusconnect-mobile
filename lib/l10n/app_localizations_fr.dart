@@ -266,4 +266,100 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacy_policy => 'Politiques de confidentialité';
+
+  @override
+  String get authYourAccount => 'Authentifier votre compte conducteur TransPlusConnect';
+
+  @override
+  String get authYourAccountMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+
+  @override
+  String get beginAuth => 'Commencer l\'authentification';
+
+  @override
+  String get docsID => 'Documents d\'identité';
+
+  @override
+  String get cniOrPassport => 'Carte nationale d’identité ou passport valide';
+
+  @override
+  String get importCniOrPassport => 'Importer votre carte nationale d’identité ou votre passport valide';
+
+  @override
+  String get importFilesHere => 'Importez vos fichiers ici.';
+
+  @override
+  String get importImagesHere => 'Importez vos images ici.';
+
+  @override
+  String get photoID => 'Photo d’identité numérique ou photo récente';
+
+  @override
+  String get importPhotoID => 'Importer une photo numérique ou une photo récente pour reconnaissance faciale';
+
+  @override
+  String get next => 'Suivant';
+
+  @override
+  String get docsCar => 'Documents du véhicule';
+
+  @override
+  String get carCard => 'Carte grise du véhicule';
+
+  @override
+  String get importCarCard => 'Importer la carte grise de votre véhicule. Nous vérifierons s’il est adapté aux transports';
+
+  @override
+  String get assuranceAndTransport => 'Assurance RC Pro et transport';
+
+  @override
+  String get importAssuranceAndTransport => 'Importer votre assurance RC et transport. Pour protection des clients et des marchandises transportées.';
+
+  @override
+  String get techControle => 'Contrôle technique à jour';
+
+  @override
+  String get importTechControle => 'Importer votre contrôle technique à jour. Pour protection des clients et des marchandises transportées.';
+
+  @override
+  String get docsPro => 'Documents professionnels';
+
+  @override
+  String get permitDrive => 'Permis de conduit';
+
+  @override
+  String get permitBuild => 'Permis de construire';
+
+  @override
+  String get importPermitDrive => 'Importer votre permis de conduit';
+
+  @override
+  String get nbSIRET => 'Numéro SIRET';
+
+  @override
+  String get importNbSIRET => 'Importer votre numéro SIRET pour la vérification de votre statut d’auto-entrepreneur';
+
+  @override
+  String get enterNbSIRET => 'Entrez votre numéro SIRET';
+
+  @override
+  String get infosBank => 'Informations bancaires ?';
+
+  @override
+  String get permitBuildMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+
+  @override
+  String get nbSIRETMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+
+  @override
+  String get authMyAccount => 'Authentifier mon compte';
+
+  @override
+  String get infosInPending => 'Vos informations sont en cours de vérification';
+
+  @override
+  String get infosInPendingMsg => 'Nous vous tiendrons informé de son évolution. En attendant, vous pouvez voir les annonces.';
+
+  @override
+  String get getFiles => 'Parcourir mes fichiers';
 }

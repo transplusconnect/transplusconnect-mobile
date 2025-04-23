@@ -7,6 +7,12 @@ import 'package:transplusconnect/screens/auth/mail_verification_sucessfull_scree
 import 'package:transplusconnect/screens/auth/register_screen.dart';
 import 'package:transplusconnect/screens/auth/reset-password/forget_password_screen.dart';
 import 'package:transplusconnect/screens/auth/reset-password/reset_password_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_begin_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_car_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_id_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_pro_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_infos_bank_screen.dart';
+import 'package:transplusconnect/screens/driver-auth/driver_auth_state_screen.dart';
 import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
@@ -32,44 +38,43 @@ final myGoRouter = GoRouter(
         GoRoute(
           path: '/',
           builder: (context, state) => const StartUpView(),
-          routes: [
-
-          ],
+          routes: [],
         ),
 
         GoRoute(
           path: AppRoute.tempRoute,
           builder:
               (context, state) => PopScope(
-            onPopInvokedWithResult: (didPop, result) {
-              if (didPop) {
-                context.go('/');
-              }
-            },
-            child: DeliveriesActivesTempPage(),
-          ),
+                onPopInvokedWithResult: (didPop, result) {
+                  if (didPop) {
+                    context.go('/');
+                  }
+                },
+                child: DeliveriesActivesTempPage(),
+              ),
         ),
         GoRoute(
           path: AppRoute.orderDetails,
           builder:
               (context, state) => PopScope(
-            onPopInvokedWithResult: (didPop, result) {
-              if (didPop) {
-                context.go('/');
-              }
-            },
-            child: OrderDetailsPage(
-              deliveryState: (state.extra as DeliveryState),
-            ),
-          ),
+                onPopInvokedWithResult: (didPop, result) {
+                  if (didPop) {
+                    context.go('/');
+                  }
+                },
+                child: OrderDetailsPage(
+                  deliveryState: (state.extra as DeliveryState),
+                ),
+              ),
         ),
 
         GoRoute(
           path: AppRoute.createOrder,
-          builder : (context,state)=> CreateOrder(),
+          builder: (context, state) => CreateOrder(),
         ),
-        GoRoute(path: AppRoute.successfulOrder,
-          builder: (context,state)=> SuccessfulOrderCreation(),
+        GoRoute(
+          path: AppRoute.successfulOrder,
+          builder: (context, state) => SuccessfulOrderCreation(),
         ),
         GoRoute(
           path: AppRoute.tempRoute,
@@ -119,6 +124,32 @@ final myGoRouter = GoRouter(
         GoRoute(
           path: AppRoute.resetPassword,
           builder: (context, state) => ResetPasswordScreen(),
+        ),
+
+        // Driver Auth
+        GoRoute(
+          path: AppRoute.driverAuthBegin,
+          builder: (context, state) => DriverAuthBeginScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.driverAuthDocsCar,
+          builder: (context, state) => DriverAuthDocsCarScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.driverAuthDocsID,
+          builder: (context, state) => DriverAuthDocsIdScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.driverAuthDocsPro,
+          builder: (context, state) => DriverAuthDocsProScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.driverAuthInfosBank,
+          builder: (context, state) => DriverAuthInfosBankScreen(),
+        ),
+        GoRoute(
+          path: AppRoute.driverAuthState,
+          builder: (context, state) => DriverAuthStateScreen(),
         ),
       ],
     ),

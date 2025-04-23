@@ -12,8 +12,15 @@ class AppRoute {
   static String tempRoute = '/temp';
   static String orderDetails = '/order-details';
 
-
   //Orders
   static String createOrder = '/create-order';
   static String successfulOrder = '/order-success';
+
+  // Driver Auth
+  static String driverAuthBegin = '/driver-auth-begin';
+  static String driverAuthDocsID = '/driver-auth-docs-ID';
+  static String driverAuthDocsCar = '/driver-auth-docs-car';
+  static String driverAuthDocsPro = '/driver-auth-docs-pro';
+  static String driverAuthInfosBank = '/driver-auth-infos-bank';
+  static String driverAuthState = '/driver-auth-state';
 }

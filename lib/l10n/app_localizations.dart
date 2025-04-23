@@ -602,6 +602,198 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Politiques de confidentialité'**
   String get privacy_policy;
+
+  /// No description provided for @authYourAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Authentifier votre compte conducteur TransPlusConnect'**
+  String get authYourAccount;
+
+  /// No description provided for @authYourAccountMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients'**
+  String get authYourAccountMsg;
+
+  /// No description provided for @beginAuth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer l\'authentification'**
+  String get beginAuth;
+
+  /// No description provided for @docsID.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents d\'identité'**
+  String get docsID;
+
+  /// No description provided for @cniOrPassport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte nationale d’identité ou passport valide'**
+  String get cniOrPassport;
+
+  /// No description provided for @importCniOrPassport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer votre carte nationale d’identité ou votre passport valide'**
+  String get importCniOrPassport;
+
+  /// No description provided for @importFilesHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importez vos fichiers ici.'**
+  String get importFilesHere;
+
+  /// No description provided for @importImagesHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importez vos images ici.'**
+  String get importImagesHere;
+
+  /// No description provided for @photoID.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo d’identité numérique ou photo récente'**
+  String get photoID;
+
+  /// No description provided for @importPhotoID.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une photo numérique ou une photo récente pour reconnaissance faciale'**
+  String get importPhotoID;
+
+  /// No description provided for @next.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get next;
+
+  /// No description provided for @docsCar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents du véhicule'**
+  String get docsCar;
+
+  /// No description provided for @carCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte grise du véhicule'**
+  String get carCard;
+
+  /// No description provided for @importCarCard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer la carte grise de votre véhicule. Nous vérifierons s’il est adapté aux transports'**
+  String get importCarCard;
+
+  /// No description provided for @assuranceAndTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assurance RC Pro et transport'**
+  String get assuranceAndTransport;
+
+  /// No description provided for @importAssuranceAndTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer votre assurance RC et transport. Pour protection des clients et des marchandises transportées.'**
+  String get importAssuranceAndTransport;
+
+  /// No description provided for @techControle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle technique à jour'**
+  String get techControle;
+
+  /// No description provided for @importTechControle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer votre contrôle technique à jour. Pour protection des clients et des marchandises transportées.'**
+  String get importTechControle;
+
+  /// No description provided for @docsPro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents professionnels'**
+  String get docsPro;
+
+  /// No description provided for @permitDrive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis de conduit'**
+  String get permitDrive;
+
+  /// No description provided for @permitBuild.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis de construire'**
+  String get permitBuild;
+
+  /// No description provided for @importPermitDrive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer votre permis de conduit'**
+  String get importPermitDrive;
+
+  /// No description provided for @nbSIRET.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro SIRET'**
+  String get nbSIRET;
+
+  /// No description provided for @importNbSIRET.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer votre numéro SIRET pour la vérification de votre statut d’auto-entrepreneur'**
+  String get importNbSIRET;
+
+  /// No description provided for @enterNbSIRET.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre numéro SIRET'**
+  String get enterNbSIRET;
+
+  /// No description provided for @infosBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations bancaires ?'**
+  String get infosBank;
+
+  /// No description provided for @permitBuildMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients'**
+  String get permitBuildMsg;
+
+  /// No description provided for @nbSIRETMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients'**
+  String get nbSIRETMsg;
+
+  /// No description provided for @authMyAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Authentifier mon compte'**
+  String get authMyAccount;
+
+  /// No description provided for @infosInPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos informations sont en cours de vérification'**
+  String get infosInPending;
+
+  /// No description provided for @infosInPendingMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vous tiendrons informé de son évolution. En attendant, vous pouvez voir les annonces.'**
+  String get infosInPendingMsg;
+
+  /// No description provided for @getFiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourir mes fichiers'**
+  String get getFiles;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

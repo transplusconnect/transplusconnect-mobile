@@ -12,6 +12,7 @@ import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -157,7 +158,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: () {
                               if (_key.currentState!.validate()) {
                                 log("onPressed");
-                                context.go(AppRoute.startUpView);
+                                if (isDriver) {
+                                  context.go(AppRoute.driverAuthBegin);
+                                } else {
+                                  context.go(AppRoute.startUpView);
+                                }
                               }
                             },
                             backgroundColor: AppColors.orange700,
