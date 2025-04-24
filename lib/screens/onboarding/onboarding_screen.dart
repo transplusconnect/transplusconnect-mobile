@@ -5,6 +5,7 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/onboarding/widgets/slide_widget.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -14,6 +15,7 @@ class OnboardingScreen extends StatelessWidget {
     final appLocalizations = AppLocalizations.of(context)!;
 
     return Scaffold(
+      backgroundColor: AppColors.black50,
       body: Stack(
         children: [
           Container(
@@ -25,8 +27,8 @@ class OnboardingScreen extends StatelessWidget {
             ),
             child: Container(
               decoration: BoxDecoration(
-              color: AppColors.black50,
-                gradient: LinearGradient(
+                color: AppColors.black50,
+                /*gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
@@ -35,28 +37,35 @@ class OnboardingScreen extends StatelessWidget {
                     AppColors.grey500.withAlpha(180),
                     AppColors.grey500,
                   ],
-                ),
+                ),*/
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 5.h),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Image.asset("assets/images/car_with_screens.png", width: double.maxFinite,),
-                    SizedBox(height: 2.h,),
+                    Image.asset(
+                      "assets/images/car_with_screens.png",
+                      width: double.maxFinite,
+                    ),
+                    SizedBox(height: 2.h),
                     AppText(
-                      appLocalizations.beginTitle,
+                      isDriver
+                          ? appLocalizations.beginTitleDriver
+                          : appLocalizations.beginTitle,
                       size: 40,
                       weight: FontWeight.w700,
-                      color: AppColors.white50,
+                      color: AppColors.black500,
                     ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 15, top: 10),
                       child: AppText(
-                        appLocalizations.beginSubTitle,
+                        isDriver
+                            ? appLocalizations.beginSubTitleDriver
+                            : appLocalizations.beginSubTitle,
                         size: 16,
                         weight: FontWeight.w600,
-                        color: AppColors.white50,
+                        color: AppColors.black500,
                       ),
                     ),
                     SlideButton(),

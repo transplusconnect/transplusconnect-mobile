@@ -57,6 +57,7 @@ dependencies:
   vector_graphics: ^1.1.18
   flutter_svg: ^2.0.17
   card_loading: ^0.3.2
+  mobkit_dashed_border: ^0.0.8
 
 
 dev_dependencies:
@@ -104,7 +105,7 @@ flutter_gen:
   # Optional
   integrations:
     flutter_svg: true
-    flare_flutter: true
+    image: true
     rive: true
     lottie: true
 flutter_launcher_icons:

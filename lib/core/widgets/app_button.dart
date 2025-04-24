@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/widgets/app_text.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
-    required this.child,
+    this.child,
+    this.title,
     this.backgroundColor,
     this.borderColor,
     this.shadow,
@@ -13,10 +15,11 @@ class AppButton extends StatelessWidget {
     this.width,
     required this.onPressed,
   });
-  final Widget child;
+  final Widget? child;
+  final String? title;
   final Color? backgroundColor;
   final Color? borderColor;
-  final bool? shadow ;
+  final bool? shadow;
   final double? height;
   final double? width;
 
@@ -30,7 +33,7 @@ class AppButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          elevation: shadow!=null ? (shadow! ? 1:0) : 1,
+          elevation: shadow != null ? (shadow! ? 1 : 0) : 1,
           backgroundColor: backgroundColor ?? AppColors.orange700,
           shape: RoundedRectangleBorder(
             side:
@@ -40,7 +43,16 @@ class AppButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: child,
+        child:
+            child ??
+            (title != null
+                ? AppText(
+                  title!,
+                  color: AppColors.white50,
+                  size: 16,
+                  weight: FontWeight.w600,
+                )
+                : SizedBox()),
       ),
     );
   }

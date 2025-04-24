@@ -18,16 +18,31 @@ class $AssetsIconsGen {
   /// File path: assets/icons/Logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/Logo.png');
 
+  /// File path: assets/icons/Logo_launcher.png
+  AssetGenImage get logoLauncher =>
+      const AssetGenImage('assets/icons/Logo_launcher.png');
+
   /// File path: assets/icons/Logo_orange.png
   AssetGenImage get logoOrange =>
       const AssetGenImage('assets/icons/Logo_orange.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [logo, logoOrange];
+  List<AssetGenImage> get values => [logo, logoLauncher, logoOrange];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/add.png
+  AssetGenImage get add => const AssetGenImage('assets/images/add.png');
+
+  /// File path: assets/images/arrow_back.png
+  AssetGenImage get arrowBack =>
+      const AssetGenImage('assets/images/arrow_back.png');
+
+  /// File path: assets/images/arrow_forward_orange.png
+  AssetGenImage get arrowForwardOrange =>
+      const AssetGenImage('assets/images/arrow_forward_orange.png');
 
   /// File path: assets/images/avatar.png
   AssetGenImage get avatar => const AssetGenImage('assets/images/avatar.png');
@@ -35,27 +50,86 @@ class $AssetsImagesGen {
   /// File path: assets/images/boxes.png
   AssetGenImage get boxes => const AssetGenImage('assets/images/boxes.png');
 
+  /// File path: assets/images/car_with_screens.png
+  AssetGenImage get carWithScreens =>
+      const AssetGenImage('assets/images/car_with_screens.png');
+
+  /// File path: assets/images/check_mark.gif
+  AssetGenImage get checkMark =>
+      const AssetGenImage('assets/images/check_mark.gif');
+
   /// File path: assets/images/customer_image.png
   AssetGenImage get customerImage =>
       const AssetGenImage('assets/images/customer_image.png');
+
+  /// File path: assets/images/delivery-car.png
+  AssetGenImage get deliveryCar =>
+      const AssetGenImage('assets/images/delivery-car.png');
 
   /// File path: assets/images/driver_image.png
   AssetGenImage get driverImage =>
       const AssetGenImage('assets/images/driver_image.png');
 
+  /// File path: assets/images/files.png
+  AssetGenImage get files => const AssetGenImage('assets/images/files.png');
+
   /// File path: assets/images/image1.jpeg
   AssetGenImage get image1 => const AssetGenImage('assets/images/image1.jpeg');
 
+  /// File path: assets/images/keyboard_arrow_down.png
+  AssetGenImage get keyboardArrowDown =>
+      const AssetGenImage('assets/images/keyboard_arrow_down.png');
+
+  /// File path: assets/images/map-image.png
+  AssetGenImage get mapImage =>
+      const AssetGenImage('assets/images/map-image.png');
+
   /// File path: assets/images/map.png
   AssetGenImage get map => const AssetGenImage('assets/images/map.png');
+
+  /// File path: assets/images/notification_icon.png
+  AssetGenImage get notificationIcon =>
+      const AssetGenImage('assets/images/notification_icon.png');
+
+  /// File path: assets/images/package_image.png
+  AssetGenImage get packageImage =>
+      const AssetGenImage('assets/images/package_image.png');
+
+  /// File path: assets/images/package_white.png
+  AssetGenImage get packageWhite =>
+      const AssetGenImage('assets/images/package_white.png');
+
+  /// File path: assets/images/pending_infos.jpg
+  AssetGenImage get pendingInfos =>
+      const AssetGenImage('assets/images/pending_infos.jpg');
 
   /// File path: assets/images/placeholder.png
   AssetGenImage get placeholder =>
       const AssetGenImage('assets/images/placeholder.png');
 
   /// List of all assets
-  List<AssetGenImage> get values =>
-      [avatar, boxes, customerImage, driverImage, image1, map, placeholder];
+  List<AssetGenImage> get values => [
+    add,
+    arrowBack,
+    arrowForwardOrange,
+    avatar,
+    boxes,
+    carWithScreens,
+    checkMark,
+    customerImage,
+    deliveryCar,
+    driverImage,
+    files,
+    image1,
+    keyboardArrowDown,
+    mapImage,
+    map,
+    notificationIcon,
+    packageImage,
+    packageWhite,
+    pendingInfos,
+    placeholder,
+  ];
 }
 
 class $AssetsSvgsGen {
@@ -112,26 +186,26 @@ class $AssetsSvgsGen {
 
   /// List of all assets
   List<dynamic> get values => [
-        arrowRight,
-        avatar,
-        call,
-        fastCar,
-        home,
-        homeActive,
-        mapSample,
-        more,
-        notSee,
-        notification,
-        pack,
-        packBlack,
-        packWhite,
-        profile,
-        see
-      ];
+    arrowRight,
+    avatar,
+    call,
+    fastCar,
+    home,
+    homeActive,
+    mapSample,
+    more,
+    notSee,
+    notification,
+    pack,
+    packBlack,
+    packWhite,
+    profile,
+    see,
+  ];
 }
 
 class Assets {
-  Assets._();
+  const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
@@ -139,11 +213,7 @@ class Assets {
 }
 
 class AssetGenImage {
-  const AssetGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  });
+  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
 
   final String _assetName;
 
@@ -171,7 +241,7 @@ class AssetGenImage {
     bool gaplessPlayback = true,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.low,
+    FilterQuality filterQuality = FilterQuality.medium,
     int? cacheWidth,
     int? cacheHeight,
   }) {
@@ -203,15 +273,8 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({
-    AssetBundle? bundle,
-    String? package,
-  }) {
-    return AssetImage(
-      _assetName,
-      bundle: bundle,
-      package: package,
-    );
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
   }
 
   String get path => _assetName;
@@ -220,17 +283,11 @@ class AssetGenImage {
 }
 
 class SvgGenImage {
-  const SvgGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = false;
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
 
-  const SvgGenImage.vec(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = true;
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
@@ -284,7 +341,8 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter: colorFilter ??
+      colorFilter:
+          colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,
