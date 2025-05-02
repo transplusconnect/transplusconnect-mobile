@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
