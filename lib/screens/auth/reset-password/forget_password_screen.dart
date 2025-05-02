@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
@@ -12,15 +13,48 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class ForgetPasswordScreen extends StatefulWidget {
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
+import '../../../core/utils/loading.dart';
+
+class ForgetPasswordScreen extends ConsumerStatefulWidget {
   const ForgetPasswordScreen({super.key});
 
   @override
-  State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
+  _ForgetPasswordScreenState createState() => _ForgetPasswordScreenState();
 }
 
-class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
+class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
   final _key = GlobalKey<FormBuilderState>();
+  final _emailAddressController = TextEditingController();
+
+  bool loading = false;
+
+  sendResetCode () async{
+    setState(() {
+      loading = true;
+    });
+
+    final user = ref.read(userController);
+    FetchData f  = await user.forgotPassword(_emailAddressController.text.trim());
+
+    setState(() {
+      loading=false;
+    });
+
+    if(f.data !=null){
+      Loading.toast(text: "Code de réinitialisation envoyé. Vérifiez votre email.", isSuccess: true);
+      context.go(
+        AppRoute.mailVerification,
+        extra: {
+          "isPasswordForget" : true,
+          "email":_emailAddressController.text.trim()
+        },
+      );
+    }else{
+      Loading.toast(text: "Une erreur s'est produite, veuillez réessayer", isAlert: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -95,6 +129,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 6, bottom: 12),
                         child: FormBuilderTextField(
+                          controller: _emailAddressController,
                           name: 'email',
                           validator: FormBuilderValidators.email(
                             errorText: 'Message',
@@ -113,11 +148,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         child: AppButton(
                           onPressed: () {
                             if (_key.currentState!.validate()) {
-                              log("onPressed");
-                              context.go(
-                                AppRoute.mailVerification,
-                                extra: true,
-                              );
+                              FocusScope.of(context).unfocus();
+                              sendResetCode();
                             }
                           },
                           backgroundColor: AppColors.orange700,

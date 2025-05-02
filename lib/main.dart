@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -57,7 +58,7 @@ class MyApp extends ConsumerWidget {
             useMaterial3: true,
           ),
           routerConfig: myGoRouter,
-          builder: FToastBuilder(),
+          builder: EasyLoading.init(),
         );
       },
     );

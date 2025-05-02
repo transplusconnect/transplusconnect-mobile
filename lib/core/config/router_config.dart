@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
@@ -106,7 +107,7 @@ final myGoRouter = GoRouter(
           path: AppRoute.mailVerification,
           builder:
               (context, state) => MailVerificationScreen(
-                isPasswordForget: (state.extra as bool? ?? false),
+                params : state.extra as Map<String, dynamic>,
               ),
         ),
         GoRoute(
@@ -123,7 +124,9 @@ final myGoRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoute.resetPassword,
-          builder: (context, state) => ResetPasswordScreen(),
+          builder: (context, state) => ResetPasswordScreen(
+           params : state.extra as Map<String, dynamic>,
+          ),
         ),
 
         // Driver Auth

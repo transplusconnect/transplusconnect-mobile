@@ -3,26 +3,57 @@ import 'dart:developer';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/loading.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class RegisterScreen extends StatefulWidget {
+class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  _RegisterScreenState createState() => _RegisterScreenState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool isVisible = false;
   final _key = GlobalKey<FormBuilderState>();
+  final _firstnameController = TextEditingController();
+  final _lastnameController = TextEditingController();
+  final _emailAddressController = TextEditingController();
+  final _phoneNumberController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  bool _loading = false;
+
+  register () async {
+    setState(() {
+      _loading = true;
+    });
+
+    final user = ref.read(userController);
+    FetchData f = await user.register(_firstnameController.text.trim(), _lastnameController.text.trim(), _emailAddressController.text.trim(), _passwordController.text.trim(), _phoneNumberController.text.trim());
+
+    setState(() {
+      _loading = false;
+    });
+
+    if(f.data !=null){
+      Loading.toast(text: "Vous avez reçu un mail de vérification", isSuccess: true);
+      context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
+    }else{
+      Loading.toast(text: "Echec de l'inscription, veuillez réessayer", isAlert: true);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
@@ -96,6 +127,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       bottom: 12,
                                     ),
                                     child: FormBuilderTextField(
+                                      controller: _lastnameController,
                                       name: 'name',
                                       validator: FormBuilderValidators.lastName(
                                         errorText: 'Message',
@@ -130,6 +162,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       bottom: 12,
                                     ),
                                     child: FormBuilderTextField(
+                                      controller: _firstnameController,
                                       name: 'firstNameS',
                                       validator: FormBuilderValidators.required(
                                         errorText: 'Message',
@@ -157,6 +190,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 12),
                           child: FormBuilderTextField(
+                            controller: _emailAddressController,
                             name: 'email',
                             validator: FormBuilderValidators.email(
                               errorText: 'Message',
@@ -178,6 +212,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 12),
                           child: FormBuilderTextField(
+                            controller: _phoneNumberController,
                             name: 'phone',
                             validator: FormBuilderValidators.phoneNumber(
                               errorText: 'Message',
@@ -199,6 +234,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 34),
                           child: FormBuilderTextField(
+                            controller: _passwordController,
                             name: 'password',
                             validator: FormBuilderValidators.password(),
                             obscureText: !isVisible,
@@ -225,8 +261,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         AppButton(
                           onPressed: () {
                             if (_key.currentState!.validate()) {
-                              log("onPressed");
-                              context.go(AppRoute.mailVerification);
+                              FocusScope.of(context).unfocus();
+                              register();
                             }
                           },
                           backgroundColor: AppColors.orange700,
