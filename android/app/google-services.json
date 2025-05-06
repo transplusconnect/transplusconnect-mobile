@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "352639369344",
+    "project_id": "transplusconnect",
+    "storage_bucket": "transplusconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352639369344:android:f75eabffda23de91362665",
+        "android_client_info": {
+          "package_name": "com.transplusconnect.transplusconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC81DSIooVJ-CLwi83JPy34oZEhLi84UlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

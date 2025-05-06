@@ -49,7 +49,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     if(f.data !=null){
       Loading.toast(text: "Vous avez reçu un mail de vérification", isSuccess: true);
-      context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
+      if(mounted){
+        context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
+      }
     }else{
       Loading.toast(text: "Echec de l'inscription, veuillez réessayer", isAlert: true);
     }
@@ -266,6 +268,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             }
                           },
                           backgroundColor: AppColors.orange700,
+
                           child: AppText(
                             appLocalizations.createMyAccount,
                             color: AppColors.white50,

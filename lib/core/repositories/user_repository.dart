@@ -200,6 +200,8 @@ class UserRepository {
         ),
       );
 
+      logd(response.data);
+
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;
       }else{

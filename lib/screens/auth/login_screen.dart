@@ -40,6 +40,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _loading = true;
     });
     final user = ref.read(userController);
+
+
     FetchData f = await user.login(_emailAddressController.text.trim(), _passwordController.text.trim());
 
     setState(() {
@@ -50,9 +52,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if(f.data!=null){
       Loading.toast(text: "Connexion réussi", isSuccess: true);
       if (isDriver) {
-        context.go(AppRoute.driverAuthBegin);
+        if(mounted){
+          context.go(AppRoute.driverAuthBegin);
+        }
       } else {
-        context.go(AppRoute.startUpView);
+        if(mounted){
+          context.go(AppRoute.startUpView);
+        }
       }
     }else{
       Loading.toast(text: "Echec de la connexion", isAlert: true);

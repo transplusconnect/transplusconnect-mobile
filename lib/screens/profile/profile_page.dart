@@ -63,7 +63,7 @@ class ProfilePage extends StatelessWidget {
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.car_crash),
+                leading: Image.asset("assets/icons/car_icon.png",width: 10,height: 10,),
                 title: AppText("Mes commandes",size: 16,weight: FontWeight.w600,),
                 trailing: Assets.svgs.arrowRight.svg(colorFilter:ColorFilter.mode(AppColors.orange700, BlendMode.srcIn),),
               ),
