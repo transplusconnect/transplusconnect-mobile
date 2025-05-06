@@ -1,0 +1,20 @@
+class ApiRoute {
+
+  //base url
+  static String baseAPIUrl = "https://api.transplusconnect.fr/api/";
+
+  //auth routes
+  static String login = "login";
+  static String register = "register";
+  static String verifyEmail = "verify-email";
+  static String validate2FA = "validate-2fa";
+  static String resendVerificationCode = "resend-verfication-code";
+  static String resend2FACode = "resend-2fa-code";
+  static String forgotPassword = "forgot-password";
+  static String resetPassword = "reset-password";
+  static String logout = "logout";
+  static String connectedUser = "connected-user";
+  static String socialRegister = "auth/social-register";
+  static String socialLogin = "auth/social-login";
+
+}

@@ -1,11 +1,13 @@
-import 'dart:developer';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
@@ -14,11 +16,66 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class MailVerificationScreen extends StatelessWidget {
-  const MailVerificationScreen({super.key, this.isPasswordForget = false});
-  final bool isPasswordForget;
+import '../../core/utils/loading.dart';
 
+class MailVerificationScreen extends ConsumerStatefulWidget {
+  final Map<String, dynamic> params;
+
+  const MailVerificationScreen({super.key, required this.params});
+  
+  _MailVerificationScreenState createState() => _MailVerificationScreenState();
+
+  
+}
+
+class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen> {
+  final _verificationCodeController = TextEditingController();
+  bool loading = false;
+  
+  verifyEmail() async {
+
+    if(!widget.params['isPasswordForget']){
+      setState(() {
+      loading = true;
+      });
+      final user = ref.read(userController);
+      FetchData f  = await user.verifyEmail(widget.params["email"], _verificationCodeController.text.trim());
+
+      setState(() {
+        loading = false;
+      });
+
+      if(f.data !=null){
+        Loading.toast(text: "Vérification réussi", isSuccess: true);
+        if (widget.params["isPasswordForget"] ) {
+        } else {
+          context.go(AppRoute.mailVerificationSuccess);
+        }
+      }else{
+        Loading.toast(text: "Echec de la vérification", isAlert: true);
+      }
+    }else{
+      context.go(AppRoute.resetPassword,
+          extra: {
+            "code":_verificationCodeController.text.trim(),
+            "email":widget.params["email"]
+          }
+      );
+    }
+  }
+
+  resendVerificationEmail () async {
+    final user = ref.read(userController);
+    FetchData f  = await user.resendVerificationCode(widget.params["email"]);
+
+    if(f.data !=null){
+      Loading.toast(text: "Email envoyé", isSuccess: true);
+    }else{
+      Loading.toast(text: "Une erreur s'est produite veuillez réessayer", isAlert: true);
+    }
+  }
   @override
+  
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 
@@ -75,6 +132,7 @@ class MailVerificationScreen extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       child: PinCodeTextField(
+                        controller: _verificationCodeController,
                         appContext: context,
                         length: 5,
                         animationType: AnimationType.fade,
@@ -104,34 +162,37 @@ class MailVerificationScreen extends StatelessWidget {
                       ),
                     ),
 
-                    Text.rich(
-                      TextSpan(
-                        children: [
+                    Visibility(
+                      visible: !widget.params["isPasswordForget"],
+                        child: Text.rich(
                           TextSpan(
-                            text: '${appLocalizations.codeNotReceive}\n',
-                          ),
-                          TextSpan(
-                            text: appLocalizations.resend,
-                            recognizer:
+                            children: [
+                              TextSpan(
+                                text: '${appLocalizations.codeNotReceive}\n',
+                              ),
+                              TextSpan(
+                                text: appLocalizations.resend,
+                                recognizer:
                                 TapGestureRecognizer()
                                   ..onTap = () {
-                                    log("on Tap");
+                                    resendVerificationEmail();
                                   },
+                                style: TextStyle(
+                                  color: AppColors.orange700,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.orange700,
+                                ),
+                              ),
+                            ],
+
                             style: TextStyle(
-                              color: AppColors.orange700,
-                              decoration: TextDecoration.underline,
-                              decorationColor: AppColors.orange700,
+                              color: AppColors.black500,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ],
-
-                        style: TextStyle(
-                          color: AppColors.black500,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          textAlign: TextAlign.center,
                         ),
-                      ),
-                      textAlign: TextAlign.center,
                     ),
 
                     Padding(
@@ -144,11 +205,7 @@ class MailVerificationScreen extends StatelessWidget {
                           color: AppColors.white50,
                         ),
                         onPressed: () {
-                          if (isPasswordForget) {
-                            context.go(AppRoute.resetPassword);
-                          } else {
-                            context.go(AppRoute.mailVerificationSuccess);
-                          }
+                          verifyEmail();
                         },
                       ),
                     ),

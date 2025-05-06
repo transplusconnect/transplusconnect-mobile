@@ -1,7 +1,7 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
@@ -12,17 +12,49 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class ResetPasswordScreen extends StatefulWidget {
-  const ResetPasswordScreen({super.key});
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
+import '../../../core/utils/loading.dart';
+import '../../role-choosing/choose_role.dart';
+
+class ResetPasswordScreen extends ConsumerStatefulWidget {
+  final Map<String, dynamic> params;
+  const ResetPasswordScreen({super.key, required this.params});
 
   @override
-  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+  _ResetPasswordScreenState createState() => _ResetPasswordScreenState();
 }
 
-class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
+class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   final _key = GlobalKey<FormBuilderState>();
   bool isVisible = false;
   bool isConfirmVisible = false;
+  final _passwordController = TextEditingController();
+  final _passwordConfirmationController = TextEditingController();
+  bool loading = false;
+
+  resetPassword() async{
+    setState(() {
+      loading = true;
+    });
+
+    final user = ref.read(userController);
+    FetchData f  = await user.resetPassword(widget.params["email"], widget.params["code"], _passwordController.text.trim(), _passwordConfirmationController.text.trim());
+
+    setState(() {
+      loading = false;
+    });
+    if(f.data !=null){
+      Loading.toast(text: "Changement éffectué", isSuccess: true);
+      if (isDriver) {
+        context.go(AppRoute.driverAuthBegin);
+      } else {
+        context.go(AppRoute.startUpView);
+      }
+    }else{
+      Loading.toast(text: "Une erreur s'est produite , veuillez réessayer", isAlert: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +129,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 6, bottom: 6),
                         child: FormBuilderTextField(
+                          controller: _passwordController,
                           name: 'password',
                           validator: FormBuilderValidators.password(),
                           obscureText: !isVisible,
@@ -128,6 +161,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 6, bottom: 30),
                         child: FormBuilderTextField(
+                          controller: _passwordConfirmationController,
                           name: 'confPassword',
                           validator: FormBuilderValidators.password(),
                           obscureText: !isConfirmVisible,
@@ -156,8 +190,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         child: AppButton(
                           onPressed: () {
                             if (_key.currentState!.validate()) {
-                              log("onPressed");
-                              context.go(AppRoute.login);
+                              resetPassword();
                             }
                           },
                           backgroundColor: AppColors.orange700,

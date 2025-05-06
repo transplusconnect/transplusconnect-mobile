@@ -3,27 +3,61 @@ import 'dart:developer';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
+import 'package:transplusconnect/core/utils/loading.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
-class LoginScreen extends StatefulWidget {
+import '../../core/config/providers.dart';
+
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  _LoginScreenState createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool isVisible = false;
   final _key = GlobalKey<FormBuilderState>();
+  final TextEditingController _emailAddressController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+
+  bool _loading = false;
+
+  void login() async {
+    setState(() {
+      _loading = true;
+    });
+    final user = ref.read(userController);
+    FetchData f = await user.login(_emailAddressController.text.trim(), _passwordController.text.trim());
+
+    setState(() {
+      _loading = false;
+    });
+    logd(f);
+
+    if(f.data!=null){
+      Loading.toast(text: "Connexion réussi", isSuccess: true);
+      if (isDriver) {
+        context.go(AppRoute.driverAuthBegin);
+      } else {
+        context.go(AppRoute.startUpView);
+      }
+    }else{
+      Loading.toast(text: "Echec de la connexion", isAlert: true);
+    }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 12),
                           child: FormBuilderTextField(
+                            controller: _emailAddressController ,
                             name: 'email',
                             validator: FormBuilderValidators.email(
                               errorText: 'Message',
@@ -110,6 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 6),
                           child: FormBuilderTextField(
+                            controller: _passwordController,
                             name: 'password',
                             validator: FormBuilderValidators.password(),
                             obscureText: !isVisible,
@@ -157,12 +193,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: AppButton(
                             onPressed: () {
                               if (_key.currentState!.validate()) {
-                                log("onPressed");
-                                if (isDriver) {
-                                  context.go(AppRoute.driverAuthBegin);
-                                } else {
-                                  context.go(AppRoute.startUpView);
-                                }
+                                  FocusScope.of(context).unfocus();
+                                  login();
                               }
                             },
                             backgroundColor: AppColors.orange700,

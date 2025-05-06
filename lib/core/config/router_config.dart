@@ -106,7 +106,7 @@ final myGoRouter = GoRouter(
           path: AppRoute.mailVerification,
           builder:
               (context, state) => MailVerificationScreen(
-                isPasswordForget: (state.extra as bool? ?? false),
+                params : state.extra as Map<String, dynamic>,
               ),
         ),
         GoRoute(
@@ -123,7 +123,9 @@ final myGoRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoute.resetPassword,
-          builder: (context, state) => ResetPasswordScreen(),
+          builder: (context, state) => ResetPasswordScreen(
+           params : state.extra as Map<String, dynamic>,
+          ),
         ),
 
         // Driver Auth
