@@ -63,6 +63,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '352639369344',
     projectId: 'transplusconnect',
     storageBucket: 'transplusconnect.firebasestorage.app',
+    iosClientId: '352639369344-94uvcoc3c5i6fsrqdon7skje0ub1fa07.apps.googleusercontent.com',
     iosBundleId: 'com.transplusconnect.transplusconnect',
   );
 }

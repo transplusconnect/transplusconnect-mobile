@@ -12,7 +12,12 @@
           "package_name": "com.transplusconnect.transplusconnect"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyC81DSIooVJ-CLwi83JPy34oZEhLi84UlQ"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "352639369344-94uvcoc3c5i6fsrqdon7skje0ub1fa07.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.transplusconnect.transplusconnect"
+              }
+            }
+          ]
         }
       }
     }

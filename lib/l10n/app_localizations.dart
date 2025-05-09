@@ -794,6 +794,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Parcourir mes fichiers'**
   String get getFiles;
+
+  /// No description provided for @resetPasswordCodeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de réinitialisation envoyé. Vérifiez votre email.'**
+  String get resetPasswordCodeSent;
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur s\'est produite, veuillez réessayer'**
+  String get errorOccurred;
+
+  /// No description provided for @enterValidEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez fournir un email valide'**
+  String get enterValidEmail;
+
+  /// No description provided for @changeMade.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changement éffectué'**
+  String get changeMade;
+
+  /// No description provided for @enterValidPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe doit contenir au moins six (06) caratères'**
+  String get enterValidPassword;
+
+  /// No description provided for @loggedIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion réussi'**
+  String get loggedIn;
+
+  /// No description provided for @connectionFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Echec de la connexion, veuillez réessayer'**
+  String get connectionFailed;
+
+  /// No description provided for @authSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Authentification réussi'**
+  String get authSuccess;
+
+  /// No description provided for @sentVerificationMail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez reçu un mail de vérification'**
+  String get sentVerificationMail;
+
+  /// No description provided for @registerFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Echec de l\'inscription, veuillez réessayer'**
+  String get registerFailed;
+
+  /// No description provided for @verificationDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification réussi'**
+  String get verificationDone;
+
+  /// No description provided for @verificationFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Echec de la vérification'**
+  String get verificationFailed;
+
+  /// No description provided for @emailSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email envoyé'**
+  String get emailSent;
+
+  /// No description provided for @required.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champs requis'**
+  String get required;
+
+  /// No description provided for @enterValidPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez fournir un numéro de téléphone valide'**
+  String get enterValidPhone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -19,6 +19,8 @@ import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 import '../../core/config/providers.dart';
+import '../../core/utils/app_constants.dart';
+import '../../core/utils/storage_manager.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -40,8 +42,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _loading = true;
     });
     final user = ref.read(userController);
-
-
     FetchData f = await user.login(_emailAddressController.text.trim(), _passwordController.text.trim());
 
     setState(() {
@@ -50,20 +50,42 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     logd(f);
 
     if(f.data!=null){
-      Loading.toast(text: "Connexion réussi", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.loggedIn , isSuccess: true);
       if (isDriver) {
-        if(mounted){
-          context.go(AppRoute.driverAuthBegin);
-        }
+        context.go(AppRoute.driverAuthBegin);
       } else {
-        if(mounted){
-          context.go(AppRoute.startUpView);
-        }
+        context.go(AppRoute.mailVerification);
       }
     }else{
-      Loading.toast(text: "Echec de la connexion", isAlert: true);
+      Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
     }
-}
+  }
+
+  googleAuthentication () async {
+
+    final user = ref.read(userController);
+    FetchData f = await user.signInWithGoogle();
+    if(f.data !=null){
+      String? idToken = f.data.user!.getIdToken();
+      if(context.mounted && idToken != null){
+        Loading.show();
+        FetchData fSocialLogin =  await ref.read(userController).socialLogin(idToken);
+        Loading.dismiss();
+        if(fSocialLogin.data!=null){
+          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, f.data["access_token"]);
+          StorageManager.saveStringValue(AppConstants.USERID, f.data["user"]["id"]);
+          Loading.toast(text: AppLocalizations.of(context)!.authSuccess, isSuccess: true);
+          context.go('/');
+        }else{
+          Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+        }
+      }else{
+        Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+      }
+    }else{
+      Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +154,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             controller: _emailAddressController ,
                             name: 'email',
                             validator: FormBuilderValidators.email(
-                              errorText: 'Message',
+                              errorText: appLocalizations.enterValidEmail,
                             ),
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
@@ -153,7 +175,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: FormBuilderTextField(
                             controller: _passwordController,
                             name: 'password',
-                            validator: FormBuilderValidators.password(),
+                            validator: FormBuilderValidators.password(
+                              minLength: 6,
+                              errorText: appLocalizations.enterValidPassword
+                            ),
                             obscureText: !isVisible,
                             keyboardType: TextInputType.visiblePassword,
                             textInputAction: TextInputAction.done,
@@ -203,6 +228,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   login();
                               }
                             },
+                            loading: _loading,
                             backgroundColor: AppColors.orange700,
                             child: AppText(
                               appLocalizations.connect,
@@ -243,7 +269,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                         AppButton(
                           onPressed: () {
-                            log("onPressed");
+                            FocusScope.of(context).unfocus();
+                            googleAuthentication();
                           },
                           backgroundColor: AppColors.white50,
                           borderColor: AppColors.orange700,

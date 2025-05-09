@@ -31,6 +31,13 @@ class MailVerificationScreen extends ConsumerStatefulWidget {
 class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen> {
   final _verificationCodeController = TextEditingController();
   bool loading = false;
+
+  maskUserMail() async {
+     List<String> parts = widget.params['email'].splice('@');
+     String name = parts[0];
+     String maskedMail = name.length >2 ? '${name.substring(0,2)}${'*'* (name.length-2)}@${parts[1]}':'***@${parts[1]}';
+     return maskedMail;
+  }
   
   verifyEmail() async {
 
@@ -46,13 +53,12 @@ class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen>
       });
 
       if(f.data !=null){
-        Loading.toast(text: "Vérification réussi", isSuccess: true);
-        if (widget.params["isPasswordForget"] ) {
-        } else {
+        Loading.toast(text: AppLocalizations.of(context)!.loggedIn, isSuccess: true);
+        if (!widget.params["isPasswordForget"] ) {
           context.go(AppRoute.mailVerificationSuccess);
         }
       }else{
-        Loading.toast(text: "Echec de la vérification", isAlert: true);
+        Loading.toast(text: AppLocalizations.of(context)!.verificationFailed, isAlert: true);
       }
     }else{
       context.go(AppRoute.resetPassword,
@@ -71,7 +77,7 @@ class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen>
     if(f.data !=null){
       Loading.toast(text: "Email envoyé", isSuccess: true);
     }else{
-      Loading.toast(text: "Une erreur s'est produite veuillez réessayer", isAlert: true);
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true);
     }
   }
   @override
@@ -114,7 +120,7 @@ class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen>
                           children: [
                             TextSpan(text: '${appLocalizations.codeSend} '),
                             TextSpan(
-                              text: 'be******@gmail.com',
+                              text: maskUserMail(),
                               style: TextStyle(fontWeight: FontWeight.w600),
                             ),
                           ],

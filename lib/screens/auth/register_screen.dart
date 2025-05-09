@@ -11,7 +11,9 @@ import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/loading.dart';
+import 'package:transplusconnect/core/utils/storage_manager.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -48,12 +50,37 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
 
     if(f.data !=null){
-      Loading.toast(text: "Vous avez reçu un mail de vérification", isSuccess: true);
-      if(mounted){
-        context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
+      Loading.toast(text: AppLocalizations.of(context)!.sentVerificationMail, isSuccess: true);
+      context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
+    }else{
+      Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
+    }
+  }
+
+  googleAuthentication () async {
+
+    final user = ref.read(userController);
+    FetchData f = await user.signInWithGoogle();
+
+    if(f.data !=null){
+      String? idToken = f.data.user!.getIdToken();
+      if(context.mounted && idToken != null){
+        Loading.show();
+        FetchData fSocialRegister =  await ref.read(userController).socialRegister(idToken);
+        Loading.dismiss();
+        if(fSocialRegister.data!=null){
+          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, f.data["access_token"]);
+          StorageManager.saveStringValue(AppConstants.USERID, f.data["user"]["id"]);
+          Loading.toast(text:AppLocalizations.of(context)!.authSuccess, isSuccess: true);
+          context.go(AppRoute.startUpView);
+        }else{
+          Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
+        }
+      }else{
+        Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
     }else{
-      Loading.toast(text: "Echec de l'inscription, veuillez réessayer", isAlert: true);
+      Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }
   }
   @override
@@ -132,7 +159,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                       controller: _lastnameController,
                                       name: 'name',
                                       validator: FormBuilderValidators.lastName(
-                                        errorText: 'Message',
+                                        errorText:appLocalizations.required,
                                       ),
                                       keyboardType: TextInputType.name,
                                       textInputAction: TextInputAction.next,
@@ -167,7 +194,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                       controller: _firstnameController,
                                       name: 'firstNameS',
                                       validator: FormBuilderValidators.required(
-                                        errorText: 'Message',
+                                        errorText: appLocalizations.required,
                                       ),
                                       keyboardType: TextInputType.name,
                                       textInputAction: TextInputAction.next,
@@ -195,7 +222,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             controller: _emailAddressController,
                             name: 'email',
                             validator: FormBuilderValidators.email(
-                              errorText: 'Message',
+                              errorText: AppLocalizations.of(context)!.enterValidEmail,
                             ),
                             keyboardType: TextInputType.emailAddress,
                             textInputAction: TextInputAction.next,
@@ -217,7 +244,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             controller: _phoneNumberController,
                             name: 'phone',
                             validator: FormBuilderValidators.phoneNumber(
-                              errorText: 'Message',
+                              errorText: appLocalizations.enterValidPhone,
                             ),
                             keyboardType: TextInputType.phone,
                             textInputAction: TextInputAction.next,
@@ -238,7 +265,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           child: FormBuilderTextField(
                             controller: _passwordController,
                             name: 'password',
-                            validator: FormBuilderValidators.password(),
+                            validator: FormBuilderValidators.password(
+                                minLength: 6,
+                                errorText: AppLocalizations.of(context)!.enterValidPassword
+                            ),
                             obscureText: !isVisible,
                             keyboardType: TextInputType.visiblePassword,
                             textInputAction: TextInputAction.done,
@@ -267,8 +297,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               register();
                             }
                           },
+                          loading: _loading,
                           backgroundColor: AppColors.orange700,
-
                           child: AppText(
                             appLocalizations.createMyAccount,
                             color: AppColors.white50,
@@ -307,7 +337,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
                         AppButton(
                           onPressed: () {
-                            log("onPressed");
+                           FocusScope.of(context).unfocus();
+                           googleAuthentication();
                           },
                           backgroundColor: AppColors.white50,
                           borderColor: AppColors.orange700,

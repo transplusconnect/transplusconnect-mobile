@@ -362,4 +362,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get getFiles => 'Parcourir mes fichiers';
+
+  @override
+  String get resetPasswordCodeSent => 'Code de réinitialisation envoyé. Vérifiez votre email.';
+
+  @override
+  String get errorOccurred => 'Une erreur s\'est produite, veuillez réessayer';
+
+  @override
+  String get enterValidEmail => 'Veuillez fournir un email valide';
+
+  @override
+  String get changeMade => 'Changement éffectué';
+
+  @override
+  String get enterValidPassword => 'Le mot de passe doit contenir au moins six (06) caratères';
+
+  @override
+  String get loggedIn => 'Connexion réussi';
+
+  @override
+  String get connectionFailed => 'Echec de la connexion, veuillez réessayer';
+
+  @override
+  String get authSuccess => 'Authentification réussi';
+
+  @override
+  String get sentVerificationMail => 'Vous avez reçu un mail de vérification';
+
+  @override
+  String get registerFailed => 'Echec de l\'inscription, veuillez réessayer';
+
+  @override
+  String get verificationDone => 'Vérification réussi';
+
+  @override
+  String get verificationFailed => 'Echec de la vérification';
+
+  @override
+  String get emailSent => 'Email envoyé';
+
+  @override
+  String get required => 'Champs requis';
+
+  @override
+  String get enterValidPhone => 'Veuillez fournir un numéro de téléphone valide';
 }
