@@ -45,14 +45,14 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       loading = false;
     });
     if(f.data !=null){
-      Loading.toast(text: "Changement éffectué", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.changeMade, isSuccess: true);
       if (isDriver) {
         context.go(AppRoute.driverAuthBegin);
       } else {
         context.go(AppRoute.startUpView);
       }
     }else{
-      Loading.toast(text: "Une erreur s'est produite , veuillez réessayer", isAlert: true);
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true);
     }
   }
 
@@ -131,7 +131,10 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                         child: FormBuilderTextField(
                           controller: _passwordController,
                           name: 'password',
-                          validator: FormBuilderValidators.password(),
+                          validator: FormBuilderValidators.password(
+                            minLength: 6,
+                              errorText: appLocalizations.enterValidPassword
+                          ),
                           obscureText: !isVisible,
                           keyboardType: TextInputType.visiblePassword,
                           textInputAction: TextInputAction.next,
@@ -163,7 +166,10 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                         child: FormBuilderTextField(
                           controller: _passwordConfirmationController,
                           name: 'confPassword',
-                          validator: FormBuilderValidators.password(),
+                          validator: FormBuilderValidators.password(
+                              minLength: 6,
+                              errorText: appLocalizations.enterValidPassword
+                          ),
                           obscureText: !isConfirmVisible,
                           keyboardType: TextInputType.visiblePassword,
                           textInputAction: TextInputAction.done,
@@ -193,6 +199,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                               resetPassword();
                             }
                           },
+                          loading: loading,
                           backgroundColor: AppColors.orange700,
                           child: AppText(
                             appLocalizations.createPassword,

@@ -120,6 +120,20 @@
     "authMyAccount": "Authentifier mon compte",
     "infosInPending": "Vos informations sont en cours de vérification",
     "infosInPendingMsg": "Nous vous tiendrons informé de son évolution. En attendant, vous pouvez voir les annonces.",
-    "getFiles": "Parcourir mes fichiers"
-
+    "getFiles": "Parcourir mes fichiers",
+    "resetPasswordCodeSent" :"Code de réinitialisation envoyé. Vérifiez votre email.",
+    "errorOccurred":"Une erreur s'est produite, veuillez réessayer",
+    "enterValidEmail" : "Veuillez fournir un email valide",
+    "changeMade" : "Changement éffectué",
+     "enterValidPassword" : "Le mot de passe doit contenir au moins six (06) caratères",
+     "loggedIn" : "Connexion réussi",
+     "connectionFailed" : "Echec de la connexion, veuillez réessayer",
+     "authSuccess" : "Authentification réussi",
+     "sentVerificationMail" : "Vous avez reçu un mail de vérification",
+     "registerFailed" : "Echec de l'inscription, veuillez réessayer",
+     "verificationDone" : "Vérification réussi",
+     "verificationFailed" : "Echec de la vérification",
+    "emailSent" : "Email envoyé",
+    "required" : "Champs requis",
+    "enterValidPhone" : "Veuillez fournir un numéro de téléphone valide"
 }

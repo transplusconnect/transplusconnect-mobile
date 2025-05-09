@@ -13,6 +13,7 @@ class AppButton extends StatelessWidget {
     this.shadow,
     this.height,
     this.width,
+    this.loading = false,
     required this.onPressed,
   });
   final Widget? child;
@@ -22,6 +23,7 @@ class AppButton extends StatelessWidget {
   final bool? shadow;
   final double? height;
   final double? width;
+  final bool? loading;
 
   final void Function()? onPressed;
 
@@ -31,7 +33,7 @@ class AppButton extends StatelessWidget {
       height: height ?? 46,
       width: width ?? 100.w,
       child: ElevatedButton(
-        onPressed: onPressed,
+        onPressed: loading!=null && loading== false?onPressed: (){},
         style: ElevatedButton.styleFrom(
           elevation: shadow != null ? (shadow! ? 1 : 0) : 1,
           backgroundColor: backgroundColor ?? AppColors.orange700,
@@ -44,6 +46,16 @@ class AppButton extends StatelessWidget {
           ),
         ),
         child:
+            loading !=null && loading == true ?
+              Center(
+                child: SizedBox(
+                  height: 30,
+                  width: 30,
+                  child: CircularProgressIndicator(
+                    backgroundColor: AppColors.white50,
+                  ),
+                ),
+              ):
             child ??
             (title != null
                 ? AppText(

@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/storage_manager.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class UserRepository {
   Ref ref;
@@ -308,6 +310,32 @@ class UserRepository {
     } on DioException catch (e){
       logd(e.message);
       f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
+  Future<FetchData> signInWithGoogle() async {
+    FetchData f = FetchData(data: null,error: null);
+    // Trigger the authentication flow
+    final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+    // Obtain the auth details from the request
+    final GoogleSignInAuthentication? googleAuth = await googleUser?.authentication;
+
+    // Create a new credential
+    final credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth?.accessToken,
+      idToken: googleAuth?.idToken,
+    );
+
+    // Once signed in, get UserCredential
+    UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+
+    if(userCredential.user != null){
+      f.data = userCredential;
+    }else{
+      f.error = "Echec de la connexion via google";
     }
 
     return f;

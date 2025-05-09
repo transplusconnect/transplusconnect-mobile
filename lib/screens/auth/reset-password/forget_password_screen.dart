@@ -42,7 +42,7 @@ class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
     });
 
     if(f.data !=null){
-      Loading.toast(text: "Code de réinitialisation envoyé. Vérifiez votre email.", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.resetPasswordCodeSent, isSuccess: true);
       context.go(
         AppRoute.mailVerification,
         extra: {
@@ -51,7 +51,7 @@ class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
         },
       );
     }else{
-      Loading.toast(text: "Une erreur s'est produite, veuillez réessayer", isAlert: true);
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true);
     }
   }
 
@@ -131,7 +131,7 @@ class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
                           controller: _emailAddressController,
                           name: 'email',
                           validator: FormBuilderValidators.email(
-                            errorText: 'Message',
+                            errorText:appLocalizations.enterValidEmail,
                           ),
                           keyboardType: TextInputType.emailAddress,
                           textInputAction: TextInputAction.done,
@@ -151,6 +151,7 @@ class _ForgetPasswordScreenState extends ConsumerState<ForgetPasswordScreen> {
                               sendResetCode();
                             }
                           },
+                          loading: loading,
                           backgroundColor: AppColors.orange700,
                           child: AppText(
                             appLocalizations.sendMeCode,

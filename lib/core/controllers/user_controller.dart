@@ -123,6 +123,13 @@ class UserController {
     return result;
   }
 
+  Future <FetchData> signInWithGoogle () async {
+    FetchData result = FetchData(data: null, error : "");
+    result = await ref.read(userRepository).signInWithGoogle();
+
+    return result;
+  }
+
   Future<FetchData> socialLogin (String idToken) async{
     Map<String, dynamic> data = {
       "idToken" : idToken
