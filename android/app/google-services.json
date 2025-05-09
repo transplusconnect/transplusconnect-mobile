@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "352639369344",
+    "project_id": "transplusconnect",
+    "storage_bucket": "transplusconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352639369344:android:f75eabffda23de91362665",
+        "android_client_info": {
+          "package_name": "com.transplusconnect.transplusconnect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC81DSIooVJ-CLwi83JPy34oZEhLi84UlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "352639369344-94uvcoc3c5i6fsrqdon7skje0ub1fa07.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.transplusconnect.transplusconnect"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
