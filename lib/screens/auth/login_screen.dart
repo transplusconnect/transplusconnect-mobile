@@ -42,48 +42,76 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _loading = true;
     });
     final user = ref.read(userController);
-    FetchData f = await user.login(_emailAddressController.text.trim(), _passwordController.text.trim());
+    FetchData f = await user.login(
+      _emailAddressController.text.trim(),
+      _passwordController.text.trim(),
+    );
 
     setState(() {
       _loading = false;
     });
     logd(f);
 
-    if(f.data!=null){
-      Loading.toast(text: AppLocalizations.of(context)!.loggedIn , isSuccess: true);
+    if (f.data != null) {
+      Loading.toast(
+        text: AppLocalizations.of(context)!.loggedIn,
+        isSuccess: true,
+      );
       if (isDriver) {
-        context.go(AppRoute.driverAuthBegin);
+        context.go(AppRoute.driverAuthBegin, extra: f.data);
       } else {
-        context.go(AppRoute.mailVerification);
+        context.go(AppRoute.mailVerification, extra: f.data);
       }
-    }else{
-      Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+    } else {
+      Loading.toast(
+        text: AppLocalizations.of(context)!.connectionFailed,
+        isAlert: true,
+      );
     }
   }
 
-  googleAuthentication () async {
-
+  googleAuthentication() async {
     final user = ref.read(userController);
     FetchData f = await user.signInWithGoogle();
-    if(f.data !=null){
+    if (f.data != null) {
       String? idToken = f.data.user!.getIdToken();
-      if(context.mounted && idToken != null){
+      if (context.mounted && idToken != null) {
         Loading.show();
-        FetchData fSocialLogin =  await ref.read(userController).socialLogin(idToken);
+        FetchData fSocialLogin = await ref
+            .read(userController)
+            .socialLogin(idToken);
         Loading.dismiss();
-        if(fSocialLogin.data!=null){
-          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, f.data["access_token"]);
-          StorageManager.saveStringValue(AppConstants.USERID, f.data["user"]["id"]);
-          Loading.toast(text: AppLocalizations.of(context)!.authSuccess, isSuccess: true);
+        if (fSocialLogin.data != null) {
+          StorageManager.saveStringValue(
+            AppConstants.ACCESSTOKEN,
+            f.data["access_token"],
+          );
+          StorageManager.saveStringValue(
+            AppConstants.USERID,
+            f.data["user"]["id"],
+          );
+          Loading.toast(
+            text: AppLocalizations.of(context)!.authSuccess,
+            isSuccess: true,
+          );
           context.go('/');
-        }else{
-          Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+        } else {
+          Loading.toast(
+            text: AppLocalizations.of(context)!.connectionFailed,
+            isAlert: true,
+          );
         }
-      }else{
-        Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+      } else {
+        Loading.toast(
+          text: AppLocalizations.of(context)!.connectionFailed,
+          isAlert: true,
+        );
       }
-    }else{
-      Loading.toast(text: AppLocalizations.of(context)!.connectionFailed, isAlert: true);
+    } else {
+      Loading.toast(
+        text: AppLocalizations.of(context)!.connectionFailed,
+        isAlert: true,
+      );
     }
   }
 
@@ -151,7 +179,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.only(top: 6, bottom: 12),
                           child: FormBuilderTextField(
-                            controller: _emailAddressController ,
+                            controller: _emailAddressController,
                             name: 'email',
                             validator: FormBuilderValidators.email(
                               errorText: appLocalizations.enterValidEmail,
@@ -177,7 +205,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             name: 'password',
                             validator: FormBuilderValidators.password(
                               minLength: 6,
-                              errorText: appLocalizations.enterValidPassword
+                              errorText: appLocalizations.enterValidPassword,
                             ),
                             obscureText: !isVisible,
                             keyboardType: TextInputType.visiblePassword,
@@ -224,8 +252,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: AppButton(
                             onPressed: () {
                               if (_key.currentState!.validate()) {
-                                  FocusScope.of(context).unfocus();
-                                  login();
+                                FocusScope.of(context).unfocus();
+                                login();
                               }
                             },
                             loading: _loading,

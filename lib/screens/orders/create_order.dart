@@ -1,23 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mobkit_dashed_border/mobkit_dashed_border.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/models/nature_model.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
+import 'package:transplusconnect/gen/assets.gen.dart';
+import 'package:transplusconnect/gen/fonts.gen.dart';
 
 import '../../core/utils/app_color.dart';
 
-class CreateOrder extends StatefulWidget {
+class CreateOrder extends ConsumerStatefulWidget {
   const CreateOrder({super.key});
 
   @override
-  State<CreateOrder> createState() => _CreateOrderState();
+  ConsumerState<CreateOrder> createState() => _CreateOrderState();
 }
 
-class _CreateOrderState extends State<CreateOrder> {
-  
+class _CreateOrderState extends ConsumerState<CreateOrder> {
   late int actualStep = 1;
   late double progressValue = 0.2;
   late double formProgressTracker = 1.0;
@@ -26,12 +31,17 @@ class _CreateOrderState extends State<CreateOrder> {
   int currentIndex = 0;
 
   final List<String> orderNature = ['fragile', 'alimentaire'];
-  final List<String> orderWeight = ['kg','t'];
+  final List<String> orderWeight = ['kg', 't'];
 
   final _orderDetailFormkey = GlobalKey<FormBuilderState>();
   String? selectOrderNature;
+  bool helpToChargement = false;
+  int nbEtage = 0;
+  String? category;
+  String? colisType;
+  List<Nature>? natures;
 
-  void handlePageChange ( int newPageIndex){
+  void handlePageChange(int newPageIndex) {
     setState(() {
       currentIndex = newPageIndex;
     });
@@ -41,6 +51,9 @@ class _CreateOrderState extends State<CreateOrder> {
   void initState() {
     super.initState();
     _pageViewController = PageController();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      await ref.read(naturesStateNotifier.notifier).getNatures();
+    });
   }
 
   @override
@@ -51,713 +64,1348 @@ class _CreateOrderState extends State<CreateOrder> {
 
   @override
   Widget build(BuildContext context) {
+    natures = ref.watch(naturesStateNotifier);
     return Scaffold(
       body: SafeArea(
-          child: Column(
-            children: [
-              SizedBox(height: 2.h,),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w),
-                child:Row(
-                  children: [
-                    GestureDetector(
-                      onTap : (){
-                        context.go('/');
-                      },
-                      child: Container(
-                        height: 50,
-                        width: 50,
-                        decoration: BoxDecoration(
-                          color: AppColors.orange50,
-                          borderRadius: BorderRadius.circular(25),
-                          border: Border.all(color: AppColors.orange100),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Image.asset('${AppConstants.IMAGESBASE}arrow_back.png'),
+        child: Column(
+          children: [
+            SizedBox(height: 2.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5.w),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      context.go('/');
+                    },
+                    child: Container(
+                      height: 50,
+                      width: 50,
+                      decoration: BoxDecoration(
+                        color: AppColors.orange50,
+                        borderRadius: BorderRadius.circular(25),
+                        border: Border.all(color: AppColors.orange100),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Image.asset(
+                          '${AppConstants.IMAGESBASE}arrow_back.png',
                         ),
                       ),
                     ),
-                    SizedBox(
-                      width: 2.w,
-                    ),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AppText('$actualStep/4'),
-                          AppText(
-                            actualStep==1?'Point de départ et destination':actualStep==2?'Détails du colis':actualStep==4?'Récapitulatif de la livraison':'Paiement',
-                            color: AppColors.black400,
-                            weight: FontWeight.w600,
-                            size: 20,
-                          )
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 1.h,
-              ),
-              LinearProgressIndicator(
-                value: progressValue,
-                color: AppColors.orange700,
-                borderRadius: BorderRadius.only(topRight: Radius.circular(24),bottomRight: Radius.circular(24)),
-              ),
-
-              Expanded(
-                child: PageView(
-                  controller: _pageViewController,
-                  onPageChanged: handlePageChange,
-                  physics: NeverScrollableScrollPhysics(),
-                  children: [
-                    // Step one page
-                    Stack(
+                  ),
+                  SizedBox(width: 2.w),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
-                          height: 80.h,
-                          width: 100.w,
-                          child: Image.asset('${AppConstants.IMAGESBASE}map-image.png', fit: BoxFit.fill,),
+                        AppText('$actualStep/4'),
+                        AppText(
+                          actualStep == 1
+                              ? 'Point de départ et destination'
+                              : actualStep == 2
+                              ? 'Détails du colis'
+                              : actualStep == 4
+                              ? 'Récapitulatif de la livraison'
+                              : 'Paiement',
+                          color: AppColors.black400,
+                          weight: FontWeight.w600,
+                          size: 20,
                         ),
-                        Positioned(
-                          bottom: 0,
-                          child: SizedBox(
-                            height: 78.h,
-                            width: 100.w,
-                            child:DraggableScrollableSheet(
-                                initialChildSize: 0.2,
-                                maxChildSize: 0.9,
-                                minChildSize: 0.2,
-                                expand: true,
-                                builder: (BuildContext context, ScrollController scrollController){
-                                  return SizedBox.expand(
-                                    child: DecoratedBox(decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-                                      color: Colors.white,
-                                    ),
-                                      child:CustomScrollView(
-                                        controller: scrollController,
-                                        slivers: [
-                                          SliverToBoxAdapter(
-                                            child: Padding(
-                                              padding: EdgeInsets.symmetric(vertical: 2.h, horizontal: 5.w),
-                                              child: Column(
-                                                children: [
-                                                  Container(
-                                                    height: 4,
-                                                    width: 32,
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.horizontal(left:Radius.circular(100), right: Radius.circular(100)),
-                                                      color: AppColors.orange50,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    height: 2.h,
-                                                  ),
-                                                  Visibility(
-                                                      visible: formProgressTracker==1.0,
-                                                      child: Column(
-                                                        children: [
-                                                          AppText(
-                                                            "Définissez le point de départ et la destination de votre colis ",
-                                                            color: AppColors.black500,
-                                                            weight: FontWeight.w600,
-                                                            size: 22,
-                                                          ),
-                                                          AppButton(
-                                                            onPressed: () {
-                                                              setState(() {
-                                                                formProgressTracker = 1.5;
-                                                              });
-                                                            },
-                                                            shadow: false,
-                                                            backgroundColor: AppColors.orange100,
-                                                            child: AppText("Continuer",
-                                                                color: AppColors.white50,
-                                                                weight: FontWeight.w600,
-                                                                size: 16),
-                                                          ),
-                                                        ],
-                                                      )
-                                                  ),
-
-                                                  //Order location resume
-                                                  Visibility(
-                                                      visible: formProgressTracker ==1.5,
-                                                      child: Column(
-                                                        children: [
-                                                          Row(
-                                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                            children: [
-                                                              Column(
-                                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                                children: [
-                                                                  AppText('Distance',
-                                                                    size: 14,
-                                                                    weight: FontWeight.w600,),
-                                                                  SizedBox(height: 1.h,),
-                                                                  AppText('43,6 km',
-                                                                    size: 26,
-                                                                    weight: FontWeight.w600,)
-                                                                ],
-                                                              ),
-                                                              Column(
-                                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                                children: [
-                                                                  AppText('Estimation du prix',
-                                                                    size: 14,
-                                                                    weight: FontWeight.w600,),
-                                                                  SizedBox(height: 1.h,),
-                                                                  AppText("34\$",
-                                                                    weight: FontWeight.w600,
-                                                                    size: 26,
-                                                                    color: AppColors.orange700,),
-                                                                ],
-                                                              )
-                                                            ],
-                                                          ),
-                                                          SizedBox(height: 2.h,),
-                                                          Row(
-                                                            mainAxisAlignment: MainAxisAlignment.start,
-                                                            children: [
-                                                              SizedBox(
-                                                                width: 10.w,
-                                                                child: Column(
-                                                                  children: [
-                                                                    Container(
-                                                                      height: 26,
-                                                                      width: 26,
-                                                                      decoration: BoxDecoration(
-                                                                        color: AppColors.black50,
-                                                                        borderRadius: BorderRadius.circular(100),
-                                                                      ),
-                                                                      child: Image.asset('${AppConstants.IMAGESBASE}package_image.png'),
-                                                                    ),
-                                                                    //vertical dotted line
-                                                                    SizedBox(
-                                                                      height: 4.h,
-                                                                      child: VerticalDivider(
-                                                                        width: 0.7.w,
-                                                                        thickness: 5,
-                                                                        indent: 5,
-                                                                        endIndent: 5,
-                                                                        color: AppColors.black50,
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(
-                                                                      height: 4.h,
-                                                                      child: VerticalDivider(
-                                                                        width: 0.7.w,
-                                                                        thickness: 5,
-                                                                        indent: 5,
-                                                                        endIndent: 5,
-                                                                        color: AppColors.black50,
-                                                                      ),
-                                                                    ),
-                                                                    Container(
-                                                                      height: 26,
-                                                                      width: 26,
-                                                                      decoration: BoxDecoration(
-                                                                        color: AppColors.orange700,
-                                                                        borderRadius: BorderRadius.circular(100),
-                                                                      ),
-                                                                      child: Image.asset('${AppConstants.IMAGESBASE}delivery-car.png'),
-                                                                    ),
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              SizedBox(
-                                                                width: 80.w,
-                                                                child: Padding(
-                                                                  padding: EdgeInsets.symmetric(horizontal: 2.w),
-                                                                  child: Column(
-                                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                                    children: [
-                                                                      GestureDetector(
-                                                                        onTap: () {
-                                                                          // TODO : redirect to start location selection
-                                                                        },
-                                                                        child: Container(
-                                                                            height: 50,
-                                                                            width: 78.w,
-                                                                            padding: EdgeInsets.symmetric(horizontal: 2.w),
-                                                                            alignment: Alignment.centerLeft,
-                                                                            decoration: BoxDecoration(
-                                                                              border: Border.all(width: 1, color: AppColors.black100),
-                                                                              borderRadius: BorderRadius.all(Radius.circular(10)),
-                                                                            ),
-                                                                            child: AppText('Ma position actuelle',
-                                                                                weight: FontWeight.w600,
-                                                                                size: 16
-                                                                            )
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(
-                                                                        height: 6.h,
-                                                                      ),
-                                                                      GestureDetector(
-                                                                        onTap: () {
-                                                                          // TODO : redirect to destination location selection
-                                                                        },
-                                                                        child: Container(
-                                                                            height: 50,
-                                                                            width: 78.w,
-                                                                            padding: EdgeInsets.symmetric(horizontal: 2.w),
-                                                                            alignment: Alignment.centerLeft,
-                                                                            decoration: BoxDecoration(
-                                                                              border: Border.all(width: 1, color: AppColors.black100),
-                                                                              borderRadius: BorderRadius.all(Radius.circular(10)),
-                                                                            ),
-                                                                            child: AppText('12 rue Des Pierres, Poitiers',
-                                                                                weight: FontWeight.w600,
-                                                                                size: 16
-                                                                            )
-                                                                        ),
-                                                                      )
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              )
-                                                            ],
-                                                          ),
-                                                          SizedBox(height: 4.h,),
-                                                          AppButton(
-                                                            onPressed: () {
-                                                              setState(() {
-                                                                formProgressTracker= 2;
-                                                                actualStep = 2;
-                                                                progressValue = 0.5;
-                                                                _pageViewController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
-                                                              });
-                                                            },
-                                                            backgroundColor: AppColors.orange700,
-                                                            child: AppText('Continuer',
-                                                              color: Colors.white,
-                                                              weight: FontWeight.w600,
-                                                              size: 16,
-                                                            ),
-                                                          )
-                                                        ],
-                                                      )
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                }) ,
-                          ),)
                       ],
                     ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 1.h),
+            LinearProgressIndicator(
+              value: progressValue,
+              color: AppColors.orange700,
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(24),
+                bottomRight: Radius.circular(24),
+              ),
+            ),
 
-                    // Step 2 page
-                    SingleChildScrollView(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 5.w),
-                        child:Column(
-                          children: [
-                            SizedBox(height: 3.h,),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    AppText('Distance',
-                                      size: 14,
-                                      weight: FontWeight.w600,),
-                                    SizedBox(height: 1.h,),
-                                    AppText('43,6 km',
-                                      size: 26,
-                                      weight: FontWeight.w600,)
-                                  ],
+            Expanded(
+              child: PageView(
+                controller: _pageViewController,
+                onPageChanged: handlePageChange,
+                physics: NeverScrollableScrollPhysics(),
+                children: [
+                  // Step one page
+                  Stack(
+                    children: [
+                      SizedBox(
+                        height: 80.h,
+                        width: 100.w,
+                        child: Image.asset(
+                          '${AppConstants.IMAGESBASE}map-image.png',
+                          fit: BoxFit.fill,
+                        ),
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        child: SizedBox(
+                          height: 78.h,
+                          width: 100.w,
+                          child: DraggableScrollableSheet(
+                            initialChildSize: 0.2,
+                            maxChildSize: 0.9,
+                            minChildSize: 0.2,
+                            expand: true,
+                            builder: (
+                              BuildContext context,
+                              ScrollController scrollController,
+                            ) {
+                              return SizedBox.expand(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(16),
+                                      topRight: Radius.circular(16),
+                                    ),
+                                    color: Colors.white,
+                                  ),
+                                  child: CustomScrollView(
+                                    controller: scrollController,
+                                    slivers: [
+                                      SliverToBoxAdapter(
+                                        child: Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 2.h,
+                                            horizontal: 5.w,
+                                          ),
+                                          child: Column(
+                                            children: [
+                                              Container(
+                                                height: 4,
+                                                width: 32,
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.horizontal(
+                                                        left: Radius.circular(
+                                                          100,
+                                                        ),
+                                                        right: Radius.circular(
+                                                          100,
+                                                        ),
+                                                      ),
+                                                  color: AppColors.orange50,
+                                                ),
+                                              ),
+                                              SizedBox(height: 2.h),
+                                              Visibility(
+                                                visible:
+                                                    formProgressTracker == 1.0,
+                                                child: Column(
+                                                  children: [
+                                                    AppText(
+                                                      "Définissez le point de départ et la destination de votre colis ",
+                                                      color: AppColors.black500,
+                                                      weight: FontWeight.w600,
+                                                      size: 22,
+                                                    ),
+                                                    AppButton(
+                                                      onPressed: () {
+                                                        setState(() {
+                                                          formProgressTracker =
+                                                              1.5;
+                                                        });
+                                                      },
+                                                      shadow: false,
+                                                      backgroundColor:
+                                                          AppColors.orange100,
+                                                      child: AppText(
+                                                        "Continuer",
+                                                        color:
+                                                            AppColors.white50,
+                                                        weight: FontWeight.w600,
+                                                        size: 16,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+
+                                              //Order location resume
+                                              Visibility(
+                                                visible:
+                                                    formProgressTracker == 1.5,
+                                                child: Column(
+                                                  children: [
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            AppText(
+                                                              'Distance',
+                                                              size: 14,
+                                                              weight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                            SizedBox(
+                                                              height: 1.h,
+                                                            ),
+                                                            AppText(
+                                                              '43,6 km',
+                                                              size: 26,
+                                                              weight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                          ],
+                                                        ),
+                                                        Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            AppText(
+                                                              'Estimation du prix',
+                                                              size: 14,
+                                                              weight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                            SizedBox(
+                                                              height: 1.h,
+                                                            ),
+                                                            AppText(
+                                                              "34\$",
+                                                              weight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              size: 26,
+                                                              color:
+                                                                  AppColors
+                                                                      .orange700,
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 2.h),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        SizedBox(
+                                                          width: 10.w,
+                                                          child: Column(
+                                                            children: [
+                                                              Container(
+                                                                height: 26,
+                                                                width: 26,
+                                                                decoration: BoxDecoration(
+                                                                  color:
+                                                                      AppColors
+                                                                          .black50,
+                                                                  borderRadius:
+                                                                      BorderRadius.circular(
+                                                                        100,
+                                                                      ),
+                                                                ),
+                                                                child: Image.asset(
+                                                                  '${AppConstants.IMAGESBASE}package_image.png',
+                                                                ),
+                                                              ),
+                                                              //vertical dotted line
+                                                              SizedBox(
+                                                                height: 4.h,
+                                                                child: VerticalDivider(
+                                                                  width: 0.7.w,
+                                                                  thickness: 5,
+                                                                  indent: 5,
+                                                                  endIndent: 5,
+                                                                  color:
+                                                                      AppColors
+                                                                          .black50,
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                height: 4.h,
+                                                                child: VerticalDivider(
+                                                                  width: 0.7.w,
+                                                                  thickness: 5,
+                                                                  indent: 5,
+                                                                  endIndent: 5,
+                                                                  color:
+                                                                      AppColors
+                                                                          .black50,
+                                                                ),
+                                                              ),
+                                                              Container(
+                                                                height: 26,
+                                                                width: 26,
+                                                                decoration: BoxDecoration(
+                                                                  color:
+                                                                      AppColors
+                                                                          .orange700,
+                                                                  borderRadius:
+                                                                      BorderRadius.circular(
+                                                                        100,
+                                                                      ),
+                                                                ),
+                                                                child: Image.asset(
+                                                                  '${AppConstants.IMAGESBASE}delivery-car.png',
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        SizedBox(
+                                                          width: 80.w,
+                                                          child: Padding(
+                                                            padding:
+                                                                EdgeInsets.symmetric(
+                                                                  horizontal:
+                                                                      2.w,
+                                                                ),
+                                                            child: Column(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              children: [
+                                                                GestureDetector(
+                                                                  onTap: () {
+                                                                    // TODO : redirect to start location selection
+                                                                  },
+                                                                  child: Container(
+                                                                    height: 50,
+                                                                    width: 78.w,
+                                                                    padding: EdgeInsets.symmetric(
+                                                                      horizontal:
+                                                                          2.w,
+                                                                    ),
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerLeft,
+                                                                    decoration: BoxDecoration(
+                                                                      border: Border.all(
+                                                                        width:
+                                                                            1,
+                                                                        color:
+                                                                            AppColors.black100,
+                                                                      ),
+                                                                      borderRadius:
+                                                                          BorderRadius.all(
+                                                                            Radius.circular(
+                                                                              10,
+                                                                            ),
+                                                                          ),
+                                                                    ),
+                                                                    child: AppText(
+                                                                      'Ma position actuelle',
+                                                                      weight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      size: 16,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                SizedBox(
+                                                                  height: 6.h,
+                                                                ),
+                                                                GestureDetector(
+                                                                  onTap: () {
+                                                                    // TODO : redirect to destination location selection
+                                                                  },
+                                                                  child: Container(
+                                                                    height: 50,
+                                                                    width: 78.w,
+                                                                    padding: EdgeInsets.symmetric(
+                                                                      horizontal:
+                                                                          2.w,
+                                                                    ),
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerLeft,
+                                                                    decoration: BoxDecoration(
+                                                                      border: Border.all(
+                                                                        width:
+                                                                            1,
+                                                                        color:
+                                                                            AppColors.black100,
+                                                                      ),
+                                                                      borderRadius:
+                                                                          BorderRadius.all(
+                                                                            Radius.circular(
+                                                                              10,
+                                                                            ),
+                                                                          ),
+                                                                    ),
+                                                                    child: AppText(
+                                                                      '12 rue Des Pierres, Poitiers',
+                                                                      weight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      size: 16,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 4.h),
+                                                    AppButton(
+                                                      onPressed: () {
+                                                        setState(() {
+                                                          formProgressTracker =
+                                                              2;
+                                                          actualStep = 2;
+                                                          progressValue = 0.5;
+                                                          _pageViewController.nextPage(
+                                                            duration:
+                                                                const Duration(
+                                                                  milliseconds:
+                                                                      300,
+                                                                ),
+                                                            curve:
+                                                                Curves
+                                                                    .easeInOut,
+                                                          );
+                                                        });
+                                                      },
+                                                      backgroundColor:
+                                                          AppColors.orange700,
+                                                      child: AppText(
+                                                        'Continuer',
+                                                        color: Colors.white,
+                                                        weight: FontWeight.w600,
+                                                        size: 16,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    AppText('Estimation du prix',
-                                      size: 14,
-                                      weight: FontWeight.w600,),
-                                    SizedBox(height: 1.h,),
-                                    AppText("34\$",
-                                      weight: FontWeight.w600,
-                                      size: 26,
-                                      color: AppColors.orange700,),
-                                  ],
-                                )
-                              ],
-                            ),
-                            SizedBox( height: 4.h,),
-                            AppText("Entrez les détails descriptifs de votre colis",
-                              weight: FontWeight.w600,
-                              size: 20,
-                            ),
-                            SizedBox(height: 2.h,),
-                            FormBuilder(
-                              key: _orderDetailFormkey,
-                              child: Column(
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // Step 2 page
+                  SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 5.w),
+                      child: Column(
+                        children: [
+                          SizedBox(height: 3.h),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   AppText(
-                                    'Nature',
-                                    weight: FontWeight.w600,
+                                    'Distance',
                                     size: 14,
+                                    weight: FontWeight.w600,
                                   ),
-                                  Container(
+                                  SizedBox(height: 1.h),
+                                  AppText(
+                                    '43,6 km',
+                                    size: 26,
+                                    weight: FontWeight.w600,
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    'Estimation du prix',
+                                    size: 14,
+                                    weight: FontWeight.w600,
+                                  ),
+                                  SizedBox(height: 1.h),
+                                  AppText(
+                                    "34\$",
+                                    weight: FontWeight.w600,
+                                    size: 26,
+                                    color: AppColors.orange700,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4.h),
+                          AppText(
+                            "Entrez les détails descriptifs de votre colis",
+                            weight: FontWeight.w600,
+                            size: 20,
+                          ),
+                          SizedBox(height: 2.h),
+                          FormBuilder(
+                            key: _orderDetailFormkey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  'Nature',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    showCategoriesColis();
+                                  },
+                                  child: Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: AppColors.black100)
+                                      border: Border.all(
+                                        color: AppColors.black100,
+                                      ),
                                     ),
                                     child: DropdownMenu(
                                       width: 90.w,
-                                        hintText: 'Nature de colis',
-                                        dropdownMenuEntries: orderNature.map((String value){
-                                      return DropdownMenuEntry(
-                                          value: value,
-                                          label: value,
-                                        style: MenuItemButton.styleFrom(
-                                          textStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)
-                                        )
-                                      );
-                                    }).toList(),
-                                    inputDecorationTheme: InputDecorationTheme(
-                                      hintStyle: TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
-                                      border: InputBorder.none
-                                    ),)
-                                  ),
-                                  SizedBox(height: 1.h,),
-                                  AppText(
-                                    'Poids',
-                                    weight: FontWeight.w600,
-                                    size: 14,
-                                  ),
-                                  Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 70.w,
-                                        height: 58,
-                                        child:  Container(
-                                            decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(10),
-                                                border: Border.all(color: AppColors.black100)
+                                      hintText:
+                                          category == null
+                                              ? 'Nature de colis'
+                                              : '$category, $colisType',
+                                      enabled: false,
+                                      dropdownMenuEntries:
+                                          [] /* orderNature.map((String value){
+                                        return DropdownMenuEntry(
+                                            value: value,
+                                            label: value,
+                                          style: MenuItemButton.styleFrom(
+                                            textStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)
+                                          )
+                                        );
+                                      }).toList() */,
+                                      inputDecorationTheme:
+                                          InputDecorationTheme(
+                                            hintStyle: TextStyle(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 16,
                                             ),
-                                            child: TextFormField(
-                                              decoration: InputDecoration(
-                                                border: InputBorder.none,
-                                                hintText: 'Poids du colis',
-                                                hintStyle: TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
-                                              ),
-                                              validator: (value){
-                                                if(value==null){
-                                                  return 'Veuillez fournir le poids du colis';
-                                                }
-                                                return null;
-                                              },
-                                            )
+                                            border: InputBorder.none,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: 1.h),
+                                AppText(
+                                  'Poids',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                                Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 70.w,
+                                      height: 58,
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          border: Border.all(
+                                            color: AppColors.black100,
+                                          ),
+                                        ),
+                                        child: TextFormField(
+                                          decoration: InputDecoration(
+                                            border: InputBorder.none,
+                                            hintText: 'Poids du colis',
+                                            hintStyle: TextStyle(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 16,
+                                            ),
+                                          ),
+                                          validator: (value) {
+                                            if (value == null) {
+                                              return 'Veuillez fournir le poids du colis';
+                                            }
+                                            return null;
+                                          },
                                         ),
                                       ),
-                                      SizedBox(
-                                        width: 2.w,
-                                      ),
-                                      SizedBox(
-                                        width: 18.w,
-                                        child:  Container(
-                                            decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(10),
-                                                border: Border.all(color: AppColors.black100)
-                                            ),
-                                            child: DropdownMenu(
-                                              width: 18.w,
-                                              initialSelection: 'kg',
-                                              dropdownMenuEntries: orderWeight.map((String value){
+                                    ),
+                                    SizedBox(width: 2.w),
+                                    SizedBox(
+                                      width: 18.w,
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                          border: Border.all(
+                                            color: AppColors.black100,
+                                          ),
+                                        ),
+                                        child: DropdownMenu(
+                                          width: 18.w,
+                                          initialSelection: 'kg',
+                                          dropdownMenuEntries:
+                                              orderWeight.map((String value) {
                                                 return DropdownMenuEntry(
-                                                    value: value,
-                                                    label: value,
-                                                    style: MenuItemButton.styleFrom(
-                                                        textStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)
-                                                    )
+                                                  value: value,
+                                                  label: value,
+                                                  style:
+                                                      MenuItemButton.styleFrom(
+                                                        textStyle: TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          fontSize: 16,
+                                                        ),
+                                                      ),
                                                 );
                                               }).toList(),
-                                              inputDecorationTheme: InputDecorationTheme(
-                                                hintStyle: TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
-                                                border: InputBorder.none
-                                              ),)
+                                          inputDecorationTheme:
+                                              InputDecorationTheme(
+                                                hintStyle: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 16,
+                                                ),
+                                                border: InputBorder.none,
+                                              ),
                                         ),
-                                      )
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 1.h),
+                                AppText(
+                                  'Photos (2 max)',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                                Container(
+                                  width: double.infinity,
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 2.h,
+                                    horizontal: 2.w,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white50,
+                                    border: DashedBorder.fromBorderSide(
+                                      side: BorderSide(
+                                        color: AppColors.orange200,
+                                      ),
+                                      dashLength: 5,
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CircleAvatar(
+                                        backgroundColor: AppColors.orange50,
+                                        radius: 30,
+                                        child: Assets.svgs.addImage.svg(),
+                                      ),
+                                      RichText(
+                                        textAlign: TextAlign.center,
+                                        text: TextSpan(
+                                          text: 'Ajouer ',
+                                          children: [
+                                            TextSpan(
+                                              text: 'deux photos maximum \n',
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            TextSpan(
+                                              text:
+                                                  'Png et jpeg supportés - 2mb',
+                                            ),
+                                          ],
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: AppColors.black500,
+                                            fontFamily: FontFamily.figtree,
+                                          ),
+                                        ),
+                                      ),
+
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 15),
+                                        child: AppButton(
+                                          height: 29,
+                                          width: 107,
+
+                                          child: Center(
+                                            child: AppText(
+                                              'Parcourir',
+                                              color: AppColors.white50,
+                                              size: 12,
+                                              weight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          onPressed: () {},
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                  SizedBox(
-                                    height: 1.h,
-                                  ),
-                                  AppText(
-                                    'Description',
-                                    weight: FontWeight.w600,
-                                    size: 14,
-                                  ),
-                                  Container(
-                                    height: 20.h,
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(10),
-                                          border: Border.all(color: AppColors.black100)
-                                      ),
-                                      child: TextFormField(
-                                        decoration: InputDecoration(
-                                          border: InputBorder.none,
-                                          hintText: 'Entrez toute description additionnelle ou  vos instructions de livraison',
-                                          hintStyle: TextStyle(fontWeight: FontWeight.w400, fontSize: 16),
-                                        ),
-                                        maxLines: 5,
-                                        validator: (value){
-                                          if(value==null){
-                                            return 'Veuillez fournir la description du colis';
-                                          }
-                                          return null;
-                                        },
-                                      )
-                                  ),
-                                  SizedBox(height: 4.h,),
-                                  AppButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        formProgressTracker= 3;
-                                        actualStep = 3;
-                                        progressValue = 0.8;
-                                        _pageViewController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
-                                      });
-                                    },
-                                    backgroundColor: AppColors.orange700,
-                                    shadow: false,
-                                    child: AppText('Continuer',
-                                      color: Colors.white,
-                                      weight: FontWeight.w600,
-                                      size: 16,
-                                    ),
-                                  )
-                                ],
-                              ),),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    //Step 3 page
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 5.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(height: 5.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Container(
-                                height: 36,
-                                width: 36,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(100),
-                                  color: AppColors.orange700,
                                 ),
-                                child: Image.asset('${AppConstants.IMAGESBASE}package_white.png'),
-                              ),
-                              SizedBox( width: 2.w,),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  AppText("Identifiant de livraison",
-                                    weight: FontWeight.w400,
-                                    size: 11,
+                                SizedBox(height: 1.h),
+                                CheckboxListTile(
+                                  value: helpToChargement,
+                                  activeColor: AppColors.orange700,
+                                  contentPadding: EdgeInsets.zero,
+                                  title: AppText(
+                                    'Aide au déchargement/chargement',
+                                    size: 14,
+                                    weight: FontWeight.w600,
+                                    color: AppColors.black500,
                                   ),
-                                  AppText('ID-000223',
+                                  onChanged: (value) {
+                                    if (value == null) return;
+                                    setState(() {
+                                      helpToChargement = value;
+                                    });
+                                  },
+                                ),
+                                SizedBox(height: 1.h),
+                                if (helpToChargement)
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: AppText(
+                                          'Nombre d\'étage sans ascenceur à gravir',
+                                          size: 14,
+                                          weight: FontWeight.w600,
+                                          color: AppColors.black500,
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            GestureDetector(
+                                              onTap: () {
+                                                if (nbEtage > 0) {
+                                                  setState(() {
+                                                    nbEtage--;
+                                                  });
+                                                }
+                                              },
+                                              child: CircleAvatar(
+                                                backgroundColor:
+                                                    AppColors.white50,
+                                                radius: 14,
+                                                child: Icon(
+                                                  Icons.remove,
+                                                  size: 17,
+                                                  color: AppColors.black500,
+                                                ),
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 3.w,
+                                              ),
+                                              child: AppText(
+                                                nbEtage.toString(),
+                                                size: 14,
+                                                weight: FontWeight.w600,
+                                                color: AppColors.black500,
+                                              ),
+                                            ),
+                                            GestureDetector(
+                                              onTap: () {
+                                                setState(() {
+                                                  nbEtage++;
+                                                });
+                                              },
+                                              child: CircleAvatar(
+                                                backgroundColor:
+                                                    AppColors.white50,
+                                                radius: 14,
+                                                child: Icon(
+                                                  Icons.add,
+                                                  size: 17,
+                                                  color: AppColors.black500,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                SizedBox(height: 1.h),
+
+                                AppText(
+                                  'Description',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                                Container(
+                                  height: 20.h,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: AppColors.black100,
+                                    ),
+                                  ),
+                                  child: TextFormField(
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      hintText:
+                                          'Entrez toute description additionnelle ou  vos instructions de livraison',
+                                      hintStyle: TextStyle(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                    maxLines: 5,
+                                    validator: (value) {
+                                      if (value == null) {
+                                        return 'Veuillez fournir la description du colis';
+                                      }
+                                      return null;
+                                    },
+                                  ),
+                                ),
+                                SizedBox(height: 4.h),
+                                AppButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      formProgressTracker = 3;
+                                      actualStep = 3;
+                                      progressValue = 0.8;
+                                      _pageViewController.nextPage(
+                                        duration: const Duration(
+                                          milliseconds: 300,
+                                        ),
+                                        curve: Curves.easeInOut,
+                                      );
+                                    });
+                                  },
+                                  backgroundColor: AppColors.orange700,
+                                  shadow: false,
+                                  child: AppText(
+                                    'Continuer',
+                                    color: Colors.white,
                                     weight: FontWeight.w600,
                                     size: 16,
                                   ),
-                                ],
-                              )
-                            ],
-                          ),
-                          SizedBox(height: 4.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  AppText('Point de retrait',
-                                    weight: FontWeight.w400,
-                                    size: 11,
-                                  ),
-                                  SizedBox(height: 0.5.h,),
-                                  AppText('Angers, France',
-                                    weight: FontWeight.w600,
-                                    size: 14,
-                                  )
-                                ],
-                              ),
-                              Container(
-                                height: 36,
-                                width: 36,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(100),
-                                  border: Border.all(color: AppColors.black100,),
-                                  color: AppColors.white50
                                 ),
-                                child: Image.asset('${AppConstants.IMAGESBASE}arrow_forward_orange.png'),
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  AppText('Point de dépot',
-                                    weight: FontWeight.w400,
-                                    size: 11,
-                                  ),
-                                  SizedBox(height: 0.5.h,),
-                                  AppText('Poitiers, France',
-                                    weight: FontWeight.w600,
-                                    size: 14,
-                                  )
-                                ],
-                              )
-                            ],
+                              ],
+                            ),
                           ),
-                          SizedBox( height: 5.h,),
-                          AppText("Détails du colis",
-                            weight: FontWeight.w600,
-                            size: 16,
-                          ),
-                          SizedBox(height: 3.h,),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('Nature:', weight: FontWeight.w400,size: 13, color: AppColors.black300,),
-                              ),
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('Fragile', weight: FontWeight.w600, size: 14,) ,
-                              )
-                            ],
-                          ),
-                          SizedBox(height: 1.h,),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('Poids:', weight: FontWeight.w400,size: 13, color: AppColors.black300,),
-                              ),
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('45 kg', weight: FontWeight.w600, size: 14,) ,
-                              )
-                            ],
-                          ),
-                          SizedBox(height: 1.h,),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('Description additionnelle:', weight: FontWeight.w400,size: 13, color: AppColors.black300,),
-                              ),
-                              SizedBox(
-                                width: 45.w,
-                                child: AppText('Lorem ipsum bla bla bla lorem ipsum', weight: FontWeight.w600, size: 14,) ,
-                              )
-                            ],
-                          ),
-                          SizedBox(height: 5.h,),
-                          AppText("Paiement",
-                            weight: FontWeight.w600,
-                            size: 16,
-                          ),
-                          SizedBox(height: 3.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              AppText("Coût de la livraison", weight: FontWeight.w300, size: 13, color: AppColors.black300,),
-                              AppText("30£", weight: FontWeight.w600, size: 14, ),
-                            ],
-                          ),
-                          SizedBox(height: 1.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              AppText("Assurance", weight: FontWeight.w300, size: 13, color: AppColors.black300,),
-                              AppText("3£", weight: FontWeight.w600, size: 14, ),
-                            ],
-                          ),
-                          SizedBox(height: 1.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              AppText("Maintenance de l'application", weight: FontWeight.w300, size: 13, color: AppColors.black300,),
-                              AppText("1£", weight: FontWeight.w600, size: 14, ),
-                            ],
-                          ),
-                          SizedBox(height: 2.h,),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              AppText("Paiement total", weight: FontWeight.w600, size: 13, color: AppColors.black300,),
-                              AppText("34£", weight: FontWeight.w600, size: 14, ),
-                            ],
-                          ),
-                          
-                          SizedBox(height: 6.h,),
-                          AppButton(onPressed: (){
-                            actualStep = 4;
-                            progressValue = 1;
-                            _pageViewController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
-                          },
-                            backgroundColor: AppColors.orange700,
-                            shadow: false,
-                            child: AppText('Confirmer et payer', weight: FontWeight.w600, size: 16, color: AppColors.white50,),
-                          )
                         ],
                       ),
                     ),
+                  ),
 
-                    //Step 4 page
-                    Padding(padding: EdgeInsets.symmetric(horizontal: 5.w),
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: 6.h,
-                          ),
-                          AppButton(
-                            onPressed: () {
-                              setState(() {
-                                // TODO : Process payment
-                                context.go(AppRoute.successfulOrder);
-                              });
-                            },
-                            backgroundColor: AppColors.orange700,
-                            shadow: false,
-                            child: AppText('Payer',
-                              color: Colors.white,
-                              weight: FontWeight.w600,
-                              size: 16,
+                  //Step 3 page
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 5.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 36,
+                              width: 36,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(100),
+                                color: AppColors.orange700,
+                              ),
+                              child: Image.asset(
+                                '${AppConstants.IMAGESBASE}package_white.png',
+                              ),
                             ),
-                          )
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              )
+                            SizedBox(width: 2.w),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                AppText(
+                                  "Identifiant de livraison",
+                                  weight: FontWeight.w400,
+                                  size: 11,
+                                ),
+                                AppText(
+                                  'ID-000223',
+                                  weight: FontWeight.w600,
+                                  size: 16,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 4.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  'Point de retrait',
+                                  weight: FontWeight.w400,
+                                  size: 11,
+                                ),
+                                SizedBox(height: 0.5.h),
+                                AppText(
+                                  'Angers, France',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ],
+                            ),
+                            Container(
+                              height: 36,
+                              width: 36,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(100),
+                                border: Border.all(color: AppColors.black100),
+                                color: AppColors.white50,
+                              ),
+                              child: Image.asset(
+                                '${AppConstants.IMAGESBASE}arrow_forward_orange.png',
+                              ),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                AppText(
+                                  'Point de dépot',
+                                  weight: FontWeight.w400,
+                                  size: 11,
+                                ),
+                                SizedBox(height: 0.5.h),
+                                AppText(
+                                  'Poitiers, France',
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5.h),
+                        AppText(
+                          "Détails du colis",
+                          weight: FontWeight.w600,
+                          size: 16,
+                        ),
+                        SizedBox(height: 3.h),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                'Nature:',
+                                weight: FontWeight.w400,
+                                size: 13,
+                                color: AppColors.black300,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                'Fragile',
+                                weight: FontWeight.w600,
+                                size: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 1.h),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                'Poids:',
+                                weight: FontWeight.w400,
+                                size: 13,
+                                color: AppColors.black300,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                '45 kg',
+                                weight: FontWeight.w600,
+                                size: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 1.h),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                'Description additionnelle:',
+                                weight: FontWeight.w400,
+                                size: 13,
+                                color: AppColors.black300,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 45.w,
+                              child: AppText(
+                                'Lorem ipsum bla bla bla lorem ipsum',
+                                weight: FontWeight.w600,
+                                size: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5.h),
+                        AppText("Paiement", weight: FontWeight.w600, size: 16),
+                        SizedBox(height: 3.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppText(
+                              "Coût de la livraison",
+                              weight: FontWeight.w300,
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                            AppText("30£", weight: FontWeight.w600, size: 14),
+                          ],
+                        ),
+                        SizedBox(height: 1.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppText(
+                              "Assurance",
+                              weight: FontWeight.w300,
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                            AppText("3£", weight: FontWeight.w600, size: 14),
+                          ],
+                        ),
+                        SizedBox(height: 1.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppText(
+                              "Maintenance de l'application",
+                              weight: FontWeight.w300,
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                            AppText("1£", weight: FontWeight.w600, size: 14),
+                          ],
+                        ),
+                        SizedBox(height: 2.h),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            AppText(
+                              "Paiement total",
+                              weight: FontWeight.w600,
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                            AppText("34£", weight: FontWeight.w600, size: 14),
+                          ],
+                        ),
 
-            ],
-          ) ,
-      )
+                        SizedBox(height: 6.h),
+                        AppButton(
+                          onPressed: () {
+                            actualStep = 4;
+                            progressValue = 1;
+                            _pageViewController.nextPage(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                            );
+                          },
+                          backgroundColor: AppColors.orange700,
+                          shadow: false,
+                          child: AppText(
+                            'Confirmer et payer',
+                            weight: FontWeight.w600,
+                            size: 16,
+                            color: AppColors.white50,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  //Step 4 page
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 6.h),
+                        AppButton(
+                          onPressed: () {
+                            setState(() {
+                              // TODO : Process payment
+                              context.go(AppRoute.successfulOrder);
+                            });
+                          },
+                          backgroundColor: AppColors.orange700,
+                          shadow: false,
+                          child: AppText(
+                            'Payer',
+                            color: Colors.white,
+                            weight: FontWeight.w600,
+                            size: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  showCategoriesColis() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder:
+          (context) => SizedBox(
+            width: double.infinity,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    height: 4,
+                    width: 32,
+                    margin: EdgeInsets.symmetric(vertical: 2.h),
+                    decoration: BoxDecoration(
+                      color: AppColors.orange700,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w),
+                    child: AppText(
+                      "À quelle catégorie appartient votre colis ?",
+                      size: 16,
+                      weight: FontWeight.w600,
+                    ),
+                  ),
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.w,
+                      vertical: 2.h,
+                    ),
+                    child:
+                        natures == null
+                            ? Center(child: CircularProgressIndicator())
+                            : GridView.builder(
+                              shrinkWrap: true,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 6.0,
+                                    mainAxisSpacing: 6.0,
+                                    childAspectRatio: 1.4,
+                                  ),
+                              itemCount: natures!.length,
+                              itemBuilder:
+                                  (context, index) => InkWell(
+                                    borderRadius: BorderRadius.circular(4),
+                                    onTap: () {
+                                      context.pop();
+                                      showNatureColis(natures![index]);
+                                    },
+                                    child: Container(
+                                      height: 120,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 2.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: AppColors.black200,
+                                          width: 2,
+                                        ),
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          natures?[index].imageUrl == null
+                                              ? Assets.svgs.chair.svg()
+                                              : Image.network(
+                                                natures![index].imageUrl!,
+                                              ),
+                                          AppText(
+                                            natures?[index].name ?? '...',
+                                            size: 11,
+                                            color: AppColors.black500,
+                                            weight: FontWeight.w700,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                            ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+    );
+  }
+
+  showNatureColis(Nature nature) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder:
+          (context) => SizedBox(
+            width: double.infinity,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      height: 4,
+                      width: 32,
+                      margin: EdgeInsets.symmetric(vertical: 2.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.orange700,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      context.pop();
+                      showCategoriesColis();
+                    },
+                    icon: Icon(Icons.arrow_back, color: AppColors.orange700),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.w,
+                      vertical: 2.h,
+                    ),
+                    child: AppText(
+                      "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
+                      size: 16,
+                      weight: FontWeight.w600,
+                      align: TextAlign.center,
+                    ),
+                  ),
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.w),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: AppColors.black100),
+                        ),
+                        hintText: 'Rechercher',
+                        prefixIcon: Icon(
+                          Icons.search,
+                          color: AppColors.black500,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.w,
+                      vertical: 2.h,
+                    ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: List.generate(
+                        (nature.constituants ?? []).length,
+                        (index) => InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () {
+                            setState(() {
+                              category = nature.name;
+                              colisType = nature.constituants?[index].name;
+                            });
+                            context.pop();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 4,
+                              horizontal: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.orange700,
+                                width: 1.5,
+                              ),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.circle,
+                                  color: AppColors.black300,
+                                  size: 8,
+                                ),
+                                Flexible(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 10),
+                                    child: AppText(
+                                      nature.constituants![index].name ?? '...',
+                                      size: 16,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
     );
   }
 }
-
-

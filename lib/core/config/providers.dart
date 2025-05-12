@@ -1,19 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
+import 'package:transplusconnect/core/controllers/nature_controller.dart';
 import 'package:transplusconnect/core/controllers/user_controller.dart';
+import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/notifiers/nature_notifier.dart';
+import 'package:transplusconnect/core/repositories/nature_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
 
 import '../apiService/dio_client.dart';
 
-
-///Providers 
-
+///Providers
 final pageStateProvider = StateProvider<int>((ref) => 0);
-final dio = Provider((ref)=>DioClient(ApiRoute.baseAPIUrl));
-
+final dio = Provider((ref) => DioClient(ApiRoute.baseAPIUrl));
 
 //Repositories
-final userRepository = Provider((ref)=>UserRepository(ref));
+final userRepository = Provider((ref) => UserRepository(ref));
+final natureRepository = Provider((ref) => NatureRepository(ref));
 
 //Controllers
-final userController = Provider((ref)=>UserController(ref));
+final userController = Provider((ref) => UserController(ref));
+final natureController = Provider((ref) => NatureController(ref));
+
+// notifier
+final naturesStateNotifier =
+    StateNotifierProvider<NatureNotifier, List<Nature>?>(
+      (ref) => NatureNotifier(ref: ref),
+    );

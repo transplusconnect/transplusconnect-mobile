@@ -1,4 +1,3 @@
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,66 +21,81 @@ class MailVerificationScreen extends ConsumerStatefulWidget {
   final Map<String, dynamic> params;
 
   const MailVerificationScreen({super.key, required this.params});
-  
-  _MailVerificationScreenState createState() => _MailVerificationScreenState();
 
-  
+  @override
+  _MailVerificationScreenState createState() => _MailVerificationScreenState();
 }
 
-class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen> {
+class _MailVerificationScreenState
+    extends ConsumerState<MailVerificationScreen> {
   final _verificationCodeController = TextEditingController();
   bool loading = false;
 
-  maskUserMail() async {
-     List<String> parts = widget.params['email'].splice('@');
-     String name = parts[0];
-     String maskedMail = name.length >2 ? '${name.substring(0,2)}${'*'* (name.length-2)}@${parts[1]}':'***@${parts[1]}';
-     return maskedMail;
+  String maskUserMail() {
+    List<String> parts = (widget.params['email'] as String).split('@');
+    String name = parts[0];
+    String maskedMail =
+        name.length > 2
+            ? '${name.substring(0, 2)}${'*' * (name.length - 2)}@${parts[1]}'
+            : '***@${parts[1]}';
+    return maskedMail;
   }
-  
-  verifyEmail() async {
 
-    if(!widget.params['isPasswordForget']){
+  verifyEmail() async {
+    if (!(widget.params['isPasswordForget'] ?? false)) {
       setState(() {
-      loading = true;
+        loading = true;
       });
       final user = ref.read(userController);
-      FetchData f  = await user.verifyEmail(widget.params["email"], _verificationCodeController.text.trim());
+      FetchData f = await user.verifyEmail(
+        widget.params["email"],
+        _verificationCodeController.text.trim(),
+      );
 
       setState(() {
         loading = false;
       });
 
-      if(f.data !=null){
-        Loading.toast(text: AppLocalizations.of(context)!.loggedIn, isSuccess: true);
-        if (!widget.params["isPasswordForget"] ) {
+      if (f.data != null) {
+        Loading.toast(
+          text: AppLocalizations.of(context)!.loggedIn,
+          isSuccess: true,
+        );
+        if (!(widget.params["isPasswordForget"] ?? false)) {
           context.go(AppRoute.mailVerificationSuccess);
         }
-      }else{
-        Loading.toast(text: AppLocalizations.of(context)!.verificationFailed, isAlert: true);
+      } else {
+        Loading.toast(
+          text: AppLocalizations.of(context)!.verificationFailed,
+          isAlert: true,
+        );
       }
-    }else{
-      context.go(AppRoute.resetPassword,
-          extra: {
-            "code":_verificationCodeController.text.trim(),
-            "email":widget.params["email"]
-          }
+    } else {
+      context.go(
+        AppRoute.resetPassword,
+        extra: {
+          "code": _verificationCodeController.text.trim(),
+          "email": widget.params["email"],
+        },
       );
     }
   }
 
-  resendVerificationEmail () async {
+  resendVerificationEmail() async {
     final user = ref.read(userController);
-    FetchData f  = await user.resendVerificationCode(widget.params["email"]);
+    FetchData f = await user.resendVerificationCode(widget.params["email"]);
 
-    if(f.data !=null){
+    if (f.data != null) {
       Loading.toast(text: "Email envoyé", isSuccess: true);
-    }else{
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true);
+    } else {
+      Loading.toast(
+        text: AppLocalizations.of(context)!.errorOccurred,
+        isAlert: true,
+      );
     }
   }
+
   @override
-  
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
 
@@ -169,36 +183,36 @@ class _MailVerificationScreenState extends ConsumerState<MailVerificationScreen>
                     ),
 
                     Visibility(
-                      visible: !widget.params["isPasswordForget"],
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '${appLocalizations.codeNotReceive}\n',
-                              ),
-                              TextSpan(
-                                text: appLocalizations.resend,
-                                recognizer:
-                                TapGestureRecognizer()
-                                  ..onTap = () {
-                                    resendVerificationEmail();
-                                  },
-                                style: TextStyle(
-                                  color: AppColors.orange700,
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColors.orange700,
-                                ),
-                              ),
-                            ],
-
-                            style: TextStyle(
-                              color: AppColors.black500,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                      visible: !(widget.params["isPasswordForget"] ?? false),
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${appLocalizations.codeNotReceive}\n',
                             ),
+                            TextSpan(
+                              text: appLocalizations.resend,
+                              recognizer:
+                                  TapGestureRecognizer()
+                                    ..onTap = () {
+                                      resendVerificationEmail();
+                                    },
+                              style: TextStyle(
+                                color: AppColors.orange700,
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColors.orange700,
+                              ),
+                            ),
+                          ],
+
+                          style: TextStyle(
+                            color: AppColors.black500,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
                           ),
-                          textAlign: TextAlign.center,
                         ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
 
                     Padding(
