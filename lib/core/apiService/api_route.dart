@@ -1,5 +1,4 @@
 class ApiRoute {
-
   //base url
   static String baseAPIUrl = "https://api.transplusconnect.fr/api/";
 
@@ -17,4 +16,6 @@ class ApiRoute {
   static String socialRegister = "auth/social-register";
   static String socialLogin = "auth/social-login";
 
+  // natures routes
+  static String natures = 'natures';
 }

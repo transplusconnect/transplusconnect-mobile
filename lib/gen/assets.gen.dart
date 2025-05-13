@@ -26,8 +26,11 @@ class $AssetsIconsGen {
   AssetGenImage get logoOrange =>
       const AssetGenImage('assets/icons/Logo_orange.png');
 
+  /// File path: assets/icons/car_icon.png
+  AssetGenImage get carIcon => const AssetGenImage('assets/icons/car_icon.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [logo, logoLauncher, logoOrange];
+  List<AssetGenImage> get values => [logo, logoLauncher, logoOrange, carIcon];
 }
 
 class $AssetsImagesGen {
@@ -135,6 +138,9 @@ class $AssetsImagesGen {
 class $AssetsSvgsGen {
   const $AssetsSvgsGen();
 
+  /// File path: assets/svgs/add_image.svg
+  SvgGenImage get addImage => const SvgGenImage('assets/svgs/add_image.svg');
+
   /// File path: assets/svgs/arrow_right.svg
   SvgGenImage get arrowRight =>
       const SvgGenImage('assets/svgs/arrow_right.svg');
@@ -144,6 +150,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/call.svg
   SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
+
+  /// File path: assets/svgs/chair.svg
+  SvgGenImage get chair => const SvgGenImage('assets/svgs/chair.svg');
 
   /// File path: assets/svgs/fast_car.svg
   SvgGenImage get fastCar => const SvgGenImage('assets/svgs/fast_car.svg');
@@ -186,9 +195,11 @@ class $AssetsSvgsGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    addImage,
     arrowRight,
     avatar,
     call,
+    chair,
     fastCar,
     home,
     homeActive,
