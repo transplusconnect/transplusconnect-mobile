@@ -884,6 +884,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Veuillez fournir un numéro de téléphone valide'**
   String get enterValidPhone;
+
+  /// No description provided for @wrongPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe incorrect'**
+  String get wrongPassword;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code invalide'**
+  String get invalidCode;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

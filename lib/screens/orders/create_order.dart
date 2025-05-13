@@ -8,6 +8,7 @@ import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -571,7 +572,10 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
+                                    ref.read(createOrderNotifier.notifier).setNatureId("");
+                                    ref.read(createOrderNotifier.notifier).setNatureElements([]);
                                     showCategoriesColis();
+
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(
@@ -722,7 +726,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       RichText(
                                         textAlign: TextAlign.center,
                                         text: TextSpan(
-                                          text: 'Ajouer ',
+                                          text: 'Ajouter ',
                                           children: [
                                             TextSpan(
                                               text: 'deux photos maximum \n',
@@ -1202,85 +1206,95 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           (context) => SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Container(
-                    height: 4,
-                    width: 32,
-                    margin: EdgeInsets.symmetric(vertical: 2.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.orange700,
-                      borderRadius: BorderRadius.circular(100),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5.w),
-                    child: AppText(
-                      "À quelle catégorie appartient votre colis ?",
-                      size: 16,
-                      weight: FontWeight.w600,
-                    ),
-                  ),
+              child: Consumer(
+                  builder: (context,ref,child){
 
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 5.w,
-                      vertical: 2.h,
-                    ),
-                    child:
-                        natures == null
-                            ? Center(child: CircularProgressIndicator())
-                            : GridView.builder(
-                              shrinkWrap: true,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: 6.0,
-                                    mainAxisSpacing: 6.0,
-                                    childAspectRatio: 1.4,
-                                  ),
-                              itemCount: natures!.length,
-                              itemBuilder:
-                                  (context, index) => InkWell(
-                                    borderRadius: BorderRadius.circular(4),
-                                    onTap: () {
-                                      context.pop();
-                                      showNatureColis(natures![index]);
-                                    },
-                                    child: Container(
-                                      height: 120,
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 2.h,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(
-                                          color: AppColors.black200,
-                                          width: 2,
-                                        ),
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          natures?[index].imageUrl == null
-                                              ? Assets.svgs.chair.svg()
-                                              : Image.network(
-                                                natures![index].imageUrl!,
-                                              ),
-                                          AppText(
-                                            natures?[index].name ?? '...',
-                                            size: 11,
-                                            color: AppColors.black500,
-                                            weight: FontWeight.w700,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
+                    final createOrder = ref.watch(createOrderNotifier);
+                    return Column(
+                      children: [
+                        Container(
+                          height: 4,
+                          width: 32,
+                          margin: EdgeInsets.symmetric(vertical: 2.h),
+                          decoration: BoxDecoration(
+                            color: AppColors.orange700,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: AppText(
+                            "À quelle catégorie appartient votre colis ?",
+                            size: 16,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 5.w,
+                            vertical: 2.h,
+                          ),
+                          child:
+                          natures == null
+                              ? Center(child: CircularProgressIndicator())
+                              : GridView.builder(
+                            shrinkWrap: true,
+                            gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 6.0,
+                              mainAxisSpacing: 6.0,
+                              childAspectRatio: 1.4,
                             ),
-                  ),
-                ],
+                            itemCount: natures!.length,
+                            itemBuilder:
+                                (context, index) => InkWell(
+                              borderRadius: BorderRadius.circular(4),
+                              onTap: () {
+                                context.pop();
+                                ref.read(createOrderNotifier.notifier).setNatureElements([]);
+                                showNatureColis(natures![index]);
+                                ref.read(createOrderNotifier.notifier).setNatureId(natures![index].id!);
+                              },
+                              child: Container(
+                                height: 120,
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 2.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: createOrder.natureId==natures?[index].id!? AppColors.orange700:Colors.transparent,
+                                  border: Border.all(
+                                    color: AppColors.black200,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    natures?[index].imageUrl == null
+                                        ? Assets.svgs.chair.svg()
+                                        : Image.network(
+                                      natures![index].imageUrl!,
+                                      width: 60,height: 60,
+                                    ),
+                                    AppText(
+                                      natures?[index].name ?? '...',
+                                      size: 11,
+                                      color: AppColors.black500,
+                                      weight: FontWeight.w700,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
               ),
             ),
           ),
@@ -1288,6 +1302,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   }
 
   showNatureColis(Nature nature) {
+
+    List<String> selectedElements = [] ;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -1296,114 +1312,131 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           (context) => SizedBox(
             width: double.infinity,
             child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      height: 4,
-                      width: 32,
-                      margin: EdgeInsets.symmetric(vertical: 2.h),
-                      decoration: BoxDecoration(
-                        color: AppColors.orange700,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () {
-                      context.pop();
-                      showCategoriesColis();
-                    },
-                    icon: Icon(Icons.arrow_back, color: AppColors.orange700),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 5.w,
-                      vertical: 2.h,
-                    ),
-                    child: AppText(
-                      "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
-                      size: 16,
-                      weight: FontWeight.w600,
-                      align: TextAlign.center,
-                    ),
-                  ),
-
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5.w),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          borderSide: BorderSide(color: AppColors.black100),
-                        ),
-                        hintText: 'Rechercher',
-                        prefixIcon: Icon(
-                          Icons.search,
-                          color: AppColors.black500,
+              child: Consumer(builder: (context, ref, child){
+                final createOrder = ref.watch(createOrderNotifier);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        height: 4,
+                        width: 32,
+                        margin: EdgeInsets.symmetric(vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: AppColors.orange700,
+                          borderRadius: BorderRadius.circular(100),
                         ),
                       ),
                     ),
-                  ),
-
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 5.w,
-                      vertical: 2.h,
+                    IconButton(
+                      onPressed: () {
+                        context.pop();
+                        showCategoriesColis();
+                      },
+                      icon: Icon(Icons.arrow_back, color: AppColors.orange700),
                     ),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: List.generate(
-                        (nature.constituants ?? []).length,
-                        (index) => InkWell(
-                          borderRadius: BorderRadius.circular(16),
-                          onTap: () {
-                            setState(() {
-                              category = nature.name;
-                              colisType = nature.constituants?[index].name;
-                            });
-                            context.pop();
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 4,
-                              horizontal: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: AppColors.orange700,
-                                width: 1.5,
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 5.w,
+                        vertical: 2.h,
+                      ),
+                      child: AppText(
+                        "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
+                        size: 16,
+                        weight: FontWeight.w600,
+                        align: TextAlign.center,
+                      ),
+                    ),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 5.w),
+                      child: TextFormField(
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: AppColors.black100),
+                          ),
+                          hintText: 'Rechercher',
+                          prefixIcon: Icon(
+                            Icons.search,
+                            color: AppColors.black500,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 5.w,
+                        vertical: 2.h,
+                      ),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: List.generate(
+                          (nature.constituants ?? []).length,
+                              (index) => InkWell(
+                            borderRadius: BorderRadius.circular(16),
+                            onTap: () {
+                              setState(() {
+                                category = nature.name;
+                                colisType = nature.constituants?[index].name;
+                              });
+                              if(selectedElements.contains(nature.constituants?[index].id)){
+                                setState(() {
+                                  selectedElements.removeWhere((element)=>element==nature.constituants?[index].id);
+                                });
+                              }else{
+                                setState(() {
+                                  selectedElements.add(nature.constituants![index].id!);
+                                });
+                              }
+
+                              logd(selectedElements);
+                              ref.read(createOrderNotifier.notifier).setNatureElements(selectedElements);
+                              //  context.pop();
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 4,
+                                horizontal: 8,
                               ),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.circle,
-                                  color: AppColors.black300,
-                                  size: 8,
+                              decoration: BoxDecoration(
+                                color:createOrder!.elements.contains(nature.constituants?[index].id)? AppColors.orange700:Colors.transparent,
+                                border: Border.all(
+                                  color: AppColors.orange700,
+                                  width: 1.5,
                                 ),
-                                Flexible(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 10),
-                                    child: AppText(
-                                      nature.constituants![index].name ?? '...',
-                                      size: 16,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.circle,
+                                    color: createOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
+                                    size: 8,
+                                  ),
+                                  Flexible(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(left: 10),
+                                      child: AppText(
+                                        nature.constituants![index].name ?? '...',
+                                        size: 16,
+                                        color: createOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                );
+              }),
             ),
           ),
     );

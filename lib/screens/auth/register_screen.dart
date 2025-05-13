@@ -50,9 +50,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
 
     if(f.data !=null){
+      if(!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.sentVerificationMail, isSuccess: true);
       context.go(AppRoute.mailVerification, extra:{"isPasswordForget":false, "email":_emailAddressController.text.trim()});
     }else{
+      if(!mounted) return;
+
       Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }
   }

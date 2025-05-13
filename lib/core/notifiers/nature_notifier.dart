@@ -22,7 +22,7 @@ class NatureNotifier extends StateNotifier<List<Nature>?> {
         state = naturesData;
       }
     } catch (e) {
-      logd('Error : $e');
+      logd('Error when fetching natures : $e');
     }
   }
 }

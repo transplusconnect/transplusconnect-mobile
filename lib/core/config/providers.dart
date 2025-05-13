@@ -2,12 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/controllers/nature_controller.dart';
 import 'package:transplusconnect/core/controllers/user_controller.dart';
+import 'package:transplusconnect/core/models/create_order_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/notifiers/create_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/nature_notifier.dart';
 import 'package:transplusconnect/core/repositories/nature_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
 
 import '../apiService/dio_client.dart';
+import '../models/user_model.dart';
+import '../notifiers/user_notifier.dart';
 
 ///Providers
 final pageStateProvider = StateProvider<int>((ref) => 0);
@@ -26,3 +30,8 @@ final naturesStateNotifier =
     StateNotifierProvider<NatureNotifier, List<Nature>?>(
       (ref) => NatureNotifier(ref: ref),
     );
+final userStateNotifier = StateNotifierProvider<UserNotifier, UserModel?>(
+        (ref) => UserNotifier(ref: ref));
+
+final createOrderNotifier = StateNotifierProvider<CreateOrderNotifier, CreateOrderModel>(
+        (ref) => CreateOrderNotifier(ref));

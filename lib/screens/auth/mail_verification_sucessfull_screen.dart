@@ -52,7 +52,7 @@ class MailVerificationSucessfullScreen extends StatelessWidget {
                     color: AppColors.white50,
                   ),
                   onPressed: () {
-                    context.go(AppRoute.login);
+                    context.go(AppRoute.startUpView);
                   },
                 ),
               ),

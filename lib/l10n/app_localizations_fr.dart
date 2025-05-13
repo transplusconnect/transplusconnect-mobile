@@ -407,4 +407,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enterValidPhone => 'Veuillez fournir un numéro de téléphone valide';
+
+  @override
+  String get wrongPassword => 'Mot de passe incorrect';
+
+  @override
+  String get invalidCode => 'Code invalide';
 }

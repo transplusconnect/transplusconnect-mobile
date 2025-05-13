@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/storage_manager.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -35,11 +36,13 @@ class UserRepository {
         ),
       );
 
+      logd("le data ${response.data}");
+
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;
       }else{
         Map<String,dynamic> res = jsonDecode(response.toString());
-        f.error = res["message"];
+        f.error = res["error"];
       }
     } on DioException catch (e){
       logd(e.message);
@@ -237,6 +240,7 @@ class UserRepository {
         ),
       );
 
+      logd(response.data);
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;
       }else{
@@ -269,12 +273,12 @@ class UserRepository {
             validateStatus: (status)  {return status! <500;}
         ),
       );
-
+      logd(response.data);
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;
       }else{
         Map<String,dynamic> res = jsonDecode(response.toString());
-        f.error = res["message"];
+        f.error = res["error"];
       }
     } on DioException catch (e){
       logd(e.message);
@@ -286,7 +290,7 @@ class UserRepository {
 
   Future<FetchData> getUserInfo () async {
     FetchData f = FetchData(data: null, error: null);
-    String token = StorageManager.retrieveStringValue("ACCESSTOKEN");
+    String token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
     try{
       final url = ApiRoute.baseAPIUrl + ApiRoute.connectedUser;
 

@@ -50,19 +50,35 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() {
       _loading = false;
     });
-    logd(f);
+    logd(f.data);
 
     if (f.data != null) {
+      if(!mounted) return;
+
       Loading.toast(
         text: AppLocalizations.of(context)!.loggedIn,
         isSuccess: true,
       );
       if (isDriver) {
-        context.go(AppRoute.driverAuthBegin, extra: f.data);
+        if(mounted) {
+          context.go(AppRoute.driverAuthBegin, extra: f.data);
+        }
       } else {
-        context.go(AppRoute.mailVerification, extra: f.data);
+        if(mounted){
+          context.go(AppRoute.mailVerification, extra: f.data);
+        }
       }
-    } else {
+    }
+
+    else if(f.error == "wrong_password"){
+      if(!mounted) return;
+      Loading.toast(
+        text: AppLocalizations.of(context)!.wrongPassword,
+        isAlert: true,
+      );
+    }
+    else {
+      if(!mounted) return;
       Loading.toast(
         text: AppLocalizations.of(context)!.connectionFailed,
         isAlert: true,
@@ -90,24 +106,32 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             AppConstants.USERID,
             f.data["user"]["id"],
           );
+          if(!mounted) return;
+
           Loading.toast(
             text: AppLocalizations.of(context)!.authSuccess,
             isSuccess: true,
           );
           context.go('/');
         } else {
+          if(!mounted) return;
+
           Loading.toast(
             text: AppLocalizations.of(context)!.connectionFailed,
             isAlert: true,
           );
         }
       } else {
+        if(!mounted) return;
+
         Loading.toast(
           text: AppLocalizations.of(context)!.connectionFailed,
           isAlert: true,
         );
       }
     } else {
+      if(!mounted) return;
+
       Loading.toast(
         text: AppLocalizations.of(context)!.connectionFailed,
         isAlert: true,
@@ -121,6 +145,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return Scaffold(
       body: SafeArea(
+        top: false,
         child: Container(
           height: 100.h,
           width: 100.w,
@@ -206,6 +231,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             validator: FormBuilderValidators.password(
                               minLength: 6,
                               errorText: appLocalizations.enterValidPassword,
+                              minNumberCount: 0,
+                              minSpecialCharCount: 0,
+                              minLowercaseCount: 0,
+                              minUppercaseCount: 0
                             ),
                             obscureText: !isVisible,
                             keyboardType: TextInputType.visiblePassword,
@@ -224,6 +253,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         ? Assets.svgs.see.svg()
                                         : Assets.svgs.notSee.svg(),
                               ),
+                              errorMaxLines: 3
                             ),
                           ),
                         ),

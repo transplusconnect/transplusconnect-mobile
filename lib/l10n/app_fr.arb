@@ -135,5 +135,9 @@
      "verificationFailed" : "Echec de la vérification",
     "emailSent" : "Email envoyé",
     "required" : "Champs requis",
-    "enterValidPhone" : "Veuillez fournir un numéro de téléphone valide"
+    "enterValidPhone" : "Veuillez fournir un numéro de téléphone valide",
+    "wrongPassword" : "Mot de passe incorrect",
+    "invalidCode" : "Code invalide"
+
+
 }
