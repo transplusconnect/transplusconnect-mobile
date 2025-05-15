@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:mobkit_dashed_border/mobkit_dashed_border.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
@@ -15,6 +19,8 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 
 import '../../core/utils/app_color.dart';
+import '../../core/utils/loading.dart';
+import '../../core/utils/map_service.dart';
 
 class CreateOrder extends ConsumerStatefulWidget {
   const CreateOrder({super.key});
@@ -42,6 +48,31 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   String? colisType;
   List<Nature>? natures;
 
+  GoogleMapController? _mapController ;
+  AddressModel? _currentAddress;
+
+
+
+  Future<void> _getCurrentLocation() async {
+
+    Loading.show("En cours ...");
+    Position? p = await MapService.getCurrentPosition();
+
+    if(p!=null){
+      List<Placemark> placeMark = await placemarkFromCoordinates(p.latitude, p.longitude);
+      String placeInfo = "${placeMark[0].name} ${placeMark[0].locality} ${placeMark[0].subLocality} ${placeMark[0].street}";
+      setState(() {
+        _currentAddress = AddressModel(name: placeInfo, lat: p.latitude, lng: p.longitude);
+      });
+      _mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(p.latitude, p.longitude)));
+
+    }
+
+    Loading.dismiss();
+  }
+
+
+
   void handlePageChange(int newPageIndex) {
     setState(() {
       currentIndex = newPageIndex;
@@ -52,6 +83,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   void initState() {
     super.initState();
     _pageViewController = PageController();
+    _getCurrentLocation();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       await ref.read(naturesStateNotifier.notifier).getNatures();
     });
@@ -142,9 +174,18 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                       SizedBox(
                         height: 80.h,
                         width: 100.w,
-                        child: Image.asset(
-                          '${AppConstants.IMAGESBASE}map-image.png',
-                          fit: BoxFit.fill,
+                        child: _currentAddress == null
+                            ? Center(child: CircularProgressIndicator())
+                            : GoogleMap(
+                          initialCameraPosition: CameraPosition(
+                            target: LatLng(48.8566, 2.3522),
+                            zoom: 16,
+                          ),
+                          onMapCreated: (controller) {
+                            _mapController = controller;
+                          },
+                          myLocationEnabled: true,
+                          myLocationButtonEnabled: true,
                         ),
                       ),
                       Positioned(
