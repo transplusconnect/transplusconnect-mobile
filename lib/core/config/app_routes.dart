@@ -6,6 +6,8 @@ class AppRoute {
   static String resetPassword = '/resetpassword';
   static String mailVerification = '/mail-verification';
   static String mailVerificationSuccess = '/mail-verification-success';
+  static String chooseRole = '/choose-role';
+
 
   // Start Up View
   static String startUpView = '/';

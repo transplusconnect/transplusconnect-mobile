@@ -290,7 +290,7 @@ class UserRepository {
 
   Future<FetchData> getUserInfo () async {
     FetchData f = FetchData(data: null, error: null);
-    String token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
+    String? token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
     try{
       final url = ApiRoute.baseAPIUrl + ApiRoute.connectedUser;
 
@@ -309,7 +309,10 @@ class UserRepository {
 
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;
-      }else{
+      } else if(response.statusCode == 401){
+        f.error = "Unauthenticated";
+      }
+      else{
         Map<String,dynamic> res = jsonDecode(response.toString());
         f.error = res["message"];
       }

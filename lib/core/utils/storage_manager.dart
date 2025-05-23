@@ -26,9 +26,9 @@ class StorageManager {
     GetStorage().write(parameterName, value);
   }
 
-  static String retrieveStringValue(String parameterName) {
+  static String? retrieveStringValue(String parameterName) {
     String? value = GetStorage().read<String>(parameterName);
-    return value ?? "";
+    return value ;
   }
 
   static saveDynamicValue(String parameterName, dynamic value) {

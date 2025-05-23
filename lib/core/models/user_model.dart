@@ -17,7 +17,7 @@ class UserModel {
   dynamic fcmToken;
   String role;
   String phoneNumber;
-  bool verified;
+  int verified;
   dynamic emailVerifiedAt;
   dynamic verificationCode;
   DateTime codeSentAt;
@@ -62,7 +62,7 @@ class UserModel {
     dynamic fcmToken,
     String? role,
     String? phoneNumber,
-    bool? verified,
+    int? verified,
     dynamic emailVerifiedAt,
     dynamic verificationCode,
     DateTime? codeSentAt,
