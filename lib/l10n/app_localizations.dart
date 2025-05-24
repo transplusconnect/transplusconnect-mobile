@@ -896,6 +896,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Code invalide'**
   String get invalidCode;
+
+  /// No description provided for @noOrderInWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune commande en attente'**
+  String get noOrderInWaiting;
+
+  /// No description provided for @ordersInWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes en attente'**
+  String get ordersInWaiting;
+
+  /// No description provided for @lastUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières mise à jour {timeAgo}'**
+  String lastUpdate(Object timeAgo);
+
+  /// No description provided for @immediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Immédiate'**
+  String get immediate;
+
+  /// No description provided for @reservation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation'**
+  String get reservation;
+
+  /// No description provided for @accepte.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get accepte;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

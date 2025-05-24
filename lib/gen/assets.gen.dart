@@ -148,11 +148,17 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/avatar.svg
   SvgGenImage get avatar => const SvgGenImage('assets/svgs/avatar.svg');
 
+  /// File path: assets/svgs/calendar.svg
+  SvgGenImage get calendar => const SvgGenImage('assets/svgs/calendar.svg');
+
   /// File path: assets/svgs/call.svg
   SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
 
   /// File path: assets/svgs/chair.svg
   SvgGenImage get chair => const SvgGenImage('assets/svgs/chair.svg');
+
+  /// File path: assets/svgs/etage.svg
+  SvgGenImage get etage => const SvgGenImage('assets/svgs/etage.svg');
 
   /// File path: assets/svgs/fast_car.svg
   SvgGenImage get fastCar => const SvgGenImage('assets/svgs/fast_car.svg');
@@ -178,6 +184,10 @@ class $AssetsSvgsGen {
   SvgGenImage get notification =>
       const SvgGenImage('assets/svgs/notification.svg');
 
+  /// File path: assets/svgs/order_nature.svg
+  SvgGenImage get orderNature =>
+      const SvgGenImage('assets/svgs/order_nature.svg');
+
   /// File path: assets/svgs/pack.svg
   SvgGenImage get pack => const SvgGenImage('assets/svgs/pack.svg');
 
@@ -193,13 +203,21 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/see.svg
   SvgGenImage get see => const SvgGenImage('assets/svgs/see.svg');
 
+  /// File path: assets/svgs/time.svg
+  SvgGenImage get time => const SvgGenImage('assets/svgs/time.svg');
+
+  /// File path: assets/svgs/weigth.svg
+  SvgGenImage get weigth => const SvgGenImage('assets/svgs/weigth.svg');
+
   /// List of all assets
   List<dynamic> get values => [
     addImage,
     arrowRight,
     avatar,
+    calendar,
     call,
     chair,
+    etage,
     fastCar,
     home,
     homeActive,
@@ -207,20 +225,27 @@ class $AssetsSvgsGen {
     more,
     notSee,
     notification,
+    orderNature,
     pack,
     packBlack,
     packWhite,
     profile,
     see,
+    time,
+    weigth,
   ];
 }
 
 class Assets {
   const Assets._();
 
+  static const String aEnv = '.env';
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsSvgsGen svgs = $AssetsSvgsGen();
+
+  /// List of all assets
+  static List<String> get values => [aEnv];
 }
 
 class AssetGenImage {

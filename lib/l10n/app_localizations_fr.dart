@@ -413,4 +413,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invalidCode => 'Code invalide';
+
+  @override
+  String get noOrderInWaiting => 'Aucune commande en attente';
+
+  @override
+  String get ordersInWaiting => 'Commandes en attente';
+
+  @override
+  String lastUpdate(Object timeAgo) {
+    return 'Dernières mise à jour $timeAgo';
+  }
+
+  @override
+  String get immediate => 'Immédiate';
+
+  @override
+  String get reservation => 'Réservation';
+
+  @override
+  String get accepte => 'Accepter';
 }

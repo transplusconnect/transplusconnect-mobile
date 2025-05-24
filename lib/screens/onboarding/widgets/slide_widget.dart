@@ -82,8 +82,8 @@ class _SlideButtonState extends State<SlideButton>
   }
 
   void _onSlideComplete() {
-    context.go(AppRoute.register);
-    // context.go(AppRoute.startUpView);
+    // context.go(AppRoute.register);
+    context.go(AppRoute.startUpView);
   }
 
   @override
