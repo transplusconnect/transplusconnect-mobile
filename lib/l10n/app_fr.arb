@@ -137,7 +137,9 @@
     "required" : "Champs requis",
     "enterValidPhone" : "Veuillez fournir un numéro de téléphone valide",
     "wrongPassword" : "Mot de passe incorrect",
-    "invalidCode" : "Code invalide"
+    "invalidCode" : "Code invalide",
+    "recoveryAddress": "Adresse de récupération",
+    "destinationPointAddress": "Adresse du point de destination"
 
 
 }

@@ -47,36 +47,45 @@ class MapService{
     // When we reach here, permissions are granted and we can
     // continue accessing the position of the device.
     Loading.show("Localisation en cours...");
-    LocationSettings locationSettings = LocationSettings(distanceFilter: 25, accuracy: LocationAccuracy.high);
+    LocationSettings locationSettings = LocationSettings(distanceFilter: 0, accuracy: LocationAccuracy.high);
     Position? p =  await Geolocator.getCurrentPosition(locationSettings: locationSettings);
     Loading.dismiss();
     return p;
   }
 
-  void autocompletePlaces(String query)async{
-    String apiKey = dotenv.get('GOOGLEMAPSAPIKEY');
+  static Future<List<Prediction>> autocompletePlaces(String query)async{
+    List<Prediction> predictions = [];
+    try {
+      String apiKey = dotenv.get('GOOGLEMAPSAPIKEY');
 
-    Uri uri = Uri.https(
-        "maps.googleapis.com",
-        "maps/api/place/autocomplete/json",
-        {
-          "input": query,
-          "key":apiKey,
-          "components": "country:FR"
+      logd("la clé$apiKey");
+
+      Uri uri = Uri.https(
+          "maps.googleapis.com",
+          "maps/api/place/autocomplete/json",
+          {
+            "input": query,
+            "key":apiKey,
+            "components": "country:FR"
+          }
+      );
+      String? response = await fetchUrl(uri,null);
+      logd(response);
+      if(response != null){
+        PlacesAutocompleteResponse places = PlacesAutocompleteResponse.fromJson(jsonDecode(response));
+
+        if(places.predictions!=null){
+            predictions = places.predictions!;
         }
-    );
-    String? response = await fetchUrl(uri,null);
-    if(response != null){
-      PlacesAutocompleteResponse places = PlacesAutocompleteResponse.fromJson(jsonDecode(response));
 
-      if(places.predictions!=null){
-         List<Prediction> predictions = places.predictions!;
       }
-
+    } on Exception catch (e) {
+      logd(e);
     }
+    return predictions;
   }
 
-  Future<String?> fetchUrl(Uri uri, Map<String,String>? headers,) async {
+  static Future<String?> fetchUrl(Uri uri, Map<String,String>? headers,) async {
 
     try {
       final http.Response response = await http.get(uri,headers: headers );
