@@ -156,6 +156,9 @@
     "slideToAccept": "Glisser pour accepter",
     "slideToGet": "En route pour la récupération",
     "slideToReceive": "Colis Récupéré",
-    "slideToDelivered": "Colis livré !!!"
+    "slideToDelivered": "Colis livré !!!",
+    "recoveryAddress": "Adresse de récupération",
+    "destinationPointAddress": "Adresse du point de destination"
+
 
 }

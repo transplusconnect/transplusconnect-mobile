@@ -1010,6 +1010,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Colis livré !!!'**
   String get slideToDelivered;
+
+  /// No description provided for @recoveryAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse de récupération'**
+  String get recoveryAddress;
+
+  /// No description provided for @destinationPointAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse du point de destination'**
+  String get destinationPointAddress;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

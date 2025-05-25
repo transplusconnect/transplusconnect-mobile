@@ -472,4 +472,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get slideToDelivered => 'Colis livré !!!';
+
+  @override
+  String get recoveryAddress => 'Adresse de récupération';
+
+  @override
+  String get destinationPointAddress => 'Adresse du point de destination';
 }
