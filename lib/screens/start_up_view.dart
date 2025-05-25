@@ -24,7 +24,7 @@ class StartUpView extends ConsumerStatefulWidget {
 class _StartUpViewState extends ConsumerState<StartUpView> {
   final pages = [
     isDriver ? DriverHomeScreen() : HomeScreen(),
-    isDriver ? DriverOrdersScreen() : OrdersPage(),
+    isDriver ? DriverOrdersPage() : OrdersPage(),
     ProfilePage(),
   ];
 

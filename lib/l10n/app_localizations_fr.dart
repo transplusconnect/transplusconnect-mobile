@@ -229,7 +229,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderDetails => 'Détails de commande';
 
   @override
-  String get packageDetails => 'Détails du colis';
+  String get packageDetails => 'Détails de la commande';
 
   @override
   String get nature => 'Nature';
@@ -433,4 +433,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accepte => 'Accepter';
+
+  @override
+  String get helpToChargeDecharge => 'Aide au déchargement/chargement';
+
+  @override
+  String get nbEtages => 'Nombre d\'étages';
+
+  @override
+  String get yes => 'Oui';
+
+  @override
+  String get no => 'Non';
+
+  @override
+  String get orderDelivered => 'Votre commande vient d\'être livrée';
+
+  @override
+  String get orderDeliveredMsg => 'Prenez un moment pour noter la livraison';
+
+  @override
+  String get addOpinion => 'Ajoutez un avis';
+
+  @override
+  String get submit => 'Soumettre';
+
+  @override
+  String get orderNoGet => 'Je n\'ai pas reçu ma commande';
+
+  @override
+  String get slideToAccept => 'Glisser pour accepter';
+
+  @override
+  String get slideToGet => 'En route pour la récupération';
+
+  @override
+  String get slideToReceive => 'Colis Récupéré';
+
+  @override
+  String get slideToDelivered => 'Colis livré !!!';
 }

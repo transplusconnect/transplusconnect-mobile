@@ -79,6 +79,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/image1.jpeg
   AssetGenImage get image1 => const AssetGenImage('assets/images/image1.jpeg');
 
+  /// File path: assets/images/img_order1.png
+  AssetGenImage get imgOrder1 =>
+      const AssetGenImage('assets/images/img_order1.png');
+
+  /// File path: assets/images/img_order2.png
+  AssetGenImage get imgOrder2 =>
+      const AssetGenImage('assets/images/img_order2.png');
+
   /// File path: assets/images/keyboard_arrow_down.png
   AssetGenImage get keyboardArrowDown =>
       const AssetGenImage('assets/images/keyboard_arrow_down.png');
@@ -124,6 +132,8 @@ class $AssetsImagesGen {
     driverImage,
     files,
     image1,
+    imgOrder1,
+    imgOrder2,
     keyboardArrowDown,
     mapImage,
     map,
@@ -203,6 +213,12 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/see.svg
   SvgGenImage get see => const SvgGenImage('assets/svgs/see.svg');
 
+  /// File path: assets/svgs/star.svg
+  SvgGenImage get star => const SvgGenImage('assets/svgs/star.svg');
+
+  /// File path: assets/svgs/star_bold.svg
+  SvgGenImage get starBold => const SvgGenImage('assets/svgs/star_bold.svg');
+
   /// File path: assets/svgs/time.svg
   SvgGenImage get time => const SvgGenImage('assets/svgs/time.svg');
 
@@ -231,6 +247,8 @@ class $AssetsSvgsGen {
     packWhite,
     profile,
     see,
+    star,
+    starBold,
     time,
     weigth,
   ];

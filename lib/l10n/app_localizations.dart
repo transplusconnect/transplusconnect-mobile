@@ -528,7 +528,7 @@ abstract class AppLocalizations {
   /// No description provided for @packageDetails.
   ///
   /// In fr, this message translates to:
-  /// **'Détails du colis'**
+  /// **'Détails de la commande'**
   String get packageDetails;
 
   /// No description provided for @nature.
@@ -932,6 +932,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Accepter'**
   String get accepte;
+
+  /// No description provided for @helpToChargeDecharge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide au déchargement/chargement'**
+  String get helpToChargeDecharge;
+
+  /// No description provided for @nbEtages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre d\'étages'**
+  String get nbEtages;
+
+  /// No description provided for @yes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get no;
+
+  /// No description provided for @orderDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre commande vient d\'être livrée'**
+  String get orderDelivered;
+
+  /// No description provided for @orderDeliveredMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prenez un moment pour noter la livraison'**
+  String get orderDeliveredMsg;
+
+  /// No description provided for @addOpinion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un avis'**
+  String get addOpinion;
+
+  /// No description provided for @submit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soumettre'**
+  String get submit;
+
+  /// No description provided for @orderNoGet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je n\'ai pas reçu ma commande'**
+  String get orderNoGet;
+
+  /// No description provided for @slideToAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glisser pour accepter'**
+  String get slideToAccept;
+
+  /// No description provided for @slideToGet.
+  ///
+  /// In fr, this message translates to:
+  /// **'En route pour la récupération'**
+  String get slideToGet;
+
+  /// No description provided for @slideToReceive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis Récupéré'**
+  String get slideToReceive;
+
+  /// No description provided for @slideToDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis livré !!!'**
+  String get slideToDelivered;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

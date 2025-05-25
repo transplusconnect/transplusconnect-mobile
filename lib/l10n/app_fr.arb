@@ -75,7 +75,7 @@
     "deliveriesHistory": "Historique des livraisons",
     "all": "Tous" ,
     "orderDetails": "Détails de commande",
-    "packageDetails": "Détails du colis",
+    "packageDetails": "Détails de la commande",
     "nature": "Nature",
     "weight": "Poids",
     "additionnalDescription": "Description additionnelle",
@@ -143,7 +143,19 @@
     "lastUpdate": "Dernières mise à jour {timeAgo}",
     "immediate": "Immédiate",
     "reservation": "Réservation",
-    "accepte": "Accepter"
-
+    "accepte": "Accepter",
+    "helpToChargeDecharge": "Aide au déchargement/chargement",
+    "nbEtages": "Nombre d'étages",
+    "yes": "Oui",
+    "no": "Non",
+    "orderDelivered": "Votre commande vient d'être livrée",
+    "orderDeliveredMsg": "Prenez un moment pour noter la livraison",
+    "addOpinion": "Ajoutez un avis",
+    "submit": "Soumettre",
+    "orderNoGet": "Je n'ai pas reçu ma commande",
+    "slideToAccept": "Glisser pour accepter",
+    "slideToGet": "En route pour la récupération",
+    "slideToReceive": "Colis Récupéré",
+    "slideToDelivered": "Colis livré !!!"
 
 }
