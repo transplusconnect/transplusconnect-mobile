@@ -5,6 +5,7 @@ import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class DeliveryWidget extends StatelessWidget {
   const DeliveryWidget({super.key, required this.deliveryState});
@@ -35,8 +36,9 @@ class DeliveryWidget extends StatelessWidget {
             ),
 
             // Map
-            if (deliveryState != DeliveryState.accepted &&
-                deliveryState != DeliveryState.pending)
+            if (!isDriver &&
+                (deliveryState != DeliveryState.accepted &&
+                    deliveryState != DeliveryState.pending))
               Container(
                 height: 140,
                 margin: EdgeInsets.only(top: 20),
@@ -56,7 +58,7 @@ class DeliveryWidget extends StatelessWidget {
             DeliveryWithdrawalDepositPoints(),
 
             // Transporter
-            if (deliveryState != DeliveryState.pending)
+            if (!isDriver && deliveryState != DeliveryState.pending)
               DeliveryTransporterWidget(),
           ],
         ),
@@ -72,6 +74,7 @@ enum DeliveryState {
   accepted, // Accepté
   inRoad, // En chemin
   receive, // Récupérer
+  reservation, // Réservation
 }
 
 // delivery state to color
@@ -80,6 +83,8 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
     case DeliveryState.pending:
       return AppColors.red500;
     case DeliveryState.inProgress:
+      return AppColors.orange600;
+    case DeliveryState.reservation:
       return AppColors.orange600;
     case DeliveryState.delivered:
       return AppColors.green500;
@@ -115,6 +120,9 @@ String deliveryStateToString(
 
     case DeliveryState.receive:
       return AppLocalizations.of(context)!.recover;
+
+    case DeliveryState.reservation:
+      return AppLocalizations.of(context)!.reservation;
   }
 }
 

@@ -1,18 +1,101 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
+import 'package:transplusconnect/screens/orders/widgets/star_rating_widget.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
-class OrderDetailsBody extends StatelessWidget {
+class OrderDetailsBody extends StatefulWidget {
   const OrderDetailsBody({super.key, required this.deliveryState});
   final DeliveryState deliveryState;
 
   @override
+  State<OrderDetailsBody> createState() => _OrderDetailsBodyState();
+}
+
+class _OrderDetailsBodyState extends State<OrderDetailsBody> {
+  bool hasGiveOpinion = false;
+
+  @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+
+    if (widget.deliveryState == DeliveryState.delivered && !hasGiveOpinion) {
+      return SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 5.w),
+          child: Column(
+            children: [
+              AppText(
+                appLocalizations.orderDelivered,
+                weight: FontWeight.w600,
+                size: 20,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 10.0),
+                child: AppText(
+                  appLocalizations.orderDeliveredMsg,
+                  weight: FontWeight.w400,
+                  size: 16,
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 25.0),
+                child: StarRatingWidget(onChangedRate: (rate) {}),
+              ),
+
+              AppText(
+                appLocalizations.addOpinion,
+                weight: FontWeight.w600,
+                size: 14,
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 15.0),
+                child: TextFormField(
+                  decoration: InputDecoration(
+                    hintText: appLocalizations.addOpinion,
+                  ),
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20.0),
+                child: AppButton(
+                  onPressed: () {
+                    setState(() {
+                      hasGiveOpinion = true;
+                    });
+                  },
+                  title: appLocalizations.submit,
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10.0),
+                child: TextButton(
+                  onPressed: () {},
+                  child: AppText(
+                    appLocalizations.orderNoGet,
+                    color: AppColors.orange700,
+                    weight: FontWeight.w600,
+                    size: 16,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+
+              Container(height: 300, color: Colors.white),
+            ],
+          ),
+        ),
+      );
+    }
 
     return SingleChildScrollView(
       child: Padding(
@@ -20,12 +103,14 @@ class OrderDetailsBody extends StatelessWidget {
         child: Column(
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (!(deliveryState == DeliveryState.accepted ||
-                deliveryState == DeliveryState.pending))
+            if (!isDriver && !(widget.deliveryState == DeliveryState.accepted ||
+                widget.deliveryState == DeliveryState.pending))
               Column(
                 children: [
                   DeliveryTransporterWidget(),
-                  DeliveryOnComingTimeEstimation(deliveryState: deliveryState),
+                  DeliveryOnComingTimeEstimation(
+                    deliveryState: widget.deliveryState,
+                  ),
                 ],
               ),
 
@@ -35,14 +120,18 @@ class OrderDetailsBody extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   DeliveryIDWidget(),
-                  DeliveryContainerShowState(deliveryState: deliveryState),
+                  DeliveryContainerShowState(
+                    deliveryState: widget.deliveryState,
+                  ),
                 ],
               ),
             ),
             DeliveryWithdrawalDepositPoints(),
-            if (deliveryState == DeliveryState.accepted ||
-                deliveryState == DeliveryState.pending)
-              DeliveryOnComingTimeEstimation(deliveryState: deliveryState),
+            if (widget.deliveryState == DeliveryState.accepted ||
+                widget.deliveryState == DeliveryState.pending)
+              DeliveryOnComingTimeEstimation(
+                deliveryState: widget.deliveryState,
+              ),
 
             // Package Details
             Padding(
@@ -71,7 +160,7 @@ class OrderDetailsBody extends StatelessWidget {
                         ),
                         Expanded(
                           child: AppText(
-                            'Fragile',
+                            'Fauteil',
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -97,6 +186,56 @@ class OrderDetailsBody extends StatelessWidget {
                         Expanded(
                           child: AppText(
                             '45 kg',
+                            size: 14,
+                            weight: FontWeight.w600,
+                            color: AppColors.black500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // help to decharge/charge
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            '${appLocalizations.helpToChargeDecharge} :',
+                            size: 13,
+                            color: AppColors.black300,
+                          ),
+                        ),
+                        Expanded(
+                          child: AppText(
+                            appLocalizations.yes,
+                            size: 14,
+                            weight: FontWeight.w600,
+                            color: AppColors.black500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // number etages
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            '${appLocalizations.nbEtages} :',
+                            size: 13,
+                            color: AppColors.black300,
+                          ),
+                        ),
+                        Expanded(
+                          child: AppText(
+                            '1',
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -133,6 +272,40 @@ class OrderDetailsBody extends StatelessWidget {
                 ],
               ),
             ),
+
+            // Image
+            if (widget.deliveryState != DeliveryState.pending &&
+                widget.deliveryState != DeliveryState.accepted)
+              Padding(
+                padding: const EdgeInsets.only(top: 25.0),
+                child: Row(
+                  spacing: 10,
+                  children: [
+                    Container(
+                      height: 68,
+                      width: 68,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: Assets.images.imgOrder1.provider(),
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    Container(
+                      height: 68,
+                      width: 68,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: Assets.images.imgOrder2.provider(),
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
             // Delivery History
             Padding(
@@ -177,29 +350,33 @@ class OrderDetailsBody extends StatelessWidget {
                               _buildHistoryItem(
                                 title: appLocalizations.accepted,
                                 subtitle:
-                                    deliveryState != DeliveryState.pending
+                                    widget.deliveryState !=
+                                            DeliveryState.pending
                                         ? 'Denis Chateau'
                                         : null,
                                 date:
-                                    deliveryState != DeliveryState.pending
+                                    widget.deliveryState !=
+                                            DeliveryState.pending
                                         ? '19 mars 2025 8:18'
                                         : null,
                               ),
                               _buildHistoryItem(
                                 title: appLocalizations.recover,
                                 subtitle:
-                                    (deliveryState != DeliveryState.pending &&
-                                            deliveryState !=
+                                    (widget.deliveryState !=
+                                                DeliveryState.pending &&
+                                            widget.deliveryState !=
                                                 DeliveryState.accepted &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inRoad)
                                         ? 'Angers, France'
                                         : null,
                                 date:
-                                    (deliveryState != DeliveryState.pending &&
-                                            deliveryState !=
+                                    (widget.deliveryState !=
+                                                DeliveryState.pending &&
+                                            widget.deliveryState !=
                                                 DeliveryState.accepted &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inRoad)
                                         ? '19 mars 2025 8:30'
                                         : null,
@@ -207,26 +384,28 @@ class OrderDetailsBody extends StatelessWidget {
                               _buildHistoryItem(
                                 title: appLocalizations.delivered,
                                 subtitle:
-                                    (deliveryState != DeliveryState.pending &&
-                                            deliveryState !=
+                                    (widget.deliveryState !=
+                                                DeliveryState.pending &&
+                                            widget.deliveryState !=
                                                 DeliveryState.accepted &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inRoad &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.receive &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inProgress)
                                         ? 'Poitiers, France'
                                         : null,
                                 date:
-                                    (deliveryState != DeliveryState.pending &&
-                                            deliveryState !=
+                                    (widget.deliveryState !=
+                                                DeliveryState.pending &&
+                                            widget.deliveryState !=
                                                 DeliveryState.accepted &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inRoad &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.receive &&
-                                            deliveryState !=
+                                            widget.deliveryState !=
                                                 DeliveryState.inProgress)
                                         ? '19 mars 2025 8:50'
                                         : null,
@@ -246,10 +425,16 @@ class OrderDetailsBody extends StatelessWidget {
               padding: const EdgeInsets.only(top: 20, bottom: 20),
               child: Row(
                 children: [
-                  AppText(
-                    appLocalizations.payment,
-                    weight: FontWeight.w600,
-                    size: 16,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        appLocalizations.payment,
+                        weight: FontWeight.w600,
+                        size: 16,
+                      ),
+                      AppText('Stripe', size: 14),
+                    ],
                   ),
                 ],
               ),
