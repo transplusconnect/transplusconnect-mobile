@@ -478,4 +478,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get destinationPointAddress => 'Adresse du point de destination';
+
+  @override
+  String get noAccountFound => 'Aucun compte n\'est associé à ce mail';
 }
