@@ -478,4 +478,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get destinationPointAddress => 'Adresse du point de destination';
+
+  @override
+  String get rib => 'Numéro RIB';
+
+  @override
+  String get ribMsg => 'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB';
+
+  @override
+  String get enterRIB => 'Entrer votre numéro RIB';
 }

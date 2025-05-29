@@ -87,8 +87,7 @@ class _SlideButtonState extends State<SlideButton>
     if (widget.onSlideEnd != null) {
       widget.onSlideEnd!();
     } else {
-      // context.go(AppRoute.register);
-      context.go(AppRoute.startUpView);
+      context.go(AppRoute.register);
     }
   }
 

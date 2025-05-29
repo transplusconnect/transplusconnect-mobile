@@ -1022,6 +1022,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Adresse du point de destination'**
   String get destinationPointAddress;
+
+  /// No description provided for @rib.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro RIB'**
+  String get rib;
+
+  /// No description provided for @ribMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB'**
+  String get ribMsg;
+
+  /// No description provided for @enterRIB.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrer votre numéro RIB'**
+  String get enterRIB;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

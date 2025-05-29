@@ -1,19 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
-import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_import_files_widget.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_text_field_widget.dart';
 
-class DriverAuthInfosBankScreen extends StatelessWidget {
+class DriverAuthInfosBankScreen extends ConsumerStatefulWidget {
   const DriverAuthInfosBankScreen({super.key});
 
   @override
+  ConsumerState<DriverAuthInfosBankScreen> createState() =>
+      _DriverAuthInfosBankScreenState();
+}
+
+class _DriverAuthInfosBankScreenState
+    extends ConsumerState<DriverAuthInfosBankScreen> {
+  bool isLoading = false;
+  @override
   Widget build(BuildContext context) {
+    String? ribNumber = ref.watch(transporterStateNotifier).ribNumber;
+    bool isValideForCreation =
+        ref.watch(transporterStateNotifier.notifier).isValideForCreation;
     final appLocalizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
@@ -59,24 +71,54 @@ class DriverAuthInfosBankScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 5.w),
               child: Column(
                 children: [
-                  DriverAuthImportFilesWidget(
-                    onPressed: () {},
-                    title: appLocalizations.permitBuild,
-                    subTitle: appLocalizations.permitBuildMsg,
-                  ),
-
+                  // DriverAuthImportFilesWidget(
+                  //   onChargedUrl: (url) {
+                  //     debugPrint("########### URL ----> $url");
+                  //     ref
+                  //         .read(transporterStateNotifier.notifier)
+                  //         .editControleTechnicalUrl(url);
+                  //   },
+                  //   title: appLocalizations.permitBuild,
+                  //   subTitle: appLocalizations.permitBuildMsg,
+                  // ),
                   DriverAuthTextFieldWidget(
-                    onPressed: () {},
-                    title: appLocalizations.nbSIRET,
-                    subTitle: appLocalizations.nbSIRETMsg,
+                    initValue: ribNumber,
+                    onChanged: (value) {
+                      debugPrint("########### URL ----> $value");
+                      ref
+                          .read(transporterStateNotifier.notifier)
+                          .editRIBnumber(value);
+                      setState(() {});
+                    },
+                    title: appLocalizations.rib,
+                    hintText: appLocalizations.enterRIB,
+                    subTitle: appLocalizations.ribMsg,
                   ),
 
                   Padding(
                     padding: const EdgeInsets.only(bottom: 50, top: 25),
                     child: AppButton(
-                      onPressed: () {
-                        context.go(AppRoute.driverAuthState);
-                      },
+                      onPressed:
+                          (isValideForCreation)
+                              ? () async {
+                                setState(() {
+                                  isLoading = true;
+                                });
+                                final data =
+                                    await ref
+                                        .read(transporterStateNotifier.notifier)
+                                        .create();
+                                setState(() {
+                                  isLoading = false;
+                                });
+                                if (data != null &&
+                                    data.data != null &&
+                                    context.mounted) {
+                                  context.go(AppRoute.driverAuthState);
+                                }
+                              }
+                              : null,
+                      loading: isLoading,
                       title: appLocalizations.authMyAccount,
                     ),
                   ),

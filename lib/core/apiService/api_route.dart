@@ -18,4 +18,7 @@ class ApiRoute {
 
   // natures routes
   static String natures = 'natures';
+
+  // transporters routes
+  static String transporters = 'transporters';
 }
