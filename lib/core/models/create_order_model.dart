@@ -4,6 +4,9 @@
 
 import 'dart:convert';
 
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:transplusconnect/core/models/address_model.dart';
+
 CreateOrderModel createOrderModelFromJson(String str) => CreateOrderModel.fromJson(json.decode(str));
 
 String createOrderModelToJson(CreateOrderModel data) => json.encode(data.toJson());
@@ -11,28 +14,65 @@ String createOrderModelToJson(CreateOrderModel data) => json.encode(data.toJson(
 class CreateOrderModel {
   String natureId;
   List<String> elements;
+  AddressModel? recoveryAddress;
+  AddressModel? deliveryAddress;
+  double distance = 0.0;
+  double price = 0.0;
+  double  estimatedDuration = 0.0;
+  Set<Polyline> polylines = {};
+   Set<Marker> markers = {};
 
   CreateOrderModel({
     required this.natureId,
     required this.elements,
+    required this.recoveryAddress,
+    required this.deliveryAddress,
+    this.distance = 0.0,
+    this.price = 0.0,
+    this.estimatedDuration = 0.0,
+    this.polylines = const {},
+    this.markers = const {},
   });
 
   CreateOrderModel copyWith({
     String? natureId,
     List<String>? elements,
+    AddressModel? recoveryAddress,
+    AddressModel? deliveryAddress,
+    double? distance,
+    double? price,
+    double? estimatedDuration,
+    Set<Polyline>? polylines,
+    Set<Marker>? markers,
   }) =>
       CreateOrderModel(
         natureId: natureId ?? this.natureId,
         elements: elements ?? this.elements,
+        recoveryAddress: recoveryAddress ?? this.recoveryAddress,
+        deliveryAddress: deliveryAddress ?? this.deliveryAddress,
+        distance: distance ?? this.distance,
+        price: price ?? this.price,
+        estimatedDuration: estimatedDuration ?? this.estimatedDuration,
+        polylines: polylines ?? this.polylines,
+        markers: markers ?? this.markers,
       );
 
   factory CreateOrderModel.fromJson(Map<String, dynamic> json) => CreateOrderModel(
     natureId: json["natureId"],
     elements: List<String>.from(json["elements"].map((x) => x)),
+    recoveryAddress: json["recoveryAddress"] != null ? AddressModel.fromJson(json["recoveryAddress"]) : null,
+    deliveryAddress: json["deliveryAddress"] != null ? AddressModel.fromJson(json["deliveryAddress"]) : null,
+    distance: json["distance"]?.toDouble() ?? 0.0,
+    price: json["price"]?.toDouble() ?? 0.0,
+    estimatedDuration: json["estimatedDuration"]?.toDouble() ?? 0.0,
+    polylines:  {},
+    markers: {},
   );
 
   Map<String, dynamic> toJson() => {
     "natureId": natureId,
     "elements": List<dynamic>.from(elements.map((x) => x)),
   };
+
+
 }
