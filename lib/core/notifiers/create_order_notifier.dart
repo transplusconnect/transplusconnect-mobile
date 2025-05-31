@@ -3,6 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 
 class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
   Ref ref;
@@ -26,6 +27,7 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
 
   setCompleteOrder(CreateOrderModel order){
     state = order;
+    logd("${state.markers} ${state.distance} ${state.price} ${state.estimatedDuration} ${state.polylines}");
   }
 
 

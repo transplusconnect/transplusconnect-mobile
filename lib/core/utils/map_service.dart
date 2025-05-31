@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -194,8 +196,12 @@ class MapService{
     List<LatLng> latLngPoints = points.map((point) => LatLng(point.latitude, point.longitude)).toList();
     // Now you can use latLngPoints to create a Polyline on Google Maps
     logd(latLngPoints);
-    markers.add(Marker(markerId: const MarkerId("Depart"),position: latLngPoints[0],icon: BitmapDescriptor.defaultMarker),);
-    markers.add(Marker(markerId: const MarkerId("Destination"),position: latLngPoints[latLngPoints.length-1],icon: BitmapDescriptor.defaultMarker),);
+
+    final asset = await rootBundle.load("assets/icons/pin_point.png");
+    final icon = BitmapDescriptor.bytes(asset.buffer.asUint8List(),height: 36, width: 36);
+
+    markers.add(Marker(markerId: const MarkerId("Depart"),position: latLngPoints[0],icon: icon),);
+    markers.add(Marker(markerId: const MarkerId("Destination"),position: latLngPoints[latLngPoints.length-1],icon: icon),);
 
     return {
       "points": latLngPoints,

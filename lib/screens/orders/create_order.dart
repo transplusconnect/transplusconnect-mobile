@@ -179,7 +179,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                   Stack(
                     children: [
                       SizedBox(
-                        height: 80.h,
+                        height: 70.h,
                         width: 100.w,
                         child: createOrder.recoveryAddress == null
                             ? Center(child: CircularProgressIndicator())
@@ -441,8 +441,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                             ],
                                                           ),
 
-
-
+                                                          // first button
                                                           AppButton(
                                                             onPressed: () async{
 
@@ -459,25 +458,26 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                    recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
                                                                    deliveryAddress: createSheetOrder.deliveryAddress,
                                                                  estimatedDuration: response["duration"],
-                                                                   distance: response["distance"],
-                                                                  price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"])),
+                                                                   distance: double.parse(response["distance"].toString()),
+                                                                  price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
                                                                  polylines: {}..add(
                                                                    Polyline(
                                                                      polylineId: PolylineId('route'),
                                                                      points: response["points"],
                                                                      color: AppColors.orange700,
-                                                                     width: 5,
+                                                                     width: 3,
                                                                    ),
                                                                  ),
                                                                  markers: {}..addAll(response["markers"]),
                                                                );
                                                                ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
 
-                                                              /* setState(() {
+                                                               updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
+
+                                                               setState(() {
                                                                  formProgressTracker =
                                                                  1.5;
-
-                                                               });*/
+                                                               });
                                                              }
                                                             },
                                                             shadow: false,
@@ -522,7 +522,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     height: 1.h,
                                                                   ),
                                                                   AppText(
-                                                                    '43,6 km',
+                                                                    '${createSheetOrder.distance} km',
                                                                     size: 26,
                                                                     weight:
                                                                     FontWeight
@@ -546,7 +546,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     height: 1.h,
                                                                   ),
                                                                   AppText(
-                                                                    "34\$",
+                                                                    "${createSheetOrder.price}\$",
                                                                     weight:
                                                                     FontWeight
                                                                         .w600,
@@ -643,7 +643,38 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                         .spaceBetween,
                                                                     children: [
                                                                       GestureDetector(
-                                                                        onTap: () {
+                                                                        onTap: () async{
+                                                                          _chooseLocation(true);
+                                                                          // after
+                                                                          final response = await MapService.drawRoad(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!);
+
+
+                                                                          if(response != null) {
+
+                                                                            logd("${response["distance"]}");
+
+                                                                            CreateOrderModel order = CreateOrderModel(
+                                                                              natureId: '',
+                                                                              elements: [],
+                                                                              recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
+                                                                              deliveryAddress: createSheetOrder.deliveryAddress,
+                                                                              estimatedDuration: response["duration"],
+                                                                              distance: double.parse(response["distance"].toString()),
+                                                                              price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
+                                                                              polylines: {}..add(
+                                                                                Polyline(
+                                                                                  polylineId: PolylineId('route'),
+                                                                                  points: response["points"],
+                                                                                  color: AppColors.orange700,
+                                                                                  width: 3,
+                                                                                ),
+                                                                              ),
+                                                                              markers: {}..addAll(response["markers"]),
+                                                                            );
+                                                                            ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
+
+                                                                            updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
+                                                                          }
                                                                           // TODO : redirect to start location selection
                                                                         },
                                                                         child: Container(
@@ -670,8 +701,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                          child: AppText(
-                                                                            'Ma position actuelle',
+                                                                          child: AppText(createSheetOrder.recoveryAddress!= null? createSheetOrder.recoveryAddress!.address : 'Ma position actuelle',
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -683,7 +713,38 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                         height: 6.h,
                                                                       ),
                                                                       GestureDetector(
-                                                                        onTap: () {
+                                                                        onTap: () async{
+                                                                          _chooseLocation(false);
+                                                                          final response = await MapService.drawRoad(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!);
+
+
+                                                                          if(response != null) {
+
+                                                                            logd("${response["distance"]}");
+
+                                                                            CreateOrderModel order = CreateOrderModel(
+                                                                              natureId: '',
+                                                                              elements: [],
+                                                                              recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
+                                                                              deliveryAddress: createSheetOrder.deliveryAddress,
+                                                                              estimatedDuration: response["duration"],
+                                                                              distance: double.parse(response["distance"].toString()),
+                                                                              price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
+                                                                              polylines: {}..add(
+                                                                                Polyline(
+                                                                                  polylineId: PolylineId('route'),
+                                                                                  points: response["points"],
+                                                                                  color: AppColors.orange700,
+                                                                                  width: 3,
+                                                                                ),
+                                                                              ),
+                                                                              markers: {}..addAll(response["markers"]),
+                                                                            );
+                                                                            ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
+
+                                                                            updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
+
+                                                                          }
                                                                           // TODO : redirect to destination location selection
                                                                         },
                                                                         child: Container(
@@ -710,8 +771,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                          child: AppText(
-                                                                            '12 rue Des Pierres, Poitiers',
+                                                                          child: AppText(createSheetOrder.deliveryAddress!= null? createSheetOrder.deliveryAddress!.address : 'choisir la destination',
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -1871,6 +1931,48 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           );
         }
     );
+  }
+
+
+
+  Future<void> updateCameraLocation(
+      LatLng source,
+      LatLng destination,
+      GoogleMapController? mapController,
+      ) async {
+    if (mapController == null) return;
+
+    LatLngBounds bounds;
+
+    if (source.latitude > destination.latitude &&
+        source.longitude > destination.longitude) {
+      bounds = LatLngBounds(southwest: destination, northeast: source);
+    } else if (source.longitude > destination.longitude) {
+      bounds = LatLngBounds(
+          southwest: LatLng(source.latitude, destination.longitude),
+          northeast: LatLng(destination.latitude, source.longitude));
+    } else if (source.latitude > destination.latitude) {
+      bounds = LatLngBounds(
+          southwest: LatLng(destination.latitude, source.longitude),
+          northeast: LatLng(source.latitude, destination.longitude));
+    } else {
+      bounds = LatLngBounds(southwest: source, northeast: destination);
+    }
+
+    CameraUpdate cameraUpdate = CameraUpdate.newLatLngBounds(bounds, 50);
+
+    return checkCameraLocation(cameraUpdate, mapController);
+  }
+
+  Future<void> checkCameraLocation(
+      CameraUpdate cameraUpdate, GoogleMapController mapController) async {
+    mapController.animateCamera(cameraUpdate);
+    LatLngBounds l1 = await mapController.getVisibleRegion();
+    LatLngBounds l2 = await mapController.getVisibleRegion();
+
+    if (l1.southwest.latitude == -90 || l2.southwest.latitude == -90) {
+      return checkCameraLocation(cameraUpdate, mapController);
+    }
   }
 
 }

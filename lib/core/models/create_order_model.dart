@@ -18,7 +18,7 @@ class CreateOrderModel {
   AddressModel? deliveryAddress;
   double distance = 0.0;
   double price = 0.0;
-  double  estimatedDuration = 0.0;
+  String  estimatedDuration = "0 min";
   Set<Polyline> polylines = {};
    Set<Marker> markers = {};
 
@@ -29,7 +29,7 @@ class CreateOrderModel {
     required this.deliveryAddress,
     this.distance = 0.0,
     this.price = 0.0,
-    this.estimatedDuration = 0.0,
+    this.estimatedDuration = "0.0",
     this.polylines = const {},
     this.markers = const {},
   });
@@ -41,7 +41,7 @@ class CreateOrderModel {
     AddressModel? deliveryAddress,
     double? distance,
     double? price,
-    double? estimatedDuration,
+    String? estimatedDuration,
     Set<Polyline>? polylines,
     Set<Marker>? markers,
   }) =>
