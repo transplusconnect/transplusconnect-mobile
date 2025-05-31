@@ -30,6 +30,25 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
     logd("${state.markers} ${state.distance} ${state.price} ${state.estimatedDuration} ${state.polylines}");
   }
 
+  setHelpToChargement(bool helpToChargement){
+    state = state.copyWith(helpToChargement: helpToChargement);
+  }
+
+  setDescription(String description){
+    state = state.copyWith(description: description);
+  }
+  setNbrEtage(int nbrEtage){
+    state = state.copyWith(nbrEtage: nbrEtage);
+  }
+
+  removeElement(String element) {
+    List<String> updatedElements = List.from(state.elements);
+    updatedElements.remove(element);
+    state = state.copyWith(elements: updatedElements);
+  }
+
+
+
 
   double calculateDistancePrice(double distanceKm) {
     const double tarifBase = 50.0;

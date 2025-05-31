@@ -21,6 +21,9 @@ class CreateOrderModel {
   String  estimatedDuration = "0 min";
   Set<Polyline> polylines = {};
    Set<Marker> markers = {};
+   bool helpToChargement = false;
+   String description = "";
+   int nbrEtage = 0;
 
   CreateOrderModel({
     required this.natureId,
@@ -32,6 +35,9 @@ class CreateOrderModel {
     this.estimatedDuration = "0.0",
     this.polylines = const {},
     this.markers = const {},
+    this.helpToChargement = false,
+    this.description = "",
+    this.nbrEtage = 0,
   });
 
   CreateOrderModel copyWith({
@@ -44,6 +50,9 @@ class CreateOrderModel {
     String? estimatedDuration,
     Set<Polyline>? polylines,
     Set<Marker>? markers,
+    bool? helpToChargement,
+    String? description,
+    int? nbrEtage,
   }) =>
       CreateOrderModel(
         natureId: natureId ?? this.natureId,
@@ -55,6 +64,10 @@ class CreateOrderModel {
         estimatedDuration: estimatedDuration ?? this.estimatedDuration,
         polylines: polylines ?? this.polylines,
         markers: markers ?? this.markers,
+        helpToChargement: helpToChargement ?? this.helpToChargement,
+        description: description ?? this.description,
+        nbrEtage: nbrEtage ?? this.nbrEtage,
+
       );
 
   factory CreateOrderModel.fromJson(Map<String, dynamic> json) => CreateOrderModel(

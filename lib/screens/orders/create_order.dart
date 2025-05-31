@@ -1,12 +1,17 @@
 
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobkit_dashed_border/mobkit_dashed_border.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
@@ -41,7 +46,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   late PageController _pageViewController;
   int currentIndex = 0;
 
-  final List<String> orderNature = ['fragile', 'alimentaire'];
   final List<String> orderWeight = ['kg', 't'];
 
   final _orderDetailFormkey = GlobalKey<FormBuilderState>();
@@ -84,6 +88,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       currentIndex = newPageIndex;
     });
   }
+
+  List<XFile> _photos = [];
+
 
   @override
   void initState() {
@@ -202,7 +209,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
 
                       /// Draggable sheet for order creation
-
                       Positioned(
                         bottom: 0,
                         child: SizedBox(
@@ -854,7 +860,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                   ),
                                   SizedBox(height: 1.h),
                                   AppText(
-                                    '43,6 km',
+                                    '${createOrder.distance} km',
                                     size: 26,
                                     weight: FontWeight.w600,
                                   ),
@@ -870,7 +876,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                   ),
                                   SizedBox(height: 1.h),
                                   AppText(
-                                    "34\$",
+                                    "${createOrder.price}\$",
                                     weight: FontWeight.w600,
                                     size: 26,
                                     color: AppColors.orange700,
@@ -929,7 +935,11 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       }).toList() */,
                                       inputDecorationTheme:
                                           InputDecorationTheme(
-                                            hintStyle: TextStyle(
+                                            hintStyle: category!=null? TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 16,
+                                              color: AppColors.black500
+                                            ): TextStyle(
                                               fontWeight: FontWeight.w400,
                                               fontSize: 16,
                                             ),
@@ -938,16 +948,60 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                     ),
                                   ),
                                 ),
+
+                               Wrap(
+                                 children: [
+                                  for (var element in getElementsObjects())
+                                    Padding(
+                                      padding: EdgeInsets.only(right: 2.w, top: 1.h),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(maxWidth: 70.w), // Ajuste selon besoin
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                  color: AppColors.orange700,
+                                                  width: 3
+                                                ),
+                                                borderRadius: BorderRadius.circular(15)
+                                              ),
+                                              child: AppText(
+                                                element.name!,
+                                                color: AppColors.black500,
+                                                size: 14,
+                                                maxLines: 3,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 5),
+                                          GestureDetector(
+                                            onTap: () {
+                                              ref.read(createOrderNotifier.notifier).removeElement(element.id!);
+                                            },
+                                            child: Icon(Icons.close, color: AppColors.orange700, size: 18),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                 ],
+                               ),
+
+                               // poids
                                 SizedBox(height: 1.h),
                                 AppText(
-                                  'Poids',
+                                  'Poids total estimé *',
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
                                 Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(
-                                      width: 70.w,
+                                      width: 60.w,
                                       height: 58,
                                       child: Container(
                                         decoration: BoxDecoration(
@@ -959,6 +1013,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           ),
                                         ),
                                         child: TextFormField(
+                                          keyboardType: TextInputType.number,
                                           decoration: InputDecoration(
                                             border: InputBorder.none,
                                             hintText: 'Poids du colis',
@@ -978,7 +1033,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                     ),
                                     SizedBox(width: 2.w),
                                     SizedBox(
-                                      width: 18.w,
+                                      width: 25.w,
                                       child: Container(
                                         decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(
@@ -989,7 +1044,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           ),
                                         ),
                                         child: DropdownMenu(
-                                          width: 18.w,
+                                          width: 25.w,
                                           initialSelection: 'kg',
                                           dropdownMenuEntries:
                                               orderWeight.map((String value) {
@@ -1019,78 +1074,121 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                     ),
                                   ],
                                 ),
+
+
                                 SizedBox(height: 1.h),
                                 AppText(
                                   'Photos (2 max)',
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
-                                Container(
-                                  width: double.infinity,
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 2.h,
-                                    horizontal: 2.w,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.white50,
-                                    border: DashedBorder.fromBorderSide(
-                                      side: BorderSide(
-                                        color: AppColors.orange200,
-                                      ),
-                                      dashLength: 5,
+                                GestureDetector(
+                                  onTap: _pickImages,
+                                  child: Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 2.h,
+                                      horizontal: 2.w,
                                     ),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      CircleAvatar(
-                                        backgroundColor: AppColors.orange50,
-                                        radius: 30,
-                                        child: Assets.svgs.addImage.svg(),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.white50,
+                                      border: DashedBorder.fromBorderSide(
+                                        side: BorderSide(
+                                          color: AppColors.orange200,
+                                        ),
+                                        dashLength: 5,
                                       ),
-                                      RichText(
-                                        textAlign: TextAlign.center,
-                                        text: TextSpan(
-                                          text: 'Ajouter ',
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        _photos.isNotEmpty? Row(
                                           children: [
-                                            TextSpan(
-                                              text: 'deux photos maximum \n',
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.bold,
+                                            Expanded(
+                                              child: SizedBox(
+                                                height: 100,
+                                                child: ListView.builder(
+                                                  scrollDirection: Axis.horizontal,
+                                                  itemCount: _photos.length,
+                                                  itemBuilder: (context, index) {
+                                                    return Padding(
+                                                      padding: EdgeInsets.only(right: 8.0),
+                                                      child: Image.file(
+                                                        File(_photos[index].path),
+                                                        width: 100,
+                                                        height: 100,
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                             ),
-                                            TextSpan(
-                                              text:
-                                                  'Png et jpeg supportés - 2mb',
+                                            IconButton(
+                                              icon: Icon(Icons.close, color: AppColors.orange700),
+                                              onPressed: () {
+                                                setState(() {
+                                                  _photos.clear();
+                                                });
+                                              },
                                             ),
                                           ],
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: AppColors.black500,
-                                            fontFamily: FontFamily.figtree,
-                                          ),
-                                        ),
-                                      ),
-
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 15),
-                                        child: AppButton(
-                                          height: 29,
-                                          width: 107,
-
-                                          child: Center(
-                                            child: AppText(
-                                              'Parcourir',
-                                              color: AppColors.white50,
-                                              size: 12,
-                                              weight: FontWeight.w600,
+                                        ) :Column(
+                                          children: [
+                                            CircleAvatar(
+                                              backgroundColor: AppColors.orange50,
+                                              radius: 30,
+                                              child: Assets.svgs.addImage.svg(),
                                             ),
-                                          ),
-                                          onPressed: () {},
+                                            RichText(
+                                              textAlign: TextAlign.center,
+                                              text: TextSpan(
+                                                text: 'Ajouter ',
+                                                children: [
+                                                  TextSpan(
+                                                    text: 'deux photos maximum \n',
+                                                    style: TextStyle(
+                                                      fontWeight: FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  TextSpan(
+                                                    text:
+                                                        'Png et jpeg supportés - 2mb',
+                                                  ),
+                                                ],
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  color: AppColors.black500,
+                                                  fontFamily: FontFamily.figtree,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ],
+
+                                        Padding(
+                                          padding: const EdgeInsets.only(top: 15),
+                                          child: AppButton(
+                                            height: 29,
+                                            width: 107,
+
+                                            child: Center(
+                                              child: AppText(
+                                                'Parcourir',
+                                                color: AppColors.white50,
+                                                size: 12,
+                                                weight: FontWeight.w600,
+                                              ),
+                                            ),
+                                            onPressed: () {
+                                              _pickImages();
+                                              logd(GetStorage().read(AppConstants.ACCESSTOKEN));
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                                 SizedBox(height: 1.h),
@@ -1109,6 +1207,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                     setState(() {
                                       helpToChargement = value;
                                     });
+                                    
+                                    ref.read(createOrderNotifier.notifier).setHelpToChargement(value);
                                   },
                                 ),
                                 SizedBox(height: 1.h),
@@ -1135,6 +1235,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                   setState(() {
                                                     nbEtage--;
                                                   });
+
+                                              //    ref.read(createOrderNotifier.notifier).setNbrEtage(nbrEtage);
                                                 }
                                               },
                                               child: CircleAvatar(
@@ -1654,12 +1756,24 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                         ),
                       ),
                     ),
-                    IconButton(
-                      onPressed: () {
-                        context.pop();
-                        showCategoriesColis();
-                      },
-                      icon: Icon(Icons.arrow_back, color: AppColors.orange700),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            context.pop();
+                            showCategoriesColis();
+                          },
+                          icon: Icon(Icons.arrow_back, color: AppColors.orange700),
+                        ),
+
+                        IconButton(
+                          onPressed: () {
+                            context.pop();
+                          },
+                          icon: Icon(Icons.arrow_forward, color: AppColors.orange700),
+                        ),
+                      ],
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -1889,7 +2003,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 10,),
 
                           SizedBox(
-                            height: 350,
+                            height: 250,
                             child: ListView.builder(
                               itemCount: predictions.length,
                                 itemBuilder: (context,index){
@@ -1917,8 +2031,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 );
                                 }
                             ),
-                          )
-
+                          ),
 
                         ],
                       ),
@@ -1972,6 +2085,54 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
     if (l1.southwest.latitude == -90 || l2.southwest.latitude == -90) {
       return checkCameraLocation(cameraUpdate, mapController);
+    }
+  }
+
+
+
+  Future<void> _pickImages() async {
+    final ImagePicker _picker = ImagePicker();
+    if (_photos.length >= 2) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Vous pouvez ajouter au maximum deux photos.')),
+      );
+      return;
+    }
+
+    final XFile? pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile == null) return;
+
+    final File file = File(pickedFile.path);
+    final int sizeInBytes = await file.length();
+
+    if (sizeInBytes > 2 * 1024 * 1024) {
+      Loading.toast(text: "L'image dépasse 2 Mo");
+      return;
+    }
+
+    setState(() {
+      _photos.add(pickedFile);
+    });
+  }
+
+
+
+  List<Constituant> getElementsObjects() {
+    final createOrder = ref.read(createOrderNotifier);
+    if (createOrder.natureId != "" && createOrder.elements.isNotEmpty) {
+      List<Constituant> constituants = [];
+      natures!.forEach((nature) {
+        if (nature.id == createOrder.natureId) {
+          nature.constituants?.forEach((element) {
+            if (createOrder.elements.contains(element.id)) {
+              constituants.add(element);
+            }
+          });
+        }
+      });
+      return constituants;
+    } else {
+      return [];
     }
   }
 
