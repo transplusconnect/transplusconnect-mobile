@@ -127,7 +127,7 @@ class _DriverAuthInfosBankScreenState
                                       text:
                                           AppLocalizations.of(
                                             context,
-                                          )!.connectionFailed,
+                                          )!.errorOccurred,
                                       isAlert: true,
                                     );
                                   }
