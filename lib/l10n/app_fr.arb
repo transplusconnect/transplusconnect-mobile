@@ -161,7 +161,8 @@
     "destinationPointAddress": "Adresse du point de destination",
     "rib": "Numéro RIB",
     "ribMsg": "Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB",
-    "enterRIB": "Entrer votre numéro RIB"
+    "enterRIB": "Entrer votre numéro RIB",
+    "driverAuthSubmitSuccessfully": "Vos informations pour devenir conducteur ont été soumis avec succès !!!"
 
 
 }

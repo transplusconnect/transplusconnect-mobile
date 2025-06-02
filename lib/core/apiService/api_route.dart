@@ -7,7 +7,7 @@ class ApiRoute {
   static String register = "register";
   static String verifyEmail = "verify-email";
   static String validate2FA = "validate-2fa";
-  static String resendVerificationCode = "resend-verfication-code";
+  static String resendVerificationCode = "resend-verification-code";
   static String resend2FACode = "resend-2fa-code";
   static String forgotPassword = "forgot-password";
   static String resetPassword = "reset-password";

@@ -59,7 +59,7 @@ class _DriverAuthImportFilesWidgetState
     if (result == null || result.files.single.path == null) return;
 
     setState(() {
-      progress = 0.0;
+      progress = 0.01;
       downloadUrl = null;
       fileName = null;
     });
@@ -73,7 +73,7 @@ class _DriverAuthImportFilesWidgetState
 
     uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
       setState(() {
-        progress = snapshot.bytesTransferred / snapshot.totalBytes;
+        progress = snapshot.bytesTransferred / snapshot.totalBytes + 0.01;
       });
     });
 
@@ -81,6 +81,7 @@ class _DriverAuthImportFilesWidgetState
     final url = await snapshot.ref.getDownloadURL();
     widget.onChargedUrl(url);
     setState(() {
+      progress = 1;
       downloadUrl = url;
     });
   }

@@ -16,7 +16,6 @@ import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
-import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 import '../../core/config/providers.dart';
 import '../../core/utils/app_constants.dart';
@@ -26,7 +25,7 @@ class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  _LoginScreenState createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
@@ -53,32 +52,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     logd(f.data);
 
     if (f.data != null) {
-      if(!mounted) return;
+      if (!mounted) return;
 
       Loading.toast(
-        text: AppLocalizations.of(context)!.loggedIn,
+        text: f.data['message'] ?? AppLocalizations.of(context)!.loggedIn,
         isSuccess: true,
       );
-      if (isDriver) {
-        if(mounted) {
-          context.go(AppRoute.driverAuthBegin, extra: f.data);
-        }
-      } else {
-        if(mounted){
-          context.go(AppRoute.mailVerification, extra: f.data);
-        }
+      // if (isDriver) {
+      //   if(mounted) {
+      //     context.go(AppRoute.driverAuthBegin, extra: f.data);
+      //   }
+      // } else {
+      if (mounted) {
+        context.go(AppRoute.mailVerification, extra: f.data);
       }
-    }
-
-    else if(f.error == "wrong_password"){
-      if(!mounted) return;
+      // }
+    } else if (f.error == "wrong_password") {
+      if (!mounted) return;
       Loading.toast(
         text: AppLocalizations.of(context)!.wrongPassword,
         isAlert: true,
       );
-    }
-    else {
-      if(!mounted) return;
+    } else {
+      if (!mounted) return;
       Loading.toast(
         text: AppLocalizations.of(context)!.connectionFailed,
         isAlert: true,
@@ -106,7 +102,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             AppConstants.USERID,
             f.data["user"]["id"],
           );
-          if(!mounted) return;
+          if (!mounted) return;
 
           Loading.toast(
             text: AppLocalizations.of(context)!.authSuccess,
@@ -114,7 +110,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           );
           context.go('/');
         } else {
-          if(!mounted) return;
+          if (!mounted) return;
 
           Loading.toast(
             text: AppLocalizations.of(context)!.connectionFailed,
@@ -122,7 +118,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           );
         }
       } else {
-        if(!mounted) return;
+        if (!mounted) return;
 
         Loading.toast(
           text: AppLocalizations.of(context)!.connectionFailed,
@@ -130,7 +126,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         );
       }
     } else {
-      if(!mounted) return;
+      if (!mounted) return;
 
       Loading.toast(
         text: AppLocalizations.of(context)!.connectionFailed,
@@ -234,7 +230,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               minNumberCount: 0,
                               minSpecialCharCount: 0,
                               minLowercaseCount: 0,
-                              minUppercaseCount: 0
+                              minUppercaseCount: 0,
                             ),
                             obscureText: !isVisible,
                             keyboardType: TextInputType.visiblePassword,
@@ -253,7 +249,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         ? Assets.svgs.see.svg()
                                         : Assets.svgs.notSee.svg(),
                               ),
-                              errorMaxLines: 3
+                              errorMaxLines: 3,
                             ),
                           ),
                         ),

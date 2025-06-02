@@ -487,4 +487,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get enterRIB => 'Entrer votre numéro RIB';
+
+  @override
+  String get driverAuthSubmitSuccessfully => 'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
 }

@@ -1040,6 +1040,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Entrer votre numéro RIB'**
   String get enterRIB;
+
+  /// No description provided for @driverAuthSubmitSuccessfully.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos informations pour devenir conducteur ont été soumis avec succès !!!'**
+  String get driverAuthSubmitSuccessfully;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

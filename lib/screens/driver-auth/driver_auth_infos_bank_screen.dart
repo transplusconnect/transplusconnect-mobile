@@ -5,6 +5,7 @@ import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/loading.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
@@ -111,10 +112,25 @@ class _DriverAuthInfosBankScreenState
                                 setState(() {
                                   isLoading = false;
                                 });
-                                if (data != null &&
-                                    data.data != null &&
-                                    context.mounted) {
-                                  context.go(AppRoute.driverAuthState);
+                                if (context.mounted) {
+                                  if (data != null && data.data != null) {
+                                    Loading.toast(
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.driverAuthSubmitSuccessfully,
+                                      isSuccess: true,
+                                    );
+                                    context.go(AppRoute.driverAuthState);
+                                  } else {
+                                    Loading.toast(
+                                      text:
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.connectionFailed,
+                                      isAlert: true,
+                                    );
+                                  }
                                 }
                               }
                               : null,

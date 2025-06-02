@@ -15,6 +15,7 @@ import 'package:transplusconnect/core/widgets/container_linear_gradient_widget.d
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 import '../../core/models/user_model.dart';
 import '../../core/utils/app_constants.dart';
@@ -62,32 +63,37 @@ class _MailVerificationScreenState
 
       logd(f.error);
       if (f.data != null) {
-
         UserModel userModel = UserModel.fromJson(f.data['user']);
         StorageManager.saveStringValue(
-            AppConstants.ACCESSTOKEN, f.data['token']);
+          AppConstants.ACCESSTOKEN,
+          f.data['token'],
+        );
 
         StorageManager.saveStringValue(AppConstants.USERID, userModel.id);
         await ref.read(userStateNotifier.notifier).initState(userModel);
 
-        if(!mounted) return;
+        if (!mounted) return;
         Loading.toast(
           text: AppLocalizations.of(context)!.loggedIn,
           isSuccess: true,
         );
 
-        context.go(AppRoute.startUpView);
+        if (isDriver) {
+          context.go(AppRoute.driverAuthBegin, extra: f.data);
+        } else {
+          context.go(AppRoute.startUpView);
+        }
         /*if (!(widget.params["isPasswordForget"] ?? false)) {
           context.go(AppRoute.mailVerificationSuccess);
         }*/
-      } else if( f.error == "invalid_code"){
-        if(!mounted) return;
+      } else if (f.error == "invalid_code") {
+        if (!mounted) return;
         Loading.toast(
           text: AppLocalizations.of(context)!.invalidCode,
           isAlert: false,
         );
-      }else {
-        if(!mounted) return;
+      } else {
+        if (!mounted) return;
         Loading.toast(
           text: AppLocalizations.of(context)!.verificationFailed,
           isAlert: true,
