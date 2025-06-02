@@ -32,13 +32,21 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
 
   setHelpToChargement(bool helpToChargement){
     state = state.copyWith(helpToChargement: helpToChargement);
+    calculateTotalTarif();
   }
 
   setDescription(String description){
     state = state.copyWith(description: description);
   }
   setNbrEtage(int nbrEtage){
+    if (nbrEtage < 0) {
+      nbrEtage = 0; // Ensure nbrEtage is not negative
+    }
+    if(!state.helpToChargement){
+      nbrEtage = 0; // If help to chargement is false, set nbrEtage to 0
+    }
     state = state.copyWith(nbrEtage: nbrEtage);
+    calculateTotalTarif();
   }
 
   removeElement(String element) {
@@ -46,9 +54,9 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
     updatedElements.remove(element);
     state = state.copyWith(elements: updatedElements);
   }
-
-
-
+  setWeight(String weight) {
+    state = state.copyWith(weight: weight);
+  }
 
   double calculateDistancePrice(double distanceKm) {
     const double tarifBase = 50.0;
@@ -63,11 +71,7 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
     }
   }
 
-  double calculateTotalTarif({
-    required double distanceKm,
-    required int etages,
-    required bool aideChargement,
-  }) {
+  void calculateTotalTarif() {
     const double tarifBase = 50.0;
     const double tarifParKmSupplementaire = 2.0;
     const double distanceIncluse = 15.0;
@@ -77,21 +81,23 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
     double total = tarifBase;
 
     // Supplément distance
-    if (distanceKm > distanceIncluse) {
-      double kmSup = distanceKm - distanceIncluse;
+    if (state.distance > distanceIncluse) {
+      double kmSup = state.distance - distanceIncluse;
       total += kmSup * tarifParKmSupplementaire;
     }
 
     // Supplément étages
-    total += etages * tarifParEtage;
+    total += state.nbrEtage * tarifParEtage;
 
     // Aide chargement/déchargement
-    if (aideChargement) {
+    if (state.helpToChargement) {
       total += tarifAide;
     }
 
-    return total;
+    state = state.copyWith(price: total);
   }
+
+
 
 
 }

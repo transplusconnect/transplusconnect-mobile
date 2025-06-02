@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 
@@ -24,6 +25,10 @@ class CreateOrderModel {
    bool helpToChargement = false;
    String description = "";
    int nbrEtage = 0;
+   String weight = "0.0 kg";
+   bool isReservation = false;
+   DateTime ? reservationDate;
+   TimeOfDay ? reservationTime;
 
   CreateOrderModel({
     required this.natureId,
@@ -38,6 +43,7 @@ class CreateOrderModel {
     this.helpToChargement = false,
     this.description = "",
     this.nbrEtage = 0,
+    this.weight = "0.0 kg",
   });
 
   CreateOrderModel copyWith({
@@ -53,6 +59,7 @@ class CreateOrderModel {
     bool? helpToChargement,
     String? description,
     int? nbrEtage,
+    String? weight,
   }) =>
       CreateOrderModel(
         natureId: natureId ?? this.natureId,
@@ -67,7 +74,7 @@ class CreateOrderModel {
         helpToChargement: helpToChargement ?? this.helpToChargement,
         description: description ?? this.description,
         nbrEtage: nbrEtage ?? this.nbrEtage,
-
+        weight: weight ?? this.weight,
       );
 
   factory CreateOrderModel.fromJson(Map<String, dynamic> json) => CreateOrderModel(
