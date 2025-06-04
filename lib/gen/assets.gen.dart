@@ -124,6 +124,9 @@ class $AssetsImagesGen {
   AssetGenImage get pendingInfos =>
       const AssetGenImage('assets/images/pending_infos.jpg');
 
+  /// File path: assets/images/person.jpg
+  AssetGenImage get person => const AssetGenImage('assets/images/person.jpg');
+
   /// File path: assets/images/placeholder.png
   AssetGenImage get placeholder =>
       const AssetGenImage('assets/images/placeholder.png');
@@ -151,6 +154,7 @@ class $AssetsImagesGen {
     packageImage,
     packageWhite,
     pendingInfos,
+    person,
     placeholder,
   ];
 }
@@ -182,6 +186,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/fast_car.svg
   SvgGenImage get fastCar => const SvgGenImage('assets/svgs/fast_car.svg');
+
+  /// File path: assets/svgs/file.svg
+  SvgGenImage get file => const SvgGenImage('assets/svgs/file.svg');
 
   /// File path: assets/svgs/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
@@ -245,6 +252,7 @@ class $AssetsSvgsGen {
     chair,
     etage,
     fastCar,
+    file,
     home,
     homeActive,
     mapSample,

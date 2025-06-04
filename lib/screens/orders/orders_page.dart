@@ -32,7 +32,12 @@ class OrdersPage extends StatelessWidget {
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 20.0),
-              child: CircularAppBarBotton(iconSvg: Assets.svgs.notification),
+              child: CircularAppBarBotton(
+                iconSvg: Assets.svgs.notification,
+                onTap: () {
+                  context.go(AppRoute.notifications);
+                },
+              ),
             ),
           ],
         ),
@@ -81,7 +86,6 @@ class OrdersPage extends StatelessWidget {
           child: FloatingActionButton(
             onPressed: () {
               context.go(AppRoute.createOrder);
-
             },
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(30),

@@ -493,4 +493,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get driverAuthSubmitSuccessfully => 'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
+
+  @override
+  String get makeAsRead => 'Marquer comme lu';
+
+  @override
+  String get deleteAll => 'Tout supprimer';
+
+  @override
+  String get noNotification => 'Aucune notificaton pour le moment';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get notificationDetails => 'Détails de notification';
 }

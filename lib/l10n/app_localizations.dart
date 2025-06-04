@@ -1052,6 +1052,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vos informations pour devenir conducteur ont été soumis avec succès !!!'**
   String get driverAuthSubmitSuccessfully;
+
+  /// No description provided for @makeAsRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lu'**
+  String get makeAsRead;
+
+  /// No description provided for @deleteAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout supprimer'**
+  String get deleteAll;
+
+  /// No description provided for @noNotification.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notificaton pour le moment'**
+  String get noNotification;
+
+  /// No description provided for @approve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @decline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @notificationDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de notification'**
+  String get notificationDetails;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

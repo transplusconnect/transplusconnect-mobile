@@ -33,7 +33,7 @@ class AppButton extends StatelessWidget {
       height: height ?? 46,
       width: width ?? 100.w,
       child: ElevatedButton(
-        onPressed: loading!=null && loading== false?onPressed: (){},
+        onPressed: loading != null && loading == false ? onPressed : () {},
         style: ElevatedButton.styleFrom(
           elevation: shadow != null ? (shadow! ? 1 : 0) : 1,
           backgroundColor: backgroundColor ?? AppColors.orange700,
@@ -46,25 +46,28 @@ class AppButton extends StatelessWidget {
           ),
         ),
         child:
-            loading !=null && loading == true ?
-              Center(
-                child: SizedBox(
-                  height: 30,
-                  width: 30,
-                  child: CircularProgressIndicator(
-                    backgroundColor: AppColors.white50,
+            loading != null && loading == true
+                ? Center(
+                  child: SizedBox(
+                    height: 30,
+                    width: 30,
+                    child: CircularProgressIndicator(
+                      backgroundColor: AppColors.white50,
+                    ),
                   ),
-                ),
-              ):
-            child ??
-            (title != null
-                ? AppText(
-                  title!,
-                  color: AppColors.white50,
-                  size: 16,
-                  weight: FontWeight.w600,
                 )
-                : SizedBox()),
+                : child ??
+                    (title != null
+                        ? AppText(
+                          title!,
+                          color:
+                              backgroundColor == Colors.white
+                                  ? AppColors.orange700
+                                  : AppColors.white50,
+                          size: 16,
+                          weight: FontWeight.w600,
+                        )
+                        : SizedBox()),
       ),
     );
   }

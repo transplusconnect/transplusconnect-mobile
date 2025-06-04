@@ -163,7 +163,13 @@
     "rib": "Numéro RIB",
     "ribMsg": "Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB",
     "enterRIB": "Entrer votre numéro RIB",
-    "driverAuthSubmitSuccessfully": "Vos informations pour devenir conducteur ont été soumis avec succès !!!"
+    "driverAuthSubmitSuccessfully": "Vos informations pour devenir conducteur ont été soumis avec succès !!!",
+    "makeAsRead": "Marquer comme lu",
+    "deleteAll": "Tout supprimer",
+    "noNotification": "Aucune notificaton pour le moment",
+    "approve": "Approve",
+    "decline": "Decline",
+    "notificationDetails": "Détails de notification"
 
 
 }
