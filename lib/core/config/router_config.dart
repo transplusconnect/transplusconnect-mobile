@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
@@ -23,6 +24,7 @@ import '../../screens/home/widgets/delivery_widget.dart';
 import '../../screens/orders/create_order.dart';
 import '../../screens/orders/order_creation_success.dart';
 import '../../screens/orders/order_details_page.dart';
+import '../utils/app_constants.dart';
 
 final myGoRouter = GoRouter(
   debugLogDiagnostics: true,
@@ -156,13 +158,13 @@ final myGoRouter = GoRouter(
       ],
     ),
   ],
-  /* redirect: (context, state) async {
+   redirect: (context, state) async {
       if (state.uri.path == '/forgot-password' ||
           state.uri.path == "/verify-code" ||
           state.uri.path == "/reset-password" ||
           state.uri.path == "/social-auth" ||
           state.uri.path == "/splash-screen" ||
-      state.uri.path == "/choose-role"
+      state.uri.path == "/choose-role" || state.uri.path =="/register" || state.uri.path == "/onboarding" || state.uri.path == "/mail-verification"
       ) {
         return null;
       } else {
@@ -170,5 +172,5 @@ final myGoRouter = GoRouter(
             ? "/login"
             : null;
       }
-    }*/
+    }
 );

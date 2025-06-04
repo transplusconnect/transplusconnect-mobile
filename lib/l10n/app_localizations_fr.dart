@@ -480,6 +480,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get destinationPointAddress => 'Adresse du point de destination';
 
   @override
+  String get noAccountFound => 'Aucun compte n\'est associé à ce mail';
+
+  @override
   String get rib => 'Numéro RIB';
 
   @override

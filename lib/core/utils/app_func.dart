@@ -57,4 +57,9 @@ String getValidGender(String gender) {
 }
 
 
+shutKeyBoard(BuildContext context) {
+  FocusScope.of(context).unfocus();
+}
+
+
 

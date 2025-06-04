@@ -73,6 +73,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         text: AppLocalizations.of(context)!.wrongPassword,
         isAlert: true,
       );
+    }else if(f.error == "wrong_email"){
+      if(!mounted) return;
+      Loading.toast(
+        text: AppLocalizations.of(context)!.noAccountFound,
+        isAlert: true,
+      );
     } else {
       if (!mounted) return;
       Loading.toast(

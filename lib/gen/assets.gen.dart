@@ -29,8 +29,18 @@ class $AssetsIconsGen {
   /// File path: assets/icons/car_icon.png
   AssetGenImage get carIcon => const AssetGenImage('assets/icons/car_icon.png');
 
+  /// File path: assets/icons/pin_point.png
+  AssetGenImage get pinPoint =>
+      const AssetGenImage('assets/icons/pin_point.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [logo, logoLauncher, logoOrange, carIcon];
+  List<AssetGenImage> get values => [
+    logo,
+    logoLauncher,
+    logoOrange,
+    carIcon,
+    pinPoint,
+  ];
 }
 
 class $AssetsImagesGen {

@@ -106,7 +106,7 @@ class UserModel {
     fcmToken: json["fcm_token"],
     role: json["role"],
     phoneNumber: json["phone_number"],
-    verified: json["verified"],
+    verified: verifiedFunction(json["verified"]),
     emailVerifiedAt: json["email_verified_at"],
     verificationCode: json["verification_code"],
     codeSentAt: DateTime.parse(json["code_sent_at"]),
@@ -142,4 +142,17 @@ class UserModel {
     "created_at": createdAt.toIso8601String(),
     "updated_at": updatedAt.toIso8601String(),
   };
+}
+
+
+
+bool verifiedFunction(dynamic entry){
+  
+  if(entry == true || entry == false){
+    return entry;
+  }else if(entry == 1){
+    return true;
+  }else{
+    return false;
+  }
 }

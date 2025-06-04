@@ -1023,6 +1023,12 @@ abstract class AppLocalizations {
   /// **'Adresse du point de destination'**
   String get destinationPointAddress;
 
+  /// No description provided for @noAccountFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte n\'est associé à ce mail'**
+  String get noAccountFound;
+
   /// No description provided for @rib.
   ///
   /// In fr, this message translates to:

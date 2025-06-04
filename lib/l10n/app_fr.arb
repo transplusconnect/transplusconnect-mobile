@@ -159,6 +159,7 @@
     "slideToDelivered": "Colis livré !!!",
     "recoveryAddress": "Adresse de récupération",
     "destinationPointAddress": "Adresse du point de destination",
+    "noAccountFound": "Aucun compte n'est associé à ce mail",
     "rib": "Numéro RIB",
     "ribMsg": "Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB",
     "enterRIB": "Entrer votre numéro RIB",
