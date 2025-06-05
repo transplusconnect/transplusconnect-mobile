@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class UserController {
 
@@ -84,6 +85,7 @@ class UserController {
       "email":email,
       "password" : password,
       "phone_number":phone,
+      if(isDriver) 'role': 'Driver',
       "avatar" : "https://example.com/avatar.jpg"
     };
 

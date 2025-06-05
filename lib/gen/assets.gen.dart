@@ -29,8 +29,18 @@ class $AssetsIconsGen {
   /// File path: assets/icons/car_icon.png
   AssetGenImage get carIcon => const AssetGenImage('assets/icons/car_icon.png');
 
+  /// File path: assets/icons/pin_point.png
+  AssetGenImage get pinPoint =>
+      const AssetGenImage('assets/icons/pin_point.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [logo, logoLauncher, logoOrange, carIcon];
+  List<AssetGenImage> get values => [
+    logo,
+    logoLauncher,
+    logoOrange,
+    carIcon,
+    pinPoint,
+  ];
 }
 
 class $AssetsImagesGen {
@@ -114,9 +124,16 @@ class $AssetsImagesGen {
   AssetGenImage get pendingInfos =>
       const AssetGenImage('assets/images/pending_infos.jpg');
 
+  /// File path: assets/images/person.jpg
+  AssetGenImage get person => const AssetGenImage('assets/images/person.jpg');
+
   /// File path: assets/images/placeholder.png
   AssetGenImage get placeholder =>
       const AssetGenImage('assets/images/placeholder.png');
+
+  /// File path: assets/images/search_tool.png
+  AssetGenImage get searchTool =>
+      const AssetGenImage('assets/images/search_tool.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [
@@ -141,7 +158,9 @@ class $AssetsImagesGen {
     packageImage,
     packageWhite,
     pendingInfos,
+    person,
     placeholder,
+    searchTool,
   ];
 }
 
@@ -164,14 +183,23 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/call.svg
   SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
 
+  /// File path: assets/svgs/car_icon.svg
+  SvgGenImage get carIcon => const SvgGenImage('assets/svgs/car_icon.svg');
+
   /// File path: assets/svgs/chair.svg
   SvgGenImage get chair => const SvgGenImage('assets/svgs/chair.svg');
 
   /// File path: assets/svgs/etage.svg
   SvgGenImage get etage => const SvgGenImage('assets/svgs/etage.svg');
 
+  /// File path: assets/svgs/facture.svg
+  SvgGenImage get facture => const SvgGenImage('assets/svgs/facture.svg');
+
   /// File path: assets/svgs/fast_car.svg
   SvgGenImage get fastCar => const SvgGenImage('assets/svgs/fast_car.svg');
+
+  /// File path: assets/svgs/file.svg
+  SvgGenImage get file => const SvgGenImage('assets/svgs/file.svg');
 
   /// File path: assets/svgs/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
@@ -179,6 +207,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/home_active.svg
   SvgGenImage get homeActive =>
       const SvgGenImage('assets/svgs/home_active.svg');
+
+  /// File path: assets/svgs/logout.svg
+  SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
 
   /// File path: assets/svgs/map_sample.png
   AssetGenImage get mapSample =>
@@ -207,8 +238,15 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/pack_white.svg
   SvgGenImage get packWhite => const SvgGenImage('assets/svgs/pack_white.svg');
 
+  /// File path: assets/svgs/portefolio.svg
+  SvgGenImage get portefolio => const SvgGenImage('assets/svgs/portefolio.svg');
+
   /// File path: assets/svgs/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
+
+  /// File path: assets/svgs/profile_container_icon.svg
+  SvgGenImage get profileContainerIcon =>
+      const SvgGenImage('assets/svgs/profile_container_icon.svg');
 
   /// File path: assets/svgs/see.svg
   SvgGenImage get see => const SvgGenImage('assets/svgs/see.svg');
@@ -232,11 +270,15 @@ class $AssetsSvgsGen {
     avatar,
     calendar,
     call,
+    carIcon,
     chair,
     etage,
+    facture,
     fastCar,
+    file,
     home,
     homeActive,
+    logout,
     mapSample,
     more,
     notSee,
@@ -245,7 +287,9 @@ class $AssetsSvgsGen {
     pack,
     packBlack,
     packWhite,
+    portefolio,
     profile,
+    profileContainerIcon,
     see,
     star,
     starBold,

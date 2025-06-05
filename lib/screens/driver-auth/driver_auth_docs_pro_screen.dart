@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
@@ -9,11 +11,22 @@ import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_import_files_widget.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_text_field_widget.dart';
 
-class DriverAuthDocsProScreen extends StatelessWidget {
+class DriverAuthDocsProScreen extends ConsumerStatefulWidget {
   const DriverAuthDocsProScreen({super.key});
 
   @override
+  ConsumerState<DriverAuthDocsProScreen> createState() =>
+      _DriverAuthDocsProScreenState();
+}
+
+class _DriverAuthDocsProScreenState
+    extends ConsumerState<DriverAuthDocsProScreen> {
+  @override
   Widget build(BuildContext context) {
+    String? licenceFileUrl =
+        ref.watch(transporterStateNotifier).licenceFileUrl;
+    String? siretNumber =
+        ref.watch(transporterStateNotifier).siretNumber;
     final appLocalizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
@@ -60,15 +73,28 @@ class DriverAuthDocsProScreen extends StatelessWidget {
               child: Column(
                 children: [
                   DriverAuthImportFilesWidget(
-                    onPressed: () {},
+                    url: licenceFileUrl,
+                    onChargedUrl: (url) {
+                      debugPrint("########### URL ----> $url");
+                      ref
+                          .read(transporterStateNotifier.notifier)
+                          .editLicenceFileUrl(url);
+                    },
                     title: appLocalizations.permitDrive,
                     subTitle: appLocalizations.importPermitDrive,
                   ),
 
                   DriverAuthTextFieldWidget(
-                    onPressed: () {},
+                    initValue: siretNumber,
+                    onChanged: (value) {
+                      debugPrint("########### SIRET Number ----> $value");
+                      ref
+                          .read(transporterStateNotifier.notifier)
+                          .editSiretNumber(value);
+                    },
                     title: appLocalizations.nbSIRET,
-                    subTitle: appLocalizations.importNbSIRET,
+                    hintText: appLocalizations.enterNbSIRET,
+                    subTitle: appLocalizations.nbSIRETMsg,
                   ),
 
                   Padding(
