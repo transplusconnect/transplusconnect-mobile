@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
@@ -19,6 +18,8 @@ import 'package:transplusconnect/screens/notifications/notification_details_page
 import 'package:transplusconnect/screens/notifications/notifications_page.dart';
 import 'package:transplusconnect/screens/notifications/widgets/notification_item.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
+import 'package:transplusconnect/screens/payment/payment_page.dart';
+import 'package:transplusconnect/screens/profile/user_infos_page.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
 import 'package:transplusconnect/screens/start_up_view.dart';
@@ -81,6 +82,14 @@ final myGoRouter = GoRouter(
             GoRoute(
               path: AppRoute.tempRoute.substring(1),
               builder: (context, state) => DeliveriesActivesTempPage(),
+            ),
+            GoRoute(
+              path: AppRoute.payment.substring(1),
+              builder: (context, state) => PaymentPage(),
+            ),
+            GoRoute(
+              path: AppRoute.userInfos.substring(1),
+              builder: (context, state) => UserInfosPage(),
             ),
           ],
         ),

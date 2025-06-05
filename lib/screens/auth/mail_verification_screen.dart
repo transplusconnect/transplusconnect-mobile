@@ -71,6 +71,11 @@ class _MailVerificationScreenState
 
         StorageManager.saveStringValue(AppConstants.USERID, userModel.id);
         await ref.read(userStateNotifier.notifier).initState(userModel);
+        if (userModel.role == 'Driver') {
+          setState(() {
+            isDriver = true;
+          });
+        }
 
         if (!mounted) return;
         Loading.toast(

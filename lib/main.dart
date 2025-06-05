@@ -8,11 +8,9 @@ import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'core/config/router_config.dart';
 import 'core/utils/app_color.dart';
-import 'firebase_options.dart';
 
 
 void main() async {

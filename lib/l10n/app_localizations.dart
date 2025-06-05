@@ -570,7 +570,7 @@ abstract class AppLocalizations {
   /// No description provided for @edit.
   ///
   /// In fr, this message translates to:
-  /// **'Editer'**
+  /// **'Éditer'**
   String get edit;
 
   /// No description provided for @user_info.
@@ -600,7 +600,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacy_policy.
   ///
   /// In fr, this message translates to:
-  /// **'Politiques de confidentialité'**
+  /// **'Politiques de confidentialités'**
   String get privacy_policy;
 
   /// No description provided for @authYourAccount.
@@ -1088,6 +1088,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Détails de notification'**
   String get notificationDetails;
+
+  /// No description provided for @logout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnexion'**
+  String get logout;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen de paiement'**
+  String get paymentMethod;
+
+  /// No description provided for @transactionsHist.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des transactions'**
+  String get transactionsHist;
+
+  /// No description provided for @facturesGet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Factures reçus'**
+  String get facturesGet;
+
+  /// No description provided for @save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder'**
+  String get save;
+
+  /// No description provided for @changePW.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le mot de passe'**
+  String get changePW;
+
+  /// No description provided for @modifi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get modifi;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression de compte'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les données seront supprimées permanement.'**
+  String get deleteAccountMsg;
+
+  /// No description provided for @delete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get delete;
+
+  /// No description provided for @disconnexion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me déconnecter'**
+  String get disconnexion;
+
+  /// No description provided for @lastPW.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ancien mot de passe'**
+  String get lastPW;
+
+  /// No description provided for @newPW.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get newPW;
+
+  /// No description provided for @accountPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est en cours d\'authentification'**
+  String get accountPending;
+
+  /// No description provided for @accountPendingMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos informations sont en coursde vérification. Vous recevrez une notification dès que tout est prêt !'**
+  String get accountPendingMsg;
+
+  /// No description provided for @weekGain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus générés cette semaine'**
+  String get weekGain;
+
+  /// No description provided for @logoutMsg.
+  ///
+  /// In fr, this message translates to:
+  /// **'voulez-vous vraiment vous déconnecter ?'**
+  String get logoutMsg;
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

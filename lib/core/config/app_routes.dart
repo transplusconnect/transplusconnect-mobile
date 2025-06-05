@@ -28,4 +28,8 @@ class AppRoute {
   // Notifications
   static String notifications = '/notifications';
   static String notificationDetails = '/notifications/details';
+
+  // Profile
+  static String payment = '/payment';
+  static String userInfos = '/user-infos';
 }
