@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_constants.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
@@ -10,17 +15,18 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+    final user = ref.watch(userStateNotifier);
 
     return SafeArea(
       child: Padding(
@@ -108,7 +114,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                     width: 90,
                                     child: AppButton(
                                       backgroundColor: AppColors.orange700,
-                                      onPressed: () {},
+                                      onPressed: () {
+
+                                      },
                                       child: AppText(
                                         appLocalizations.get,
                                         color: AppColors.white50,
@@ -144,7 +152,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         _buildCircularButtonText(
                           onTap: (){
+
                             context.go(AppRoute.createOrder);
+
+                            logd(user!.id);
                           },
                           icon: Assets.svgs.more,
                           title: appLocalizations.newOrder,

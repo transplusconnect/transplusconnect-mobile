@@ -1,0 +1,42 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:transplusconnect/core/config/providers.dart';
+
+import '../apiService/parser_result.dart';
+
+class OrderController {
+  // This class will handle
+  // the logic related to orders in the application.
+  // It will interact with the OrderRepository
+  // to perform CRUD operations on orders.
+  final Ref ref;
+  OrderController(this.ref);
+
+  Future<FetchData> addOrder(Map<String, dynamic> data) async {
+
+  // This method will add a new order
+    FetchData fetchData = FetchData(data: null, error: null);
+    fetchData = await ref.read(orderRepositoryProvider).addOrder(data);
+    return fetchData;
+  }
+
+  Future<FetchData> getOrders() async {
+    // This method will retrieve all orders
+    FetchData fetchData = FetchData(data: null, error: null);
+    fetchData = await ref.read(orderRepositoryProvider).getOrders();
+    return fetchData;
+  }
+
+  Future<FetchData> getOrderById(String id) async {
+    // This method will retrieve an order by its ID
+    FetchData fetchData = FetchData(data: null, error: null);
+    fetchData = await ref.read(orderRepositoryProvider).getOrderById(id);
+    return fetchData;
+  }
+  Future<FetchData> updateOrder(String id, Map<String, dynamic> data) async {
+    // This method will update an existing order
+    FetchData fetchData = FetchData(data: null, error: null);
+    fetchData = await ref.read(orderRepositoryProvider).updateOrder(id, data);
+    return fetchData;
+  }
+
+}

@@ -4,6 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
@@ -22,7 +23,9 @@ void main() async {
   );
   await GetStorage.init();
   await dotenv.load(fileName: ".env");
+  Stripe.publishableKey = 'pk_test_51LiLwTIrR1vC02aymN1PAiqHSchffXw9aNo9YKJIahVvflX0H8E7mnVeRY0BMNAPsfYgFHO6LNIiliCUa84vAQb500l3pBMaoF';
 
+  await Stripe.instance.applySettings();
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

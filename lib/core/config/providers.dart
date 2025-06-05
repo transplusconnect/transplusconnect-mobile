@@ -10,8 +10,10 @@ import 'package:transplusconnect/core/repositories/nature_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
 
 import '../apiService/dio_client.dart';
+import '../controllers/order_controller.dart';
 import '../models/user_model.dart';
 import '../notifiers/user_notifier.dart';
+import '../repositories/order_repository.dart';
 
 ///Providers
 final pageStateProvider = StateProvider<int>((ref) => 0);
@@ -20,10 +22,13 @@ final dio = Provider((ref) => DioClient(ApiRoute.baseAPIUrl));
 //Repositories
 final userRepository = Provider((ref) => UserRepository(ref));
 final natureRepository = Provider((ref) => NatureRepository(ref));
+final orderRepositoryProvider = Provider((ref) => OrderRepository(ref));
+
 
 //Controllers
 final userController = Provider((ref) => UserController(ref));
 final natureController = Provider((ref) => NatureController(ref));
+final orderControllerProvider = Provider((ref) => OrderController(ref));
 
 // notifier
 final naturesStateNotifier =

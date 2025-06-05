@@ -1,6 +1,6 @@
 class ApiRoute {
   //base url
-  static String baseAPIUrl = "https://api.transplusconnect.fr/api/";
+  static String baseAPIUrl = "http://192.168.100.4:8000/api/";
 
   //auth routes
   static String login = "login";
@@ -18,4 +18,10 @@ class ApiRoute {
 
   // natures routes
   static String natures = 'natures';
+
+
+  // orders routes
+  static String createOrder = 'orders';
+  static String getOrders = 'orders';
+  static String getOrderById(String id) => 'orders/$id';
 }

@@ -16,6 +16,7 @@ import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/models/user_model.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
@@ -24,6 +25,7 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
+import '../../core/config/payment_config.dart';
 import '../../core/utils/app_color.dart';
 import '../../core/utils/loading.dart';
 import '../../core/utils/map_service.dart';
@@ -1801,7 +1803,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 1.h),
 
 
-                          _photos.length==2? Row(
+                          _photos.isNotEmpty? _photos.length==2? Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Container(
@@ -1840,7 +1842,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 fit: BoxFit.cover,
                               ),
                             ),
-                          ),
+                          ): Container(),
 
 
                           SizedBox(height: 5.h),
@@ -1907,15 +1909,18 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 6.h),
                           AppButton(
                             onPressed: () {
+                              StripeService.initPaymentSheet(context, 1000);
                       
                       
-                      
-                              actualStep = 4;
+                              /*actualStep = 4;
                               progressValue = 1;
                               _pageViewController.nextPage(
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
-                              );
+                              );*/
+
+
+
                             },
                             backgroundColor: AppColors.orange700,
                             shadow: false,
@@ -1966,6 +1971,50 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       ),
     );
   }
+
+
+  // add order creation methods
+  addOrderCreationMethods(UserModel user) {
+    final orderController = ref.read(orderRepositoryProvider);
+    final createOrder = ref.watch(createOrderNotifier);
+
+    // upload photos to storage
+    List<String> photoUrls = [];
+    /*if (_photos.isNotEmpty) {
+      for (var photo in _photos) {
+        String? url = await orderController.uploadPhoto(photo);
+        if (url != null) {
+          photoUrls.add(url);
+        }
+      }
+    }*/
+
+    Map<String, dynamic> data = {
+      "user_id": user.id,
+      "nature_id": createOrder.natureId,
+      "weight": createOrder.weight,
+      "weight_unit": "kg",
+      "type": "carton",
+      "volume": 0.75,
+      "description": _descriptionController.text,
+      "estimated_time": createOrder.estimatedDuration,
+      "estimated_price": createOrder.price,
+      "estimated_distance": createOrder.distance,
+      "is_reserved": isReservation,
+      "expected_delivery_date": "2025-04-17",
+      "expected_delivery_time": "14:00",
+      "floor_number": 3,
+      "photo_1_url": "http://example.com/photo1.jpg",
+      "photo_2_url": "http://example.com/photo2.jpg",
+      "help_loading": helpToChargement,
+      "status": "pending",
+      "transporter_id": null
+    };
+
+
+
+  }
+
 
   showCategoriesColis() {
     showModalBottomSheet(
