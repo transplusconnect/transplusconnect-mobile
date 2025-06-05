@@ -250,7 +250,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payment => 'Paiement';
 
   @override
-  String get edit => 'Editer';
+  String get edit => 'Éditer';
 
   @override
   String get user_info => 'Mes informations';
@@ -265,7 +265,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get support => 'Aide & assistance';
 
   @override
-  String get privacy_policy => 'Politiques de confidentialité';
+  String get privacy_policy => 'Politiques de confidentialités';
 
   @override
   String get authYourAccount => 'Authentifier votre compte conducteur TransPlusConnect';
@@ -481,4 +481,88 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noAccountFound => 'Aucun compte n\'est associé à ce mail';
+
+  @override
+  String get rib => 'Numéro RIB';
+
+  @override
+  String get ribMsg => 'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB';
+
+  @override
+  String get enterRIB => 'Entrer votre numéro RIB';
+
+  @override
+  String get driverAuthSubmitSuccessfully => 'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
+
+  @override
+  String get makeAsRead => 'Marquer comme lu';
+
+  @override
+  String get deleteAll => 'Tout supprimer';
+
+  @override
+  String get noNotification => 'Aucune notificaton pour le moment';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get notificationDetails => 'Détails de notification';
+
+  @override
+  String get logout => 'Déconnexion';
+
+  @override
+  String get paymentMethod => 'Moyen de paiement';
+
+  @override
+  String get transactionsHist => 'Historique des transactions';
+
+  @override
+  String get facturesGet => 'Factures reçus';
+
+  @override
+  String get save => 'Sauvegarder';
+
+  @override
+  String get changePW => 'Changer le mot de passe';
+
+  @override
+  String get modifi => 'Modifier';
+
+  @override
+  String get deleteAccount => 'Suppression de compte';
+
+  @override
+  String get deleteAccountMsg => 'Toutes les données seront supprimées permanement.';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get disconnexion => 'Me déconnecter';
+
+  @override
+  String get lastPW => 'Ancien mot de passe';
+
+  @override
+  String get newPW => 'Nouveau mot de passe';
+
+  @override
+  String get accountPending => 'Votre compte est en cours d\'authentification';
+
+  @override
+  String get accountPendingMsg => 'Vos informations sont en coursde vérification. Vous recevrez une notification dès que tout est prêt !';
+
+  @override
+  String get weekGain => 'Revenus générés cette semaine';
+
+  @override
+  String get logoutMsg => 'voulez-vous vraiment vous déconnecter ?';
+
+  @override
+  String get cancel => 'Annuler';
 }

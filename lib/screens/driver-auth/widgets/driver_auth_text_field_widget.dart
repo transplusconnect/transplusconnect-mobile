@@ -2,22 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
-import 'package:transplusconnect/l10n/app_localizations.dart';
 
 class DriverAuthTextFieldWidget extends StatelessWidget {
   const DriverAuthTextFieldWidget({
     super.key,
-    this.onPressed,
+    required this.onChanged,
+    required this.initValue,
     required this.title,
+    required this.hintText,
     required this.subTitle,
   });
-  final void Function()? onPressed;
+  final void Function(String? value) onChanged;
+  final String? initValue;
   final String title;
+  final String hintText;
   final String subTitle;
 
   @override
   Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
     return Column(
       children: [
         Padding(
@@ -41,12 +43,20 @@ class DriverAuthTextFieldWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 15),
           child: FormBuilderTextField(
-            name: 'nbSIRET',
+            name: 'name',
+            initialValue: initValue,
             validator: FormBuilderValidators.email(errorText: 'Message'),
             keyboardType: TextInputType.numberWithOptions(),
             textInputAction: TextInputAction.go,
+            onChanged: (value) {
+              if (value != null && value.isEmpty) {
+                onChanged(null);
+              } else {
+                onChanged(value);
+              }
+            },
             decoration: InputDecoration(
-              hintText: appLocalizations.enterNbSIRET,
+              hintText: hintText,
               fillColor: AppColors.white50,
               filled: true,
               border: OutlineInputBorder(

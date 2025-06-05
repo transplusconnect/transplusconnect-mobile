@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
@@ -15,7 +14,12 @@ import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_pro_screen
 import 'package:transplusconnect/screens/driver-auth/driver_auth_infos_bank_screen.dart';
 import 'package:transplusconnect/screens/driver-auth/driver_auth_state_screen.dart';
 import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
+import 'package:transplusconnect/screens/notifications/notification_details_page.dart';
+import 'package:transplusconnect/screens/notifications/notifications_page.dart';
+import 'package:transplusconnect/screens/notifications/widgets/notification_item.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
+import 'package:transplusconnect/screens/payment/payment_page.dart';
+import 'package:transplusconnect/screens/profile/user_infos_page.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
 import 'package:transplusconnect/screens/start_up_view.dart';
@@ -40,48 +44,56 @@ final myGoRouter = GoRouter(
         GoRoute(
           path: '/',
           builder: (context, state) => const StartUpView(),
-          routes: [],
-        ),
-
-        GoRoute(
-          path: AppRoute.tempRoute,
-          builder:
-              (context, state) => PopScope(
-                onPopInvokedWithResult: (didPop, result) {
-                  if (didPop) {
-                    context.go('/');
-                  }
-                },
-                child: DeliveriesActivesTempPage(),
-              ),
-        ),
-        GoRoute(
-          path: AppRoute.orderDetails,
-          builder:
-              (context, state) => PopScope(
-                onPopInvokedWithResult: (didPop, result) {
-                  if (didPop) {
-                    context.go('/');
-                  }
-                },
-                child: OrderDetailsPage(
-                  deliveryState: (state.extra as DeliveryState),
+          routes: [
+            GoRoute(
+              path: AppRoute.notifications.substring(1),
+              builder: (context, state) => NotificationsPage(),
+              routes: [
+                GoRoute(
+                  path: 'details',
+                  builder:
+                      (context, state) => NotificationDetailsPage(
+                        type: state.extra! as NotificationType,
+                      ),
                 ),
-              ),
+              ],
+            ),
+
+            GoRoute(
+              path: AppRoute.tempRoute.substring(1),
+              builder: (context, state) => DeliveriesActivesTempPage(),
+            ),
+            GoRoute(
+              path: AppRoute.orderDetails.substring(1),
+              builder:
+                  (context, state) => OrderDetailsPage(
+                    deliveryState: (state.extra as DeliveryState),
+                  ),
+            ),
+
+            GoRoute(
+              path: AppRoute.createOrder.substring(1),
+              builder: (context, state) => CreateOrder(),
+            ),
+            GoRoute(
+              path: AppRoute.successfulOrder.substring(1),
+              builder: (context, state) => SuccessfulOrderCreation(),
+            ),
+            GoRoute(
+              path: AppRoute.tempRoute.substring(1),
+              builder: (context, state) => DeliveriesActivesTempPage(),
+            ),
+            GoRoute(
+              path: AppRoute.payment.substring(1),
+              builder: (context, state) => PaymentPage(),
+            ),
+            GoRoute(
+              path: AppRoute.userInfos.substring(1),
+              builder: (context, state) => UserInfosPage(),
+            ),
+          ],
         ),
 
-        GoRoute(
-          path: AppRoute.createOrder,
-          builder: (context, state) => CreateOrder(),
-        ),
-        GoRoute(
-          path: AppRoute.successfulOrder,
-          builder: (context, state) => SuccessfulOrderCreation(),
-        ),
-        GoRoute(
-          path: AppRoute.tempRoute,
-          builder: (context, state) => DeliveriesActivesTempPage(),
-        ),
         // add post
 
         /*GoRoute(
@@ -108,7 +120,7 @@ final myGoRouter = GoRouter(
           path: AppRoute.mailVerification,
           builder:
               (context, state) => MailVerificationScreen(
-                params : state.extra as Map<String, dynamic>,
+                params: state.extra as Map<String, dynamic>,
               ),
         ),
         GoRoute(
@@ -125,9 +137,10 @@ final myGoRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoute.resetPassword,
-          builder: (context, state) => ResetPasswordScreen(
-           params : state.extra as Map<String, dynamic>,
-          ),
+          builder:
+              (context, state) => ResetPasswordScreen(
+                params: state.extra as Map<String, dynamic>,
+              ),
         ),
 
         // Driver Auth
@@ -158,19 +171,21 @@ final myGoRouter = GoRouter(
       ],
     ),
   ],
-   redirect: (context, state) async {
-      if (state.uri.path == '/forgot-password' ||
-          state.uri.path == "/verify-code" ||
-          state.uri.path == "/reset-password" ||
-          state.uri.path == "/social-auth" ||
-          state.uri.path == "/splash-screen" ||
-      state.uri.path == "/choose-role" || state.uri.path =="/register" || state.uri.path == "/onboarding" || state.uri.path == "/mail-verification"
-      ) {
-        return null;
-      } else {
-        return GetStorage().read(AppConstants.ACCESSTOKEN) == null
-            ? "/login"
-            : null;
-      }
+  redirect: (context, state) async {
+    if (state.uri.path == '/forgot-password' ||
+        state.uri.path == "/verify-code" ||
+        state.uri.path == "/reset-password" ||
+        state.uri.path == "/social-auth" ||
+        state.uri.path == "/splash-screen" ||
+        state.uri.path == "/choose-role" ||
+        state.uri.path == "/register" ||
+        state.uri.path == "/onboarding" ||
+        state.uri.path == "/mail-verification") {
+      return null;
+    } else {
+      return GetStorage().read(AppConstants.ACCESSTOKEN) == null
+          ? "/login"
+          : null;
     }
+  },
 );

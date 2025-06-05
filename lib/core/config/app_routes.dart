@@ -8,7 +8,6 @@ class AppRoute {
   static String mailVerificationSuccess = '/mail-verification-success';
   static String chooseRole = '/choose-role';
 
-
   // Start Up View
   static String startUpView = '/';
   static String tempRoute = '/temp';
@@ -25,4 +24,12 @@ class AppRoute {
   static String driverAuthDocsPro = '/driver-auth-docs-pro';
   static String driverAuthInfosBank = '/driver-auth-infos-bank';
   static String driverAuthState = '/driver-auth-state';
+
+  // Notifications
+  static String notifications = '/notifications';
+  static String notificationDetails = '/notifications/details';
+
+  // Profile
+  static String payment = '/payment';
+  static String userInfos = '/user-infos';
 }

@@ -58,7 +58,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
 
-                  CircularAppBarBotton(iconSvg: Assets.svgs.notification),
+                  CircularAppBarBotton(
+                    iconSvg: Assets.svgs.notification,
+                    onTap: () {
+                      context.go(AppRoute.notifications);
+                    },
+                  ),
                 ],
               ),
             ),
@@ -151,8 +156,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _buildCircularButtonText(
-                          onTap: (){
 
+                          onTap: () {
                             context.go(AppRoute.createOrder);
 
                             logd(user!.id);
