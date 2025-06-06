@@ -86,7 +86,7 @@ class UserController {
       "password" : password,
       "phone_number":phone,
       if(isDriver) 'role': 'Driver',
-      "avatar" : "https://example.com/avatar.jpg"
+      "avatar" : null
     };
 
     FetchData result = FetchData(data: null, error: "");

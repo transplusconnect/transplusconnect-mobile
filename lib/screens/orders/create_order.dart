@@ -63,7 +63,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _reservationDateController = TextEditingController();
   final TextEditingController _reservationTimeController = TextEditingController();
-
+  final TextEditingController _maxLngController = TextEditingController();
+  final TextEditingController _maxLargerController = TextEditingController();
+  final TextEditingController _maxHighController = TextEditingController();
 
 
   Future<void> _getCurrentLocation() async {
@@ -559,7 +561,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     height: 1.h,
                                                                   ),
                                                                   AppText(
-                                                                    "${createSheetOrder.price}\$",
+                                                                    "${createSheetOrder.price}£",
                                                                     weight:
                                                                     FontWeight
                                                                         .w600,
@@ -882,7 +884,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 ),
                                 SizedBox(height: 1.h),
                                 AppText(
-                                  "${createOrder.price}\$",
+                                  "${createOrder.price}€",
                                   weight: FontWeight.w600,
                                   size: 26,
                                   color: AppColors.orange700,
@@ -1094,7 +1096,90 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           ),
                                         ],
                                       ),
-                                
+                                      SizedBox(height: 1.h),
+                                      // volume
+                                      AppText(
+                                        'Volume total estimé *',
+                                        weight: FontWeight.w600,
+                                        size: 14,
+                                      ),
+
+                                      DropdownButtonFormField(
+                                          items: ["1 à 3 m³", "3 à 5m³", "5 à 7m³", "7 à 10m³"].map((element){
+                                            return DropdownMenuItem(
+                                              value: element,
+                                              child: AppText(
+                                                element,
+                                                size: 16,
+                                                weight: FontWeight.w600,
+                                              ),
+                                            );
+                                          }).toList(),
+                                          hint: AppText("Plage du volume",
+                                            size: 16,
+                                            weight: FontWeight.w400,
+                                          ),
+                                          onChanged: (value){}),
+
+                                      SizedBox(height: 1.h),
+
+                                      // dimensions
+                                      AppText(
+                                        'Dimensions approximatives des objets les plus grands - (cm)',
+                                        weight: FontWeight.w600,
+                                        size: 14,
+                                      ),
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: TextFormField(
+                                              keyboardType: TextInputType.number,
+                                              decoration: InputDecoration(
+                                                hintText: 'Longueur',
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.circular(10),
+                                                  borderSide: BorderSide(color: AppColors.black100),
+                                                ),
+                                              ),
+                                              onChanged: (value) {
+                                              ref.read(createOrderNotifier.notifier).setLength(double.parse(value));
+                                              },
+                                            ),
+                                          ),
+                                          SizedBox(width: 2.w),
+                                          Expanded(
+                                            child: TextFormField(
+                                              keyboardType: TextInputType.number,
+                                              decoration: InputDecoration(
+                                                hintText: 'Largeur',
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.circular(10),
+                                                  borderSide: BorderSide(color: AppColors.black100),
+                                                ),
+                                              ),
+                                              onChanged: (value) {
+                                                ref.read(createOrderNotifier.notifier).setWidth(double.tryParse(value));
+                                              },
+                                            ),
+                                          ),
+                                          SizedBox(width: 2.w),
+                                          Expanded(
+                                            child: TextFormField(
+                                              keyboardType: TextInputType.number,
+                                              decoration: InputDecoration(
+                                                hintText: 'Hauteur',
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.circular(10),
+                                                  borderSide: BorderSide(color: AppColors.black100),
+                                                ),
+                                              ),
+                                              onChanged: (value) {
+                                               ref.read(createOrderNotifier.notifier).setHeight(double.parse(value));
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                 
                                       // pictures section
                                       SizedBox(height: 1.h),
@@ -1802,6 +1887,100 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           ),
                           SizedBox(height: 1.h),
 
+                          // volume
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Volume:',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  createOrder.volumePlage ?? "Non spécifié",
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 1.h),
+
+                          // dimensions: Length, width and height
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Hauteur:',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  createOrder.length !=null?  createOrder.length.toString() : "Non spécifié",
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Longueur:',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  createOrder.height !=null?  createOrder.height.toString() : "Non spécifié",
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Largeur:',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  createOrder.width !=null?  createOrder.width.toString() : "Non spécifié",
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+
+
 
                           _photos.isNotEmpty? _photos.length==2? Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1861,6 +2040,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             ],
                           ),
                           SizedBox(height: 1.h),
+
                       
                           /*// assurance
                           Row(

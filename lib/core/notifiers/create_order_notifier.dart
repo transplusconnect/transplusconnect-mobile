@@ -1,5 +1,6 @@
 
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
@@ -57,6 +58,32 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
   setWeight(String weight) {
     state = state.copyWith(weight: weight);
   }
+
+  setIsReservation(bool isReservation) {
+    state = state.copyWith(isReservation: isReservation);
+  }
+  setReservationDate(DateTime? reservationDate) {
+    state = state.copyWith(reservationDate: reservationDate);
+  }
+  setReservationTime(TimeOfDay? reservationTime) {
+    state = state.copyWith(reservationTime: reservationTime);
+  }
+  setHeight(double? height) {
+    state = state.copyWith(height: height);
+  }
+  setWidth(double? width) {
+    state = state.copyWith(width: width);
+  }
+  setLength(double? length) {
+    state = state.copyWith(length: length);
+  }
+
+  setVolumePlage(String? volumePlage) {
+    state = state.copyWith(volumePlage: volumePlage);
+  }
+
+
+
 
   double calculateDistancePrice(double distanceKm) {
     const double tarifBase = 50.0;

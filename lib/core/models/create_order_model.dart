@@ -29,6 +29,10 @@ class CreateOrderModel {
    bool isReservation = false;
    DateTime ? reservationDate;
    TimeOfDay ? reservationTime;
+   double? height;
+    double? width;
+    double? length;
+    String? volumePlage;
 
   CreateOrderModel({
     required this.natureId,
@@ -44,6 +48,14 @@ class CreateOrderModel {
     this.description = "",
     this.nbrEtage = 0,
     this.weight = "0.0 kg",
+    this.isReservation = false,
+    this.reservationDate,
+    this.reservationTime,
+    this.height,
+    this.width,
+    this.length,
+    this.volumePlage,
+
   });
 
   CreateOrderModel copyWith({
@@ -60,6 +72,13 @@ class CreateOrderModel {
     String? description,
     int? nbrEtage,
     String? weight,
+    bool? isReservation,
+    DateTime? reservationDate,
+    TimeOfDay? reservationTime,
+    double? height,
+    double? width,
+    double? length,
+    String? volumePlage,
   }) =>
       CreateOrderModel(
         natureId: natureId ?? this.natureId,
@@ -75,6 +94,13 @@ class CreateOrderModel {
         description: description ?? this.description,
         nbrEtage: nbrEtage ?? this.nbrEtage,
         weight: weight ?? this.weight,
+        isReservation: isReservation ?? this.isReservation,
+        reservationDate: reservationDate ?? this.reservationDate,
+        reservationTime: reservationTime ?? this.reservationTime,
+        height: height ?? this.height,
+        width: width ?? this.width,
+        length: length ?? this.length,
+
       );
 
   factory CreateOrderModel.fromJson(Map<String, dynamic> json) => CreateOrderModel(
@@ -87,6 +113,7 @@ class CreateOrderModel {
     estimatedDuration: json["estimatedDuration"]?.toDouble() ?? 0.0,
     polylines:  {},
     markers: {},
+    helpToChargement: json["helpToChargement"] ?? false,
   );
 
   Map<String, dynamic> toJson() => {
