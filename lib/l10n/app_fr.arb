@@ -187,6 +187,7 @@
     "accountPendingMsg": "Vos informations sont en coursde vérification. Vous recevrez une notification dès que tout est prêt !",
     "weekGain": "Revenus générés cette semaine",
     "logoutMsg": "voulez-vous vraiment vous déconnecter ?",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "userInfosChangeSuccessfull": "Mise à jour de vos informations éffectuée avec succès"
 
 }

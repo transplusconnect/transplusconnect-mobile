@@ -69,6 +69,13 @@ class UserController {
     return result;
   }
 
+  Future<FetchData> changeUserInfos(Map<String, dynamic> data) async{
+    FetchData result = FetchData(data: null, error: "");
+    result = await ref.read(userRepository).changeUserInfos(data);
+
+    return result;
+  }
+
   Future<FetchData> register (String firstName, String lastName, String email, String password, String phone /*MultipartFile avatar*/) async{
     /*FormData data = FormData();
     data.fields.addAll({

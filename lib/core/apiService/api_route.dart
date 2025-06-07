@@ -29,5 +29,8 @@ class ApiRoute {
   
   // notifications routes
   static String notifications = 'notifications';
+
+  // users routes
+  static String users = 'users';
   
 }

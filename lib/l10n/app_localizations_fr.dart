@@ -565,4 +565,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cancel => 'Annuler';
+
+  @override
+  String get userInfosChangeSuccessfull => 'Mise à jour de vos informations éffectuée avec succès';
 }
