@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
@@ -14,14 +16,14 @@ import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import '../../core/widgets/circula_app_bar_botton.dart';
 import '../../gen/assets.gen.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final appLocalizations = AppLocalizations.of(context)!;
     bool accountVerified = Random.secure().nextBool();
-
+    final user = ref.watch(userStateNotifier);
     return Scaffold(
       backgroundColor: AppColors.white500,
       appBar: AppBar(
@@ -42,7 +44,7 @@ class ProfilePage extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(
+      body: user !=null?SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 5.w,
@@ -71,11 +73,11 @@ class ProfilePage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             AppText(
-                              "Enick Berry",
+                              "${user.firstName} ${user.lastName}",
                               weight: FontWeight.bold,
                               size: 14,
                             ),
-                            AppText("enickberry@gmail.com"),
+                            AppText(user.email),
                           ],
                         ),
                       ],
@@ -303,6 +305,9 @@ class ProfilePage extends StatelessWidget {
                       BlendMode.srcIn,
                     ),
                   ),
+                  onTap: (){
+                    context.go(AppRoute.notifications);
+                  },
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -343,34 +348,34 @@ class ProfilePage extends StatelessWidget {
                         context: context,
                         builder:
                             (context) => AlertDialog(
-                              title: AppText(
-                                appLocalizations.logout,
-                                size: 18,
-                                weight: FontWeight.bold,
+                          title: AppText(
+                            appLocalizations.logout,
+                            size: 18,
+                            weight: FontWeight.bold,
+                          ),
+                          content: AppText(appLocalizations.logoutMsg),
+                          actions: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: AppButton(
+                                onPressed: () {
+                                  context.pop();
+                                },
+                                title: (appLocalizations.cancel),
                               ),
-                              content: AppText(appLocalizations.logoutMsg),
-                              actions: [
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: AppButton(
-                                    onPressed: () {
-                                      context.pop();
-                                    },
-                                    title: (appLocalizations.cancel),
-                                  ),
-                                ),
-                                AppButton(
-                                  onPressed: () async {
-                                    await GetStorage().erase();
-                                    if (context.mounted) {
-                                      context.pop();
-                                      context.go(AppRoute.login);
-                                    }
-                                  },
-                                  title: (appLocalizations.disconnexion),
-                                ),
-                              ],
                             ),
+                            AppButton(
+                              onPressed: () async {
+                                await GetStorage().erase();
+                                if (context.mounted) {
+                                  context.pop();
+                                  context.go(AppRoute.login);
+                                }
+                              },
+                              title: (appLocalizations.disconnexion),
+                            ),
+                          ],
+                        ),
                       );
                     },
                     contentPadding: EdgeInsets.zero,
@@ -392,7 +397,9 @@ class ProfilePage extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      ):Center(child: CircularProgressIndicator(),),
     );
   }
+
+
 }

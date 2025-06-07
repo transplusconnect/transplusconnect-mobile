@@ -63,9 +63,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _reservationDateController = TextEditingController();
   final TextEditingController _reservationTimeController = TextEditingController();
-  final TextEditingController _maxLngController = TextEditingController();
-  final TextEditingController _maxLargerController = TextEditingController();
-  final TextEditingController _maxHighController = TextEditingController();
+
 
 
   Future<void> _getCurrentLocation() async {
@@ -99,6 +97,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   List<XFile> _photos = [];
 
+  bool loading = false;
+
 
   @override
   void initState() {
@@ -114,6 +114,11 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   void dispose() {
     super.dispose();
     _pageViewController.dispose();
+    _mapController?.dispose();
+    _descriptionController.dispose();
+    _reservationDateController.dispose();
+    _reservationTimeController.dispose();
+
   }
 
   @override
@@ -132,7 +137,27 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      context.go('/');
+                      if(actualStep ==1){
+                        context.go('/');
+                      }else if(actualStep == 2) {
+                        setState(() {
+                          actualStep = 1;
+                          progressValue = 0.2;
+                        });
+                        _pageViewController.jumpToPage(0);
+                      } else if(actualStep == 3) {
+                        setState(() {
+                          actualStep = 2;
+                          progressValue = 0.4;
+                        });
+                        _pageViewController.jumpToPage(1);
+                      } else if(actualStep == 4) {
+                        setState(() {
+                          actualStep = 3;
+                          progressValue = 0.6;
+                        });
+                        _pageViewController.jumpToPage(2);
+                      }
                     },
                     child: Container(
                       height: 50,
@@ -460,44 +485,24 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                           AppButton(
                                                             onPressed: () async{
 
-                                                             final response = await MapService.drawRoad(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!);
+                                                              if(createSheetOrder.recoveryAddress == null || createSheetOrder.deliveryAddress == null) {
+                                                                Loading.toast(text:"Veuillez choisir les adresses de départ et de destination");
+                                                              }else{
+                                                                setState(() {
+                                                                  loading = true;
+                                                                });
+                                                                updateRoadMap(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!, _mapController);
+                                                                setState(() {
+                                                                  loading = false;
+                                                                  formProgressTracker = 1.5;
+                                                                });
+                                                              }
 
-
-                                                             if(response != null) {
-
-                                                               logd("${response["distance"]}");
-
-                                                               CreateOrderModel order = CreateOrderModel(
-                                                                   natureId: '',
-                                                                   elements: [],
-                                                                   recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
-                                                                   deliveryAddress: createSheetOrder.deliveryAddress,
-                                                                 estimatedDuration: response["duration"],
-                                                                   distance: double.parse(response["distance"].toString()),
-                                                                  price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
-                                                                 polylines: {}..add(
-                                                                   Polyline(
-                                                                     polylineId: PolylineId('route'),
-                                                                     points: response["points"],
-                                                                     color: AppColors.orange700,
-                                                                     width: 3,
-                                                                   ),
-                                                                 ),
-                                                                 markers: {}..addAll(response["markers"]),
-                                                               );
-                                                               ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
-
-                                                               updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
-
-                                                               setState(() {
-                                                                 formProgressTracker =
-                                                                 1.5;
-                                                               });
-                                                             }
                                                             },
                                                             shadow: false,
                                                             backgroundColor:
                                                             createSheetOrder.recoveryAddress !=null && createSheetOrder.deliveryAddress !=null? AppColors.orange700: AppColors.orange100,
+                                                            loading: loading,
                                                             child: AppText(
                                                               AppLocalizations.of(context)!.continous,
                                                               color:
@@ -561,7 +566,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     height: 1.h,
                                                                   ),
                                                                   AppText(
-                                                                    "${createSheetOrder.price}£",
+                                                                    "${createSheetOrder.price}€",
                                                                     weight:
                                                                     FontWeight
                                                                         .w600,
@@ -659,38 +664,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     children: [
                                                                       GestureDetector(
                                                                         onTap: () async{
-                                                                          _chooseLocation(true);
-                                                                          // after
-                                                                          final response = await MapService.drawRoad(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!);
-
-
-                                                                          if(response != null) {
-
-                                                                            logd("${response["distance"]}");
-
-                                                                            CreateOrderModel order = CreateOrderModel(
-                                                                              natureId: '',
-                                                                              elements: [],
-                                                                              recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
-                                                                              deliveryAddress: createSheetOrder.deliveryAddress,
-                                                                              estimatedDuration: response["duration"],
-                                                                              distance: double.parse(response["distance"].toString()),
-                                                                              price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
-                                                                              polylines: {}..add(
-                                                                                Polyline(
-                                                                                  polylineId: PolylineId('route'),
-                                                                                  points: response["points"],
-                                                                                  color: AppColors.orange700,
-                                                                                  width: 3,
-                                                                                ),
-                                                                              ),
-                                                                              markers: {}..addAll(response["markers"]),
-                                                                            );
-                                                                            ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
-
-                                                                            updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
-                                                                          }
-                                                                          // TODO : redirect to start location selection
+                                                                          await _chooseLocation(true);
                                                                         },
                                                                         child: Container(
                                                                           height: 50,
@@ -729,38 +703,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                       ),
                                                                       GestureDetector(
                                                                         onTap: () async{
-                                                                          _chooseLocation(false);
-                                                                          final response = await MapService.drawRoad(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!);
+                                                                          await _chooseLocation(false);
+                                                                          updateRoadMap(createSheetOrder.recoveryAddress!, createSheetOrder.deliveryAddress!, _mapController);
 
-
-                                                                          if(response != null) {
-
-                                                                            logd("${response["distance"]}");
-
-                                                                            CreateOrderModel order = CreateOrderModel(
-                                                                              natureId: '',
-                                                                              elements: [],
-                                                                              recoveryAddress: createSheetOrder.recoveryAddress                                                               ,
-                                                                              deliveryAddress: createSheetOrder.deliveryAddress,
-                                                                              estimatedDuration: response["duration"],
-                                                                              distance: double.parse(response["distance"].toString()),
-                                                                              price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
-                                                                              polylines: {}..add(
-                                                                                Polyline(
-                                                                                  polylineId: PolylineId('route'),
-                                                                                  points: response["points"],
-                                                                                  color: AppColors.orange700,
-                                                                                  width: 3,
-                                                                                ),
-                                                                              ),
-                                                                              markers: {}..addAll(response["markers"]),
-                                                                            );
-                                                                            ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
-
-                                                                            updateCameraLocation(LatLng(createSheetOrder.recoveryAddress!.lat, createSheetOrder.recoveryAddress!.lng), LatLng(createSheetOrder.deliveryAddress!.lat, createSheetOrder.deliveryAddress!.lng), _mapController);
-
-                                                                          }
-                                                                          // TODO : redirect to destination location selection
                                                                         },
                                                                         child: Container(
                                                                           height: 50,
@@ -802,7 +747,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                           ),
                                                           SizedBox(height: 4.h),
                                                           AppButton(
-                                                            onPressed: () {
+                                                            onPressed: () async {
+
                                                               setState(() {
                                                                 formProgressTracker =
                                                                 2;
@@ -822,6 +768,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                             },
                                                             backgroundColor:
                                                             AppColors.orange700,
+                                                            loading: loading,
                                                             child: AppText(
                                                               'Continuer',
                                                               color: Colors.white,
@@ -1010,7 +957,26 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
-                                      Row(
+                                      DropdownButtonFormField(
+                                        value: createOrder.weight,
+                                          hint: AppText("Plage du poids estimé",
+                                            size: 16,
+                                            weight: FontWeight.w400,
+                                          ),
+                                          items: ["Moins de 100 kg", "100 à 300 kg", "300 à 500kg", "500 à 1000kg", "Plus de 1000 kg"].map((element){
+                                            return DropdownMenuItem(
+                                              value: element,
+                                              child: AppText(
+                                                element,
+                                                size: 16,
+                                                weight: FontWeight.w600,
+                                              ),
+                                            );
+                                          }).toList(),
+                                          onChanged: (value){
+                                            ref.read(createOrderNotifier.notifier).setWeight(value!);
+                                          }),
+                                      /*Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           SizedBox(
@@ -1095,7 +1061,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                             ),
                                           ),
                                         ],
-                                      ),
+                                      ),*/
                                       SizedBox(height: 1.h),
                                       // volume
                                       AppText(
@@ -1105,7 +1071,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       ),
 
                                       DropdownButtonFormField(
-                                          items: ["1 à 3 m³", "3 à 5m³", "5 à 7m³", "7 à 10m³"].map((element){
+                                          value: createOrder.volumePlage,
+                                          items: ["1 à 3 m³", "3 à 5m³", "5 à 7m³", "7 à 10m³", "10 à 20m³", "Plus de 20m³"].map((element){
                                             return DropdownMenuItem(
                                               value: element,
                                               child: AppText(
@@ -1119,7 +1086,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                             size: 16,
                                             weight: FontWeight.w400,
                                           ),
-                                          onChanged: (value){}),
+                                          onChanged: (value){
+                                            ref.read(createOrderNotifier.notifier).setVolume(value!);
+                                          }),
 
                                       SizedBox(height: 1.h),
 
@@ -1129,53 +1098,69 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
+                                      SizedBox(height: 1.h),
                                       Row(
                                         children: [
                                           Expanded(
-                                            child: TextFormField(
-                                              keyboardType: TextInputType.number,
-                                              decoration: InputDecoration(
-                                                hintText: 'Longueur',
-                                                border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(10),
-                                                  borderSide: BorderSide(color: AppColors.black100),
+                                            child: Column(
+                                              children: [
+                                                AppText("Longueur(cm)"),
+                                                TextFormField(
+                                                  keyboardType: TextInputType.number,
+                                                  decoration: InputDecoration(
+                                                    hintText: 'Longueur',
+                                                    border: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(10),
+                                                      borderSide: BorderSide(color: AppColors.black100),
+                                                    ),
+                                                  ),
+                                                  onChanged: (value) {
+                                                  ref.read(createOrderNotifier.notifier).setLength(double.parse(value));
+                                                  },
                                                 ),
-                                              ),
-                                              onChanged: (value) {
-                                              ref.read(createOrderNotifier.notifier).setLength(double.parse(value));
-                                              },
+                                              ],
                                             ),
                                           ),
                                           SizedBox(width: 2.w),
                                           Expanded(
-                                            child: TextFormField(
-                                              keyboardType: TextInputType.number,
-                                              decoration: InputDecoration(
-                                                hintText: 'Largeur',
-                                                border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(10),
-                                                  borderSide: BorderSide(color: AppColors.black100),
+                                            child: Column(
+                                              children: [
+                                                AppText("Largeur(cm)"),
+                                                TextFormField(
+                                                  keyboardType: TextInputType.number,
+                                                  decoration: InputDecoration(
+                                                    hintText: 'Largeur',
+                                                    border: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(10),
+                                                      borderSide: BorderSide(color: AppColors.black100),
+                                                    ),
+                                                  ),
+                                                  onChanged: (value) {
+                                                    ref.read(createOrderNotifier.notifier).setWidth(double.tryParse(value));
+                                                  },
                                                 ),
-                                              ),
-                                              onChanged: (value) {
-                                                ref.read(createOrderNotifier.notifier).setWidth(double.tryParse(value));
-                                              },
+                                              ],
                                             ),
                                           ),
                                           SizedBox(width: 2.w),
                                           Expanded(
-                                            child: TextFormField(
-                                              keyboardType: TextInputType.number,
-                                              decoration: InputDecoration(
-                                                hintText: 'Hauteur',
-                                                border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(10),
-                                                  borderSide: BorderSide(color: AppColors.black100),
+                                            child: Column(
+                                              children: [
+                                                AppText("Hauteur(cm)"),
+                                                TextFormField(
+                                                  keyboardType: TextInputType.number,
+                                                  decoration: InputDecoration(
+                                                    hintText: 'Hauteur',
+                                                    border: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(10),
+                                                      borderSide: BorderSide(color: AppColors.black100),
+                                                    ),
+                                                  ),
+                                                  onChanged: (value) {
+                                                   ref.read(createOrderNotifier.notifier).setHeight(double.parse(value));
+                                                  },
                                                 ),
-                                              ),
-                                              onChanged: (value) {
-                                               ref.read(createOrderNotifier.notifier).setHeight(double.parse(value));
-                                              },
+                                              ],
                                             ),
                                           ),
                                         ],
@@ -1760,6 +1745,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             size: 14,
                           ),
                           SizedBox(height: 1.h),
+                          // weight
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1783,6 +1769,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             ],
                           ),
                           SizedBox(height: 1.h),
+                          // help to chargement
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1806,6 +1793,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             ],
                           ),
                           SizedBox(height: 1.h),
+                          // nbr etage
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1829,6 +1817,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             ],
                           ),
                           SizedBox(height: 1.h),
+                          // description
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1851,20 +1840,26 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               ),
                             ],
                           ),
-                      
+                          // reservation details
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              AppText(
-                                'Date de récupération',
-                                weight: FontWeight.w400,
-                                size: 13,
-                                color: AppColors.black300,
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Date de récupération',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
                               ),
-                              AppText(
-                                _reservationDateController.text,
-                                weight: FontWeight.w600,
-                                size: 14,
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  _reservationDateController.text,
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
                               ),
                             ],
                           ),
@@ -1872,16 +1867,22 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              AppText(
-                                'Heure de récupération',
-                                weight: FontWeight.w400,
-                                size: 13,
-                                color: AppColors.black300,
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Heure de récupération',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
                               ),
-                              AppText(
-                                _reservationTimeController.text,
-                                weight: FontWeight.w600,
-                                size: 14,
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  _reservationTimeController.text,
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
                               ),
                             ],
                           ),
@@ -1980,8 +1981,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             ],
                           ),
 
-
-
+                          SizedBox(height: 1.h,),
                           _photos.isNotEmpty? _photos.length==2? Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -2036,7 +2036,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 size: 13,
                                 color: AppColors.black300,
                               ),
-                              AppText("${createOrder.price}\$", weight: FontWeight.w600, size: 14),
+                              AppText("${createOrder.price}€", weight: FontWeight.w600, size: 14),
                             ],
                           ),
                           SizedBox(height: 1.h),
@@ -2082,22 +2082,22 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 size: 13,
                                 color: AppColors.black300,
                               ),
-                              AppText("${createOrder.price}\$", weight: FontWeight.w600, size: 14),
+                              AppText("${createOrder.price}€", weight: FontWeight.w600, size: 14),
                             ],
                           ),
                       
                           SizedBox(height: 6.h),
                           AppButton(
                             onPressed: () {
-                              StripeService.initPaymentSheet(context, 1000);
+                             // StripeService.initPaymentSheet(context, 1000);
                       
                       
-                              /*actualStep = 4;
+                              actualStep = 4;
                               progressValue = 1;
                               _pageViewController.nextPage(
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
-                              );*/
+                              );
 
 
 
@@ -2153,6 +2153,44 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   }
 
 
+  updateRoadMap(
+      AddressModel source,
+      AddressModel destination,
+      GoogleMapController? mapController,
+    ) async {
+
+    logd("je suis venu ici");
+    final response = await MapService.drawRoad(source, destination);
+
+    if(response != null) {
+
+      logd("${response["distance"]}");
+
+      CreateOrderModel order = CreateOrderModel(
+        natureId: '',
+        elements: [],
+        recoveryAddress: source                                                               ,
+        deliveryAddress: destination,
+        estimatedDuration: response["duration"],
+        distance: double.parse(response["distance"].toString()),
+        price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
+        polylines: {}..add(
+          Polyline(
+            polylineId: PolylineId('route'),
+            points: response["points"],
+            color: AppColors.orange700,
+            width: 3,
+          ),
+        ),
+        markers: {}..addAll(response["markers"]),
+      );
+      ref.read(createOrderNotifier.notifier).setCompleteOrder(order);
+
+      updateCameraLocation(LatLng(source.lat, source.lng), LatLng(destination.lat, destination.lng), _mapController);
+
+    }
+
+  }
   // add order creation methods
   addOrderCreationMethods(UserModel user) {
     final orderController = ref.read(orderRepositoryProvider);
@@ -2594,6 +2632,10 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         ref.read(createOrderNotifier.notifier).setRecoveryAddress(addressModel);
                                       }else{
                                         ref.read(createOrderNotifier.notifier).setDeliveryAddress(addressModel);
+                                      }
+                                      final order = ref.watch(createOrderNotifier);
+                                      if(_mapController != null && order.recoveryAddress != null && order.deliveryAddress != null){
+                                        updateRoadMap(order.recoveryAddress!, order.deliveryAddress!, _mapController);
                                       }
                                       context.pop();
                                     }

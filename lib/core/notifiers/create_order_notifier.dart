@@ -78,7 +78,7 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
     state = state.copyWith(length: length);
   }
 
-  setVolumePlage(String? volumePlage) {
+  setVolume(String? volumePlage) {
     state = state.copyWith(volumePlage: volumePlage);
   }
 

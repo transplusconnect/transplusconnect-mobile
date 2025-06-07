@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
@@ -15,6 +17,10 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
+import '../../core/models/address_model.dart';
+import '../../core/utils/loading.dart';
+import '../../core/utils/map_service.dart';
+
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -23,6 +29,40 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+
+  AddressModel? addressModel;
+
+  Future<void> _getCurrentLocation() async {
+
+   // Loading.show("En cours ...");
+    Position? p = await MapService.getCurrentPosition();
+
+
+    if(p!=null){
+      List<Placemark> placeMark = await placemarkFromCoordinates(p.latitude, p.longitude);
+      String placeInfo = "${placeMark[0].name} ${placeMark[0].locality} ${placeMark[0].subLocality} ${placeMark[0].street}";
+
+      logd("route description : $placeInfo  $p");
+
+      setState(() {
+        addressModel = AddressModel(
+          lat: p.latitude,
+          lng: p.longitude,
+          address: placeInfo,
+        );
+      });
+
+
+    }
+ //   Loading.dismiss();
+  }
+
+
+  @override
+  void initState() {
+    _getCurrentLocation();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
@@ -31,7 +71,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.w),
-        child: Column(
+        child:user !=null? Column(
           children: [
             // My custom App Bar
             Padding(
@@ -43,13 +83,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          appLocalizations.helloUser('Enick'),
+                          appLocalizations.helloUser(user.firstName),
                           color: AppColors.black400,
                           weight: FontWeight.w600,
                           size: 14,
                         ),
                         AppText(
-                          'Angers, Rue 123 Parfum des fleurs',
+                          addressModel != null
+                              ? addressModel!.address
+                              : "En attente de localisation...",
                           color: AppColors.orange700,
                           weight: FontWeight.w600,
                           size: 16,
@@ -160,7 +202,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           onTap: () {
                             context.go(AppRoute.createOrder);
 
-                            logd(user!.id);
                           },
                           icon: Assets.svgs.more,
                           title: appLocalizations.newOrder,
@@ -218,7 +259,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
           ],
-        ),
+        ):Center(child: CircularProgressIndicator(),),
       ),
     );
   }

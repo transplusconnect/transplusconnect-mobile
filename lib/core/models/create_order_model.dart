@@ -100,7 +100,7 @@ class CreateOrderModel {
         height: height ?? this.height,
         width: width ?? this.width,
         length: length ?? this.length,
-
+        volumePlage: volumePlage ?? this.volumePlage
       );
 
   factory CreateOrderModel.fromJson(Map<String, dynamic> json) => CreateOrderModel(
