@@ -58,289 +58,299 @@ class ProfilePage extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-
-                          ClipRRect(
-                          borderRadius: BorderRadius.circular(25),
-                          child: Image.asset(
-                            Assets.images.avatar.path,
-                            height: 50,
-                            width: 50,
-                            fit: BoxFit.cover,
+                    Expanded(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                            ClipRRect(
+                            borderRadius: BorderRadius.circular(25),
+                            child: Image.asset(
+                              Assets.images.avatar.path,
+                              height: 50,
+                              width: 50,
+                              fit: BoxFit.cover,
+                            ),
                           ),
-                        ),
-                          SizedBox(width: 2.w),
-                        // Email
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            AppText(
-                              "${user.firstName} ${user.lastName}",
-                              weight: FontWeight.bold,
-                              size: 14,
-                            ),
-                            AppText(user.email),
-                            ],),
-
-                            AppButton(
-                              onPressed: () {
-                                context.go(AppRoute.userInfos);
-                              },
-                              backgroundColor: AppColors.white50,
-                              borderColor: AppColors.orange700,
-                              width: 80,
-                              height: 35,
-                              child: AppText(
-                                AppLocalizations.of(context)!.edit,
-                                color: AppColors.orange700,
-                                size: 11,
-                                weight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                  ]),
-                        if (!isDriver)
-                          Container(
-                            height: 150,
-                            margin: EdgeInsets.only(top: 10),
-                            decoration: BoxDecoration(
-                              color: AppColors.white50,
-                              border: Border.all(color: AppColors.black50),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Row(
+                            SizedBox(width: 2.w),
+                          // Email
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Expanded(
-                                  flex: 3,
-                                  child: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 12,
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        AppText(
-                                          appLocalizations.appSlogan,
-                                          weight: FontWeight.w700,
-                                          size: 13,
-                                        ),
+                                AppText(
+                                  "${user.firstName} ${user.lastName}",
+                                  weight: FontWeight.bold,
+                                  size: 14,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                ),
+                                AppText(user.email,overflow: TextOverflow.ellipsis,maxLines: 1,),
+                                ],),
+                          ),
+                      
+                            ],
+                          ),
+                    ),
+                    SizedBox(width: 2.w,),
+                    AppButton(
+                      onPressed: () {
+                        context.go(AppRoute.userInfos);
+                      },
+                      backgroundColor: AppColors.white50,
+                      borderColor: AppColors.orange700,
+                      width: 80,
+                      height: 35,
+                      child: AppText(
+                        AppLocalizations.of(context)!.edit,
+                        color: AppColors.orange700,
+                        size: 11,
+                        weight: FontWeight.bold,
+                      ),
+                    ),
+                  ]),
 
-                                        //
-                                        Padding(
-                                          padding: EdgeInsets.only(
-                                            top: 10,
-                                            bottom: 8,
-                                          ),
-                                          child: AppText(
-                                            appLocalizations.promoStarter(30),
-                                            size: 9,
-                                          ),
-                                        ),
 
-                                        //
-                                        SizedBox(
-                                          height: 30,
-                                          width: 90,
-                                          child: AppButton(
-                                            backgroundColor:
-                                                AppColors.orange700,
-                                            onPressed: () {},
-                                            child: AppText(
-                                              appLocalizations.get,
-                                              color: AppColors.white50,
-                                              weight: FontWeight.w700,
-                                              size: 11,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                if (!isDriver)
+                  Container(
+                    height: 150,
+                    margin: EdgeInsets.only(top: 10),
+                    decoration: BoxDecoration(
+                      color: AppColors.white50,
+                      border: Border.all(color: AppColors.black50),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 12,
+                            ),
+                            child: Column(
+                              mainAxisAlignment:
+                                  MainAxisAlignment.center,
+                              crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                              children: [
+                                AppText(
+                                  appLocalizations.appSlogan,
+                                  weight: FontWeight.w700,
+                                  size: 13,
+                                ),
+
+                                //
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    top: 10,
+                                    bottom: 8,
+                                  ),
+                                  child: AppText(
+                                    appLocalizations.promoStarter(30),
+                                    size: 9,
                                   ),
                                 ),
-                                Expanded(
-                                  flex: 2,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                        image: Assets.images.boxes.provider(),
-                                        fit: BoxFit.cover,
-                                        alignment: Alignment.centerLeft,
-                                      ),
-                                      borderRadius: BorderRadius.circular(8),
+
+                                //
+                                SizedBox(
+                                  height: 30,
+                                  width: 90,
+                                  child: AppButton(
+                                    backgroundColor:
+                                        AppColors.orange700,
+                                    onPressed: () {},
+                                    child: AppText(
+                                      appLocalizations.get,
+                                      color: AppColors.white50,
+                                      weight: FontWeight.w700,
+                                      size: 11,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-
-                        SizedBox(height: 2.h),
-
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          onTap: () {
-                            context.go(AppRoute.userInfos);
-                          },
-                          leading: Assets.svgs.profile.svg(),
-                          title: AppText(
-                            appLocalizations.user_info,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
                         ),
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Assets.svgs.carIcon.svg(),
-                          title: AppText(
-                            appLocalizations.myOrders,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                        ListTile(
-                          onTap: () {
-                            context.go(AppRoute.payment);
-                          },
-                          contentPadding: EdgeInsets.zero,
-                          leading: Assets.svgs.portefolio.svg(),
-                          title: AppText(
-                            appLocalizations.payment,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Assets.svgs.notification.svg(),
-                          title: AppText(
-                            appLocalizations.myNotifications,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(Icons.help_outline_rounded),
-                          title: AppText(
-                            appLocalizations.support,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(Icons.privacy_tip_outlined),
-                          title: AppText(
-                            appLocalizations.privacyPolicy,
-                            size: 16,
-                            weight: FontWeight.w600,
-                          ),
-                          trailing: Assets.svgs.arrowRight.svg(
-                            colorFilter: ColorFilter.mode(
-                              AppColors.orange700,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.only(top: 15, bottom: 100),
-                          child: ListTile(
-                            onTap: () {
-                              showDialog(
-                                context: context,
-                                builder:
-                                    (context) => AlertDialog(
-                                      title: AppText(
-                                        appLocalizations.logout,
-                                        size: 18,
-                                        weight: FontWeight.bold,
-                                      ),
-                                      content: AppText(
-                                        appLocalizations.logoutMsg,
-                                      ),
-                                      actions: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            bottom: 10,
-                                          ),
-                                          child: AppButton(
-                                            onPressed: () {
-                                              context.pop();
-                                            },
-                                            title: (appLocalizations.cancel),
-                                          ),
-                                        ),
-                                        AppButton(
-                                          onPressed: () async {
-                                            await GetStorage().erase();
-                                            if (context.mounted) {
-                                              context.pop();
-                                              context.go(AppRoute.login);
-                                            }
-                                          },
-                                          title:
-                                              (appLocalizations.disconnexion),
-                                        ),
-                                      ],
-                                    ),
-                              );
-                            },
-                            contentPadding: EdgeInsets.zero,
-                            leading: Assets.svgs.logout.svg(),
-                            title: AppText(
-                              appLocalizations.logout,
-                              size: 16,
-                              weight: FontWeight.w600,
-                            ),
-                            trailing: Assets.svgs.arrowRight.svg(
-                              colorFilter: ColorFilter.mode(
-                                AppColors.orange700,
-                                BlendMode.srcIn,
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: Assets.images.boxes.provider(),
+                                fit: BoxFit.cover,
+                                alignment: Alignment.centerLeft,
                               ),
+                              borderRadius: BorderRadius.circular(8),
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
+
+                SizedBox(height: 2.h),
+
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  onTap: () {
+                    context.go(AppRoute.userInfos);
+                  },
+                  leading: Assets.svgs.profile.svg(),
+                  title: AppText(
+                    appLocalizations.user_info,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Assets.svgs.carIcon.svg(),
+                  title: AppText(
+                    appLocalizations.myOrders,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  onTap: () {
+                    context.go(AppRoute.payment);
+                  },
+                  contentPadding: EdgeInsets.zero,
+                  leading: Assets.svgs.portefolio.svg(),
+                  title: AppText(
+                    appLocalizations.payment,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Assets.svgs.notification.svg(),
+                  title: AppText(
+                    appLocalizations.myNotifications,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.help_outline_rounded),
+                  title: AppText(
+                    appLocalizations.support,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.privacy_tip_outlined),
+                  title: AppText(
+                    appLocalizations.privacyPolicy,
+                    size: 16,
+                    weight: FontWeight.w600,
+                  ),
+                  trailing: Assets.svgs.arrowRight.svg(
+                    colorFilter: ColorFilter.mode(
+                      AppColors.orange700,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.only(top: 15, bottom: 100),
+                  child: ListTile(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder:
+                            (context) => AlertDialog(
+                              title: AppText(
+                                appLocalizations.logout,
+                                size: 18,
+                                weight: FontWeight.bold,
+                              ),
+                              content: AppText(
+                                appLocalizations.logoutMsg,
+                              ),
+                              actions: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: 10,
+                                  ),
+                                  child: AppButton(
+                                    onPressed: () {
+                                      context.pop();
+                                    },
+                                    title: (appLocalizations.cancel),
+                                  ),
+                                ),
+                                AppButton(
+                                  onPressed: () async {
+                                    await GetStorage().erase();
+                                    if (context.mounted) {
+                                      context.pop();
+                                      context.go(AppRoute.login);
+                                    }
+                                  },
+                                  title:
+                                      (appLocalizations.disconnexion),
+                                ),
+                              ],
+                            ),
+                      );
+                    },
+                    contentPadding: EdgeInsets.zero,
+                    leading: Assets.svgs.logout.svg(),
+                    title: AppText(
+                      appLocalizations.logout,
+                      size: 16,
+                      weight: FontWeight.w600,
+                    ),
+                    trailing: Assets.svgs.arrowRight.svg(
+                      colorFilter: ColorFilter.mode(
+                        AppColors.orange700,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ):Center(child: CircularProgressIndicator(),),
 
     );
