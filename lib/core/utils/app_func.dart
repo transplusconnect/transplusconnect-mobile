@@ -1,5 +1,8 @@
 
 
+import 'dart:io';
+
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -59,6 +62,20 @@ String getValidGender(String gender) {
 
 shutKeyBoard(BuildContext context) {
   FocusScope.of(context).unfocus();
+}
+
+Future<String> uploadFileToFirebaseStorage(File file) async{
+  String fileName = DateTime.now().millisecondsSinceEpoch.toString() +
+      file.path.split('/').last;
+  final storageRef = FirebaseStorage.instance.ref().child(
+    'orders_images/$fileName',
+  );
+
+  final uploadTask = storageRef.putFile(file);
+
+  final snapshot = await uploadTask;
+  final url = await snapshot.ref.getDownloadURL();
+  return url;
 }
 
 

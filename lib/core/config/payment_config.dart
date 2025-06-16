@@ -20,7 +20,6 @@ class StripeService {
 
       final data = jsonDecode(response.body);
       final clientSecret = data['paymentIntent'];
-      _paymentIntentId = data['id'];
 
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(

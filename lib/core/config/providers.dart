@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/controllers/nature_controller.dart';
+import 'package:transplusconnect/core/controllers/payment_controller.dart';
 import 'package:transplusconnect/core/controllers/transporter_controller.dart';
 import 'package:transplusconnect/core/controllers/user_controller.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
@@ -10,6 +11,7 @@ import 'package:transplusconnect/core/notifiers/create_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/nature_notifier.dart';
 import 'package:transplusconnect/core/notifiers/transporter_notifier.dart';
 import 'package:transplusconnect/core/repositories/nature_repository.dart';
+import 'package:transplusconnect/core/repositories/payment_repository.dart';
 import 'package:transplusconnect/core/repositories/transporter_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
 
@@ -27,6 +29,8 @@ final dio = Provider((ref) => DioClient(ApiRoute.baseAPIUrl));
 final userRepository = Provider((ref) => UserRepository(ref));
 final natureRepository = Provider((ref) => NatureRepository(ref));
 final orderRepositoryProvider = Provider((ref) => OrderRepository(ref));
+final paymentRepositoryProvider = Provider((ref) => PaymentRepository(ref));
+
 
 final transporterRepository = Provider((ref) => TransporterRepository(ref));
 
@@ -35,6 +39,8 @@ final userController = Provider((ref) => UserController(ref));
 final natureController = Provider((ref) => NatureController(ref));
 final orderControllerProvider = Provider((ref) => OrderController(ref));
 final transporterController = Provider((ref) => TransporterController(ref));
+final paymentControllerProvider = Provider((ref) => PaymentController(ref));
+
 
 // notifier
 final transporterStateNotifier =

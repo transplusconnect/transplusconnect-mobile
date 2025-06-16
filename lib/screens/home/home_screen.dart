@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geocoding/geocoding.dart';
@@ -162,7 +164,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     child: AppButton(
                                       backgroundColor: AppColors.orange700,
                                       onPressed: () {
-
+                                        logd(GetStorage().read(AppConstants.ACCESSTOKEN));
                                       },
                                       child: AppText(
                                         appLocalizations.get,

@@ -13,7 +13,7 @@ class UserModel {
   String lastName;
   String firstName;
   String email;
-  String avatar;
+  String? avatar;
   dynamic fcmToken;
   String role;
   String phoneNumber;

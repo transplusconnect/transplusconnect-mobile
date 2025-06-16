@@ -170,6 +170,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                         controller: _lastnameController,
                                         name: 'name',
                                         validator: FormBuilderValidators.lastName(
+                                          regex: RegExp(r"^[A-Za-zÀ-ÿ\-'\s]+$"),
                                           errorText:appLocalizations.required,
                                         ),
                                         keyboardType: TextInputType.name,

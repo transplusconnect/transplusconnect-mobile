@@ -32,5 +32,9 @@ class ApiRoute {
 
   // users routes
   static String users = 'users';
+
+
+  // payment routes
+  static String createPayment = 'api/payments';
   
 }

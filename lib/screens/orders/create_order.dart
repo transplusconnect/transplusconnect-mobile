@@ -11,6 +11,7 @@ import 'package:google_places_flutter/model/prediction.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobkit_dashed_border/mobkit_dashed_border.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
@@ -29,6 +30,7 @@ import '../../core/config/payment_config.dart';
 import '../../core/utils/app_color.dart';
 import '../../core/utils/loading.dart';
 import '../../core/utils/map_service.dart';
+
 
 class CreateOrder extends ConsumerStatefulWidget {
   const CreateOrder({super.key});
@@ -63,6 +65,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _reservationDateController = TextEditingController();
   final TextEditingController _reservationTimeController = TextEditingController();
+  final TextEditingController _autresController = TextEditingController();
 
 
 
@@ -949,6 +952,40 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           ),
                                        ],
                                      ),
+
+                                      SizedBox(height: 5,),
+                                      // if there is Autres in constituants, they should specify theme the a TextField
+                                      Visibility(
+                                          visible: getElementsObjects().any((element)=> element.name =="Autres"),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              AppText("Spécifiez les autres éléments",
+                                                weight: FontWeight.w600,
+                                                size: 14,
+                                              ),
+                                              AppText("séparer les élements par une virgule"),
+                                              SizedBox(height: 3,),
+
+                                              TextFormField(
+                                                controller: _autresController,
+                                                decoration: InputDecoration(
+                                                  hintText: 'Spécifiez les autres éléments',
+                                                  border: OutlineInputBorder(
+                                                    borderRadius: BorderRadius.circular(10),
+                                                    borderSide: BorderSide(color: AppColors.black100),
+                                                  ),
+                                                ),
+                                                validator: (value) {
+                                                  if (value == null || value.isEmpty) {
+                                                    return 'Veuillez spécifier les autres éléments';
+                                                  }
+                                                  return null;
+                                                },
+                                              ),
+                                            ],
+                                          )
+                                      ),
                                 
                                      // poids
                                       SizedBox(height: 1.h),
@@ -957,6 +994,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
+                                      SizedBox(height: 3,),
                                       DropdownButtonFormField(
                                         value: createOrder.weight,
                                           hint: AppText("Plage du poids estimé",
@@ -976,92 +1014,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           onChanged: (value){
                                             ref.read(createOrderNotifier.notifier).setWeight(value!);
                                           }),
-                                      /*Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          SizedBox(
-                                            width: 60.w,
-                                            height: 58,
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(
-                                                  10,
-                                                ),
-                                                border: Border.all(
-                                                  color: AppColors.black100,
-                                                ),
-                                              ),
-                                              child: TextFormField(
-                                                keyboardType: TextInputType.number,
-                                                decoration: InputDecoration(
-                                                  border: InputBorder.none,
-                                                  hintText: 'Poids du colis',
-                                                  hintStyle: TextStyle(
-                                                    fontWeight: FontWeight.w400,
-                                                    fontSize: 16,
-                                                  ),
-                                                ),
-                                                validator: (value) {
-                                                  if (value == null) {
-                                                    return 'Veuillez fournir le poids du colis';
-                                                  }
-                                                  return null;
-                                                },
-                                                  onChanged: (value) {
-                                                    ref.read(createOrderNotifier.notifier).setWeight("${value.trim()} $weighType");
-                                                  },
-                                              ),
-                                            ),
-                                          ),
-                                          SizedBox(width: 2.w),
-                                          SizedBox(
-                                            width: 25.w,
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(
-                                                  10,
-                                                ),
-                                                border: Border.all(
-                                                  color: AppColors.black100,
-                                                ),
-                                              ),
-                                              child: DropdownMenu(
-                                                width: 25.w,
-                                                initialSelection: 'kg',
-                                                dropdownMenuEntries:
-                                                    orderWeight.map((String value) {
-                                                      return DropdownMenuEntry(
-                                                        value: value,
-                                                        label: value,
-                                                        style:
-                                                            MenuItemButton.styleFrom(
-                                                              textStyle: TextStyle(
-                                                                fontWeight:
-                                                                    FontWeight.w600,
-                                                                fontSize: 16,
-                                                              ),
-                                                            ),
-                                                      );
-                                                    }).toList(),
-                                                inputDecorationTheme:
-                                                    InputDecorationTheme(
-                                                      hintStyle: TextStyle(
-                                                        fontWeight: FontWeight.w400,
-                                                        fontSize: 16,
-                                                      ),
-                                                      border: InputBorder.none,
-                                                    ),
-                                                onSelected: (value){
-                                                  if(value == null) return;
-                                                  setState(() {
-                                                    weighType = value;
-                                                  });
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),*/
+
                                       SizedBox(height: 1.h),
                                       // volume
                                       AppText(
@@ -1098,13 +1051,14 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
-                                      SizedBox(height: 1.h),
+                                      SizedBox(height:3),
                                       Row(
                                         children: [
                                           Expanded(
                                             child: Column(
                                               children: [
                                                 AppText("Longueur(cm)"),
+                                                SizedBox(height: 3,),
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
@@ -1126,6 +1080,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                             child: Column(
                                               children: [
                                                 AppText("Largeur(cm)"),
+                                                SizedBox(height: 3,),
+
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
@@ -1147,6 +1103,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                             child: Column(
                                               children: [
                                                 AppText("Hauteur(cm)"),
+                                                SizedBox(height: 3,),
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
@@ -1263,30 +1220,10 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                 ],
                                               ),
                                               // button to pick images
-                                              Row(
+                                              Column(
                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(top: 15,right: 10),
-                                                    child: AppButton(
-                                                      height: 29,
-                                                      width: 107,
-                                                      backgroundColor: _photos.length==2? AppColors.orange200:AppColors.orange700,
-                                                      borderColor: _photos.length==2? AppColors.orange200:AppColors.orange700,
-                                                      child: Center(
-                                                        child: AppText(
-                                                          'Camera',
-                                                          color: AppColors.white50,
-                                                          size: 12,
-                                                          weight: FontWeight.w600,
-                                                        ),
-                                                      ),
-                                                      onPressed: () {
-                                                        _pickImages(ImageSource.camera);
-                                                        // logd(GetStorage().read(AppConstants.ACCESSTOKEN));
-                                                      },
-                                                    ),
-                                                  ),
+
                                                   Padding(
                                                     padding: const EdgeInsets.only(top: 15),
                                                     child: AppButton(
@@ -1305,6 +1242,29 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       onPressed: () {
                                                         _pickImages(ImageSource.gallery);
                                                        // logd(GetStorage().read(AppConstants.ACCESSTOKEN));
+                                                      },
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top: 5,),
+                                                    child: AppButton(
+                                                      height: 29,
+                                                      width: 107,
+                                                      backgroundColor: Colors.transparent,
+                                                      shadow: false,
+                                                      borderColor: _photos.length==2? AppColors.orange200:AppColors.orange700,
+                                                      child: Center(
+                                                        child: AppText(
+                                                          'Camera',
+                                                          color: AppColors.orange700,
+                                                          size: 12,
+                                                          weight: FontWeight.w600,
+
+                                                        ),
+                                                      ),
+                                                      onPressed: () {
+                                                        _pickImages(ImageSource.camera);
+                                                        // logd(GetStorage().read(AppConstants.ACCESSTOKEN));
                                                       },
                                                     ),
                                                   ),
@@ -1570,39 +1530,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          //SizedBox(height: 5.h),
-                          /*Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Container(
-                                height: 36,
-                                width: 36,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(100),
-                                  color: AppColors.orange700,
-                                ),
-                                child: Image.asset(
-                                  '${AppConstants.IMAGESBASE}package_white.png',
-                                ),
-                              ),
-                              SizedBox(width: 2.w),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  AppText(
-                                    "Identifiant de livraison",
-                                    weight: FontWeight.w400,
-                                    size: 11,
-                                  ),
-                                  AppText(
-                                    'ID-000223',
-                                    weight: FontWeight.w600,
-                                    size: 16,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),*/
+
                           SizedBox(height: 4.h),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1693,58 +1621,107 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 1.h),
                       
                           /// elements
-                      
-                          createOrder.elements.isNotEmpty? Wrap(
-                            children: [
-                              AppText(
-                                'Element(s):    ',
-                                weight: FontWeight.w400,
-                                size: 13,
-                                color: AppColors.black300,
-                              ),
-                              for (var element in getElementsObjects())
-                                Padding(
-                                  padding: EdgeInsets.only(right: 2.w,bottom: 5),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      ConstrainedBox(
-                                        constraints: BoxConstraints(maxWidth: 70.w), // Ajuste selon besoin
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(horizontal: 5,vertical: 2),
-                                          decoration: BoxDecoration(
-                                              border: Border.all(
-                                                  color: AppColors.orange700,
-                                                  width: 1.5
-                                              ),
-                                              borderRadius: BorderRadius.circular(15)
-                                          ),
-                                          child: AppText(
-                                            element.name!,
-                                            color: AppColors.black500,
-                                            size: 14,
-                                            maxLines: 3,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                      ),
-                                      /*SizedBox(width: 5),
-                                      GestureDetector(
-                                        onTap: () {
-                                          ref.read(createOrderNotifier.notifier).removeElement(element.id!);
-                                        },
-                                        child: Icon(Icons.close, color: AppColors.orange700, size: 18),
-                                      ),*/
-                                    ],
+                          Row(
+                              children: [
+                                SizedBox(
+                                  width: 45.w,
+                                  child: AppText(
+                                    'Élément(s):',
+                                    weight: FontWeight.w400,
+                                    size: 13,
+                                    color: AppColors.black300,
                                   ),
                                 ),
+                                SizedBox(
+                                  width: 45.w,
+                                  child: createOrder.elements.isNotEmpty? Wrap(
+                                    children: [
+
+                                      for (var element in getElementsObjects())
+                                        Padding(
+                                          padding: EdgeInsets.only(right: 2,bottom: 3),
+                                          child: ConstrainedBox(
+                                            constraints: BoxConstraints(maxWidth: 95.w), // Ajuste selon besoin
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(horizontal: 5,vertical: 2),
+                                              decoration: BoxDecoration(
+
+                                              ),
+                                              child: AppText(
+                                                "${element.name!},",
+                                                color: AppColors.black500,
+                                                size: 14,
+                                                maxLines: 3,
+                                                weight: FontWeight.bold,
+                                                overflow: TextOverflow.ellipsis,
+
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  ):AppText(
+                                    "",
+                                    weight: FontWeight.w600,
+                                    size: 14,
+                                  ),
+
+                                ),
+                              ],
+                          ),
+
+                          SizedBox(height: 1.h),
+
+
+                          // Autres
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: 45.w,
+                                child: AppText(
+                                  'Autres:',
+                                  weight: FontWeight.w400,
+                                  size: 13,
+                                  color: AppColors.black300,
+                                ),
+                              ),
+                              SizedBox(
+                                width: 45.w,
+                                child: _autresController.text.isNotEmpty? Wrap(
+                                    children: [
+                                      for (var element in _autresController.text.split(','))
+                                        Padding(
+                                          padding: EdgeInsets.only(right: 2,bottom: 2),
+                                          child: ConstrainedBox(
+                                            constraints: BoxConstraints(maxWidth: 95.w), // Ajuste selon besoin
+                                            child: Container(
+                                              padding: EdgeInsets.symmetric(horizontal: 5,vertical: 2),
+                                              decoration: BoxDecoration(
+
+                                              ),
+                                              child: AppText(
+                                                "${element.trim()},",
+                                                color: AppColors.black500,
+                                                size: 14,
+                                                maxLines: 3,
+                                                weight: FontWeight.bold,
+                                                overflow: TextOverflow.ellipsis,
+
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                ):AppText(
+                                   "Non spécifié",
+                                  weight: FontWeight.w600,
+                                  size: 14,
+                                ),
+                              ),
                             ],
-                          ):AppText(
-                             "",
-                            weight: FontWeight.w600,
-                            size: 14,
                           ),
                           SizedBox(height: 1.h),
+
                           // weight
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1761,7 +1738,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.weight,
+                                  createOrder.weight?? "Non spécifié",
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1840,6 +1817,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               ),
                             ],
                           ),
+                          SizedBox(height: 1.h),
+
                           // reservation details
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2089,17 +2068,18 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 6.h),
                           AppButton(
                             onPressed: () {
-                             // StripeService.initPaymentSheet(context, 1000);
+                             //StripeService.initPaymentSheet(context, 1000);
                       
                       
-                              actualStep = 4;
+                              /*actualStep = 4;
                               progressValue = 1;
                               _pageViewController.nextPage(
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
-                              );
+                              );*/
+                              final user = ref.watch(userStateNotifier);
 
-
+                              addOrderCreationMethods(user!);
 
                             },
                             backgroundColor: AppColors.orange700,
@@ -2192,43 +2172,81 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   }
   // add order creation methods
-  addOrderCreationMethods(UserModel user) {
-    final orderController = ref.read(orderRepositoryProvider);
+  addOrderCreationMethods(UserModel user) async{
+    final orderController = ref.read(orderControllerProvider);
     final createOrder = ref.watch(createOrderNotifier);
+    final paymentController = ref.read(paymentControllerProvider);
 
     // upload photos to storage
     List<String> photoUrls = [];
-    /*if (_photos.isNotEmpty) {
+    if (_photos.isNotEmpty) {
       for (var photo in _photos) {
-        String? url = await orderController.uploadPhoto(photo);
-        if (url != null) {
-          photoUrls.add(url);
-        }
+        String? url = await uploadFileToFirebaseStorage(File(photo.path));
+        photoUrls.add(url);
       }
-    }*/
+    }
 
     Map<String, dynamic> data = {
       "user_id": user.id,
       "nature_id": createOrder.natureId,
-      "weight": createOrder.weight,
+      "start_name": createOrder.recoveryAddress!.address,
+      "start_longitude": createOrder.recoveryAddress!.lng,
+      "start_latitude": createOrder.recoveryAddress!.lat,
+      "destination_name": createOrder.deliveryAddress!.address,
+      "destination_longitude": createOrder.deliveryAddress!.lng,
+      "destination_latitude": createOrder.recoveryAddress!.lat,
+      "height": createOrder.height,
+      "width": createOrder.width,
+      "length": createOrder.length,
+      "weight": convertirPoids(createOrder.weight!),
       "weight_unit": "kg",
       "type": "carton",
-      "volume": 0.75,
+      "volume": convertirVolume(createOrder.volumePlage!),
       "description": _descriptionController.text,
       "estimated_time": createOrder.estimatedDuration,
-      "estimated_price": createOrder.price,
-      "estimated_distance": createOrder.distance,
+      "estimated_price": createOrder.price.toString(),
+      "estimated_distance": createOrder.distance.toString(),
       "is_reserved": isReservation,
       "expected_delivery_date": "2025-04-17",
       "expected_delivery_time": "14:00",
-      "floor_number": 3,
-      "photo_1_url": "http://example.com/photo1.jpg",
-      "photo_2_url": "http://example.com/photo2.jpg",
+      "floor_number": createOrder.nbrEtage,
+      "photo_1_url": photoUrls[0],
+      "photo_2_url": photoUrls.length>1? photoUrls[1]: null,
       "help_loading": helpToChargement,
       "status": "pending",
-      "transporter_id": null
+      "transporter_id": null,
+      "constituants": convertirEnConstituants(createOrder.elements),
+      "name":_autresController.text
     };
 
+
+    logd("Data to send: $data");
+
+    FetchData f = await orderController.addOrder(data);
+
+    if (f.data != null) {
+      logd("Order created successfully: ${f.data}");
+
+      // create payment
+      FetchData fetchData = await paymentController.createPayment(
+        {
+          "amount": createOrder.price,
+          "order_id": (f.data["data"])["id"],
+        }
+      );
+      logd("Payment creation response: ${fetchData.data}");
+      if(fetchData.data != null) {
+        logd("Payment created successfully: ${fetchData.data}");
+       // context.go(AppRoute.successfulOrder);
+      } else {
+        logd("Error creating payment: ${fetchData.error}");
+        // showErrorDialog(context, fetchData.error!);
+      }
+
+    } else {
+      logd("Error creating order: ${f.error}");
+    //  showErrorDialog(context, f.error!);
+    }
 
 
   }
@@ -2341,6 +2359,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   showNatureColis(Nature nature) {
 
     List<String> selectedElements = [] ;
+    List<Constituant> searchConstituants = [];
+    final TextEditingController _searchController = TextEditingController();
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -2348,144 +2369,221 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       builder:
           (context) => SizedBox(
             width: double.infinity,
-            child: SingleChildScrollView(
-              child: Consumer(builder: (context, ref, child){
-                final createSheetOrder = ref.watch(createOrderNotifier);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Container(
-                        height: 4,
-                        width: 32,
-                        margin: EdgeInsets.symmetric(vertical: 2.h),
-                        decoration: BoxDecoration(
-                          color: AppColors.orange700,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Padding(
+              padding:  EdgeInsets.only(bottom:MediaQuery.of(context).viewInsets.bottom ),
+              child: SingleChildScrollView(
+                child: Consumer(builder: (context, ref, child){
+                  final createSheetOrder = ref.watch(createOrderNotifier);
+                  return StatefulBuilder(builder: (context,setState){
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        IconButton(
-                          onPressed: () {
-                            context.pop();
-                            showCategoriesColis();
-                          },
-                          icon: Icon(Icons.arrow_back, color: AppColors.orange700),
-                        ),
-
-                        IconButton(
-                          onPressed: () {
-                            context.pop();
-                          },
-                          icon: Icon(Icons.arrow_forward, color: AppColors.orange700),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 5.w,
-                        vertical: 2.h,
-                      ),
-                      child: AppText(
-                        "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
-                        size: 16,
-                        weight: FontWeight.w600,
-                        align: TextAlign.center,
-                      ),
-                    ),
-
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 5.w),
-                      child: TextFormField(
-                        decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: BorderSide(color: AppColors.black100),
-                          ),
-                          hintText: 'Rechercher',
-                          prefixIcon: Icon(
-                            Icons.search,
-                            color: AppColors.black500,
+                        Center(
+                          child: Container(
+                            height: 4,
+                            width: 32,
+                            margin: EdgeInsets.symmetric(vertical: 2.h),
+                            decoration: BoxDecoration(
+                              color: AppColors.orange700,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              onPressed: () {
+                                context.pop();
+                                showCategoriesColis();
+                              },
+                              icon: Icon(Icons.arrow_back, color: AppColors.orange700),
+                            ),
 
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 5.w,
-                        vertical: 2.h,
-                      ),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: List.generate(
-                          (nature.constituants ?? []).length,
-                              (index) => InkWell(
-                            borderRadius: BorderRadius.circular(16),
-                            onTap: () {
+                            IconButton(
+                              onPressed: () {
+                                context.pop();
+                              },
+                              icon: Icon(Icons.arrow_forward, color: AppColors.orange700),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 5.w,
+                            vertical: 2.h,
+                          ),
+                          child: AppText(
+                            "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
+                            size: 16,
+                            weight: FontWeight.w600,
+                            align: TextAlign.center,
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: TextFormField(
+                            controller: _searchController,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10),
+                                borderSide: BorderSide(color: AppColors.black100),
+                              ),
+                              hintText: 'Rechercher',
+                              prefixIcon: Icon(
+                                Icons.search,
+                                color: AppColors.black500,
+                              ),
+                            ),
+                            onChanged: (value) {
+                              logd("searching for $value");
+                              logd("results: ${nature.constituants?.where((element) => element.name!.toLowerCase().contains(value.toLowerCase())).toList()}");
+                              logd(searchConstituants);
                               setState(() {
-                                category = nature.name;
-                                colisType = nature.constituants?[index].name;
+                                searchConstituants = nature.constituants?.where((element) => element.name!.toLowerCase().contains(value.toLowerCase())).toList() ?? [];
                               });
-                              if(selectedElements.contains(nature.constituants?[index].id)){
-                                setState(() {
-                                  selectedElements.removeWhere((element)=>element==nature.constituants?[index].id);
-                                });
-                              }else{
-                                setState(() {
-                                  selectedElements.add(nature.constituants![index].id!);
-                                });
-                              }
-
-                              logd(selectedElements);
-                              ref.read(createOrderNotifier.notifier).setNatureElements(selectedElements);
-                              //  context.pop();
                             },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                vertical: 4,
-                                horizontal: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                color:createSheetOrder.elements.contains(nature.constituants?[index].id)? AppColors.orange700:Colors.transparent,
-                                border: Border.all(
-                                  color: AppColors.orange700,
-                                  width: 1.5,
-                                ),
+                          ),
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 5.w,
+                            vertical: 2.h,
+                          ),
+                          child: _searchController.text.isNotEmpty && searchConstituants.isNotEmpty?
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: List.generate(
+                              searchConstituants.length,
+                                  (index) => InkWell(
                                 borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.circle,
-                                    color: createSheetOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
-                                    size: 8,
+                                onTap: () {
+                                  setState(() {
+                                    category = nature.name;
+                                    colisType = searchConstituants[index].name;
+                                  });
+                                  if(selectedElements.contains(searchConstituants[index].id)){
+                                    setState(() {
+                                      selectedElements.removeWhere((element)=>element==searchConstituants[index].id);
+                                    });
+                                  }else{
+                                    setState(() {
+                                      selectedElements.add(searchConstituants[index].id!);
+                                    });
+                                  }
+
+                                  logd(selectedElements);
+                                  ref.read(createOrderNotifier.notifier).setNatureElements(selectedElements);
+                                  //  context.pop();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 4,
+                                    horizontal: 8,
                                   ),
-                                  Flexible(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 10),
-                                      child: AppText(
-                                        nature.constituants![index].name ?? '...',
-                                        size: 16,
-                                        color: createSheetOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
-                                      ),
+                                  decoration: BoxDecoration(
+                                    color:createSheetOrder.elements.contains(searchConstituants[index].id)? AppColors.orange700:Colors.transparent,
+                                    border: Border.all(
+                                      color: AppColors.orange700,
+                                      width: 1.5,
                                     ),
+                                    borderRadius: BorderRadius.circular(16),
                                   ),
-                                ],
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.circle,
+                                        color: createSheetOrder.elements.contains(searchConstituants[index].id!)? Colors.white:AppColors.black500,
+                                        size: 8,
+                                      ),
+                                      Flexible(
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(left: 10),
+                                          child: AppText(
+                                            searchConstituants[index].name ?? '...',
+                                            size: 16,
+                                            color:createSheetOrder.elements.contains(searchConstituants[index].id!)? Colors.white:AppColors.black500,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ): Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: List.generate(
+                              (nature.constituants ?? []).length,
+                                  (index) => InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () {
+                                  setState(() {
+                                    category = nature.name;
+                                    colisType = nature.constituants?[index].name;
+                                  });
+                                  if(selectedElements.contains(nature.constituants?[index].id)){
+                                    setState(() {
+                                      selectedElements.removeWhere((element)=>element==nature.constituants?[index].id);
+                                    });
+                                  }else{
+                                    setState(() {
+                                      selectedElements.add(nature.constituants![index].id!);
+                                    });
+                                  }
+
+                                  logd(selectedElements);
+                                  ref.read(createOrderNotifier.notifier).setNatureElements(selectedElements);
+                                  //  context.pop();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 4,
+                                    horizontal: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color:createSheetOrder.elements.contains(nature.constituants?[index].id)? AppColors.orange700:Colors.transparent,
+                                    border: Border.all(
+                                      color: AppColors.orange700,
+                                      width: 1.5,
+                                    ),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.circle,
+                                        color: createSheetOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
+                                        size: 8,
+                                      ),
+                                      Flexible(
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(left: 10),
+                                          child: AppText(
+                                            nature.constituants![index].name ?? '...',
+                                            size: 16,
+                                            color: createSheetOrder.elements.contains(nature.constituants![index].id!)? Colors.white:AppColors.black500,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                );
-              }),
+                      ],
+                    );
+                  });
+                }),
+              ),
             ),
           ),
     );
@@ -2701,8 +2799,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     }
   }
 
-
-
   Future<void> _pickImages(ImageSource source) async {
     final ImagePicker _picker = ImagePicker();
     if (_photos.length >= 2) {
@@ -2727,7 +2823,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       _photos.add(pickedFile);
     });
   }
-
 
 
   List<Constituant> getElementsObjects() {
@@ -2785,5 +2880,35 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       });
     }
   }
+
+
+  String? convertirPoids(String input) {
+    final mapping = {
+      "Moins de 100 kg": "0-100",
+      "100 à 300 kg": "100-300",
+      "300 à 500kg": "300-500",
+      "500 à 1000kg": "500-1000",
+      "Plus de 1000 kg": "1000",
+    };
+    return mapping[input];
+  }
+
+  String? convertirVolume(String input) {
+    final mapping = {
+      "1 à 3 m³": "1-3",
+      "3 à 5m³": "3-5",
+      "5 à 7m³": "5-7",
+      "7 à 10m³": "7-10",
+      "10 à 20m³": "10-20",
+      "Plus de 20m³": "20",
+    };
+    return mapping[input];
+  }
+
+  List<Map<String, String>> convertirEnConstituants(List<String> ids) {
+    return ids.map((id) => {"constituant_id": id}).toList();
+  }
+
+
 
 }

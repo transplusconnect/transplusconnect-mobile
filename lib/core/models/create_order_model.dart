@@ -25,7 +25,7 @@ class CreateOrderModel {
    bool helpToChargement = false;
    String description = "";
    int nbrEtage = 0;
-   String weight = "0.0 kg";
+   String? weight ;
    bool isReservation = false;
    DateTime ? reservationDate;
    TimeOfDay ? reservationTime;
@@ -47,7 +47,7 @@ class CreateOrderModel {
     this.helpToChargement = false,
     this.description = "",
     this.nbrEtage = 0,
-    this.weight = "0.0 kg",
+    this.weight,
     this.isReservation = false,
     this.reservationDate,
     this.reservationTime,
