@@ -77,7 +77,10 @@ final myGoRouter = GoRouter(
             ),
             GoRoute(
               path: AppRoute.successfulOrder.substring(1),
-              builder: (context, state) => SuccessfulOrderCreation(),
+              builder: (context, state) {
+                final data = state.extra as Map<String, dynamic>;
+                return SuccessfulOrderCreation(data: data,);
+              },
             ),
             GoRoute(
               path: AppRoute.tempRoute.substring(1),

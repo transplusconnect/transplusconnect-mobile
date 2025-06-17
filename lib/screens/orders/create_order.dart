@@ -2068,15 +2068,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 6.h),
                           AppButton(
                             onPressed: () {
-                             //StripeService.initPaymentSheet(context, 1000);
-                      
-                      
-                              /*actualStep = 4;
-                              progressValue = 1;
-                              _pageViewController.nextPage(
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.easeInOut,
-                              );*/
+
                               final user = ref.watch(userStateNotifier);
 
                               addOrderCreationMethods(user!);
@@ -2098,31 +2090,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                     ),
                   ),
 
-                  //Step 4 page
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5.w),
-                    child: Column(
-                      children: [
-                        SizedBox(height: 6.h),
-                        AppButton(
-                          onPressed: () {
-                            setState(() {
-                              // TODO : Process payment
-                              context.go(AppRoute.successfulOrder);
-                            });
-                          },
-                          backgroundColor: AppColors.orange700,
-                          shadow: false,
-                          child: AppText(
-                            'Payer',
-                            color: Colors.white,
-                            weight: FontWeight.w600,
-                            size: 16,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -2235,9 +2202,32 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
         }
       );
       logd("Payment creation response: ${fetchData.data}");
+
+
       if(fetchData.data != null) {
         logd("Payment created successfully: ${fetchData.data}");
-       // context.go(AppRoute.successfulOrder);
+
+        // init payment sheet
+        if(!mounted) return ;
+        String result = await StripeService.initPaymentSheet(context, (fetchData.data["data"])["transaction_id"]);
+
+        if(result == "success") {
+          progressValue = 1;
+
+          logd("Payment sheet initialized successfully");
+          // show success dialog
+          if(!mounted) return ;
+          Loading.toast(text: "Paiement effectué avec succès");
+          context.go(AppRoute.successfulOrder,extra: {
+            "order_id": (f.data["data"])["id"],
+            "order_code": (f.data["data"])["code"],
+          });
+        } else {
+          logd("Error initializing payment sheet: $result");
+          // showErrorDialog(context, result);
+          Loading.toast(text: "Une erreur s'est produite lors de l'initialisation du paiement");
+        }
+
       } else {
         logd("Error creating payment: ${fetchData.error}");
         // showErrorDialog(context, fetchData.error!);

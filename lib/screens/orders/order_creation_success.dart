@@ -8,7 +8,8 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import '../../core/utils/app_color.dart';
 
 class SuccessfulOrderCreation extends StatefulWidget {
-  const SuccessfulOrderCreation({super.key});
+  final Map<String,dynamic> data;
+  const SuccessfulOrderCreation({super.key, required this.data});
 
   @override
   State<SuccessfulOrderCreation> createState() => _SuccessfulOrderCreationState();
@@ -64,7 +65,7 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                         weight: FontWeight.w400,
                         size: 11,
                       ),
-                      AppText('ID-000223',
+                      AppText(widget.data["order_id"],
                         weight: FontWeight.w600,
                         size: 16,
                       ),

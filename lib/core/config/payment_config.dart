@@ -1,56 +1,33 @@
-import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
-import 'package:http/http.dart' as http;
-import 'package:transplusconnect/core/apiService/api_route.dart';
-import 'package:transplusconnect/core/utils/app_func.dart';
+
+import 'package:flutter/material.dart';
+
+import '../utils/app_func.dart';
+import '../utils/loading.dart';
 
 class StripeService {
-  static String baseUrl = 'http://192.168.100.4:8000/api'; // À adapter
-
   static String? _paymentIntentId;
 
-  static Future<void> initPaymentSheet(BuildContext context, int amount) async {
+  static Future<String> initPaymentSheet(BuildContext context,String paymentIntendId) async {
     try {
-      final response = await http.post(
-        Uri.parse('$baseUrl/create-payment-intent'),
-        headers: {'Content-Type': 'application/json',"Accept": "application/json"},
-        body: jsonEncode({'amount': amount}),
-      );
-
-      final data = jsonDecode(response.body);
-      final clientSecret = data['paymentIntent'];
 
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
-          paymentIntentClientSecret: clientSecret,
-          merchantDisplayName: 'Ma Boutique Test',
+          paymentIntentClientSecret: paymentIntendId,
+          merchantDisplayName: 'TRANSPLUSCONNECT',
         ),
       );
 
       await Stripe.instance.presentPaymentSheet();
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Paiement autorisé (gelé)')),
-      );
+      Loading.toast(text: "Paiement réussi !");
+      return "success";  // ✅  "success" ici
+
     } catch (e) {
       logd(e);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur: $e')),
-      );
+      logd("Erreur lors de l'initialisation de la feuille de paiement : $e");
+      return "error";  // error
     }
-  }
-
-  static Future<void> capturePayment(BuildContext context) async {
-    if (_paymentIntentId == null) return;
-
-    final response = await http.post(
-      Uri.parse('$baseUrl/capture-payment/$_paymentIntentId'),
-    );
-
-    final data = jsonDecode(response.body);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(data['message'])),
-    );
   }
 }
