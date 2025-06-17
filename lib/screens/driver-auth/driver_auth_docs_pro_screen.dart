@@ -8,8 +8,11 @@ import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_dropdown_widget.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_import_files_widget.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_text_field_widget.dart';
+
+import '../../core/widgets/app_text.dart';
 
 class DriverAuthDocsProScreen extends ConsumerStatefulWidget {
   const DriverAuthDocsProScreen({super.key});
@@ -21,6 +24,8 @@ class DriverAuthDocsProScreen extends ConsumerStatefulWidget {
 
 class _DriverAuthDocsProScreenState
     extends ConsumerState<DriverAuthDocsProScreen> {
+
+  String? volumePlag;
   @override
   Widget build(BuildContext context) {
     String? licenceFileUrl =
@@ -96,6 +101,17 @@ class _DriverAuthDocsProScreenState
                     hintText: appLocalizations.enterNbSIRET,
                     subTitle: appLocalizations.nbSIRETMsg,
                   ),
+
+
+                  DriverAuthDropdownWidget(
+                      onChanged: (value){},
+                      initValue: volumePlag,
+                      title: "Volume maximal du véhicule",
+                      hintText: "Sélectionnez le volume",
+                      subTitle: "Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.",
+                      items: ["1 à 3 m³", "3 à 5m³", "5 à 7m³", "7 à 10m³", "10 à 20m³", "Plus de 20m³"]
+                  ),
+
 
                   Padding(
                     padding: const EdgeInsets.only(bottom: 50, top: 25),

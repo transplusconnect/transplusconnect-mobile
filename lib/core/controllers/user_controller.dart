@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class UserController {
@@ -96,8 +97,10 @@ class UserController {
       "avatar" : null
     };
 
+    logd(data);
+
     FetchData result = FetchData(data: null, error: "");
-    result = await ref.read(userRepository).register(data);
+   result = await ref.read(userRepository).register(data);
 
     return result;
   }
