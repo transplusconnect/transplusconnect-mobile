@@ -125,6 +125,10 @@ class CreateOrderNotifier extends StateNotifier<CreateOrderModel>{
   }
 
 
+  disposeNotifier() {
+    state = CreateOrderModel(natureId: "", elements: [], recoveryAddress: null, deliveryAddress: null);
+  }
+
 
 
 }

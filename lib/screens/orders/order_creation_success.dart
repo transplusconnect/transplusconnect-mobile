@@ -65,7 +65,7 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                         weight: FontWeight.w400,
                         size: 11,
                       ),
-                      AppText(widget.data["order_id"],
+                      AppText(widget.data["order_code"],
                         weight: FontWeight.w600,
                         size: 16,
                       ),

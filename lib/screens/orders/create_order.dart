@@ -1256,7 +1256,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       child: Center(
                                                         child: AppText(
                                                           'Camera',
-                                                          color: AppColors.orange700,
+                                                          color:_photos.length==2? AppColors.orange200: AppColors.orange700,
                                                           size: 12,
                                                           weight: FontWeight.w600,
 
@@ -1489,6 +1489,28 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       SizedBox(height: 4.h),
                                       AppButton(
                                         onPressed: () {
+
+                                          if(createOrder!.natureId.isEmpty) {
+                                            Loading.toast(text: "Veuillez sélectionner la nature du colis");
+                                            return;
+                                          }
+                                          if(createOrder.elements.isEmpty) {
+                                            Loading.toast(text: "Veuillez sélectionner au moins un élément");
+                                            return;
+                                          }
+                                          if(createOrder.volumePlage == null){
+                                            Loading.toast(text: "Veuillez sélectionner le volume du colis");
+                                            return;
+                                          }
+
+                                          if(createOrder.weight == null || _photos.isEmpty) {
+                                            Loading.toast(text: "Veuillez remplir renseigner le poids et ajouter au moins une photo");
+                                            return;
+                                          }
+                                          if(isReservation && (_reservationDateController.text.isEmpty || _reservationTimeController.text.isEmpty)) {
+                                            Loading.toast(text: "Veuillez remplir les champs de réservation");
+                                            return;
+                                          }
                                           setState(() {
                                             formProgressTracker = 3;
                                             actualStep = 3;
@@ -1989,7 +2011,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 ),
                               )
                             ],
-                          ):Container(
+                          )
+                              :Container(
                             width: double.infinity,
                             height: 150,
                             decoration: BoxDecoration(
@@ -2071,10 +2094,15 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
                               final user = ref.watch(userStateNotifier);
 
-                              addOrderCreationMethods(user!);
+                              // be sure that volume, weigth, photos.length>=1, if isReservation is true then reservationDate and reservationTime must be set,
+
+                              if(!loading){
+                                addOrderCreationMethods(user!);
+                              }
 
                             },
                             backgroundColor: AppColors.orange700,
+                            loading: loading,
                             shadow: false,
                             child: AppText(
                               'Confirmer et payer',
@@ -2140,6 +2168,10 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   }
   // add order creation methods
   addOrderCreationMethods(UserModel user) async{
+
+    setState(() {
+      loading = true;
+    });
     final orderController = ref.read(orderControllerProvider);
     final createOrder = ref.watch(createOrderNotifier);
     final paymentController = ref.read(paymentControllerProvider);
@@ -2209,7 +2241,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
         // init payment sheet
         if(!mounted) return ;
-        String result = await StripeService.initPaymentSheet(context, (fetchData.data["data"])["transaction_id"]);
+        String result = await StripeService.initPaymentSheet(context, fetchData.data["secret"], user);
 
         if(result == "success") {
           progressValue = 1;
@@ -2218,11 +2250,18 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           // show success dialog
           if(!mounted) return ;
           Loading.toast(text: "Paiement effectué avec succès");
+
+          // dispose order creation notifier
+          ref.read(createOrderNotifier.notifier).dispose();
+          // navigate to successful order page
           context.go(AppRoute.successfulOrder,extra: {
             "order_id": (f.data["data"])["id"],
             "order_code": (f.data["data"])["code"],
           });
         } else {
+          setState(() {
+            loading = false;
+          });
           logd("Error initializing payment sheet: $result");
           // showErrorDialog(context, result);
           Loading.toast(text: "Une erreur s'est produite lors de l'initialisation du paiement");
@@ -2232,6 +2271,10 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
         logd("Error creating payment: ${fetchData.error}");
         // showErrorDialog(context, fetchData.error!);
       }
+
+      setState(() {
+        loading = false;
+      });
 
     } else {
       logd("Error creating order: ${f.error}");
