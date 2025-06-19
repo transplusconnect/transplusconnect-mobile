@@ -15,6 +15,8 @@ class ApiRoute {
   static String connectedUser = "connected-user";
   static String socialRegister = "auth/social-register";
   static String socialLogin = "auth/social-login";
+  static String changePassword = "users/change-password";
+  static String deleteAccount = "users/soft-delete";
 
   // natures routes
   static String natures = 'natures';
@@ -22,8 +24,9 @@ class ApiRoute {
 
   // orders routes
   static String createOrder = 'orders';
-  static String getOrders = 'orders';
+  static String getOrders = 'current-user/orders';
   static String getOrderById(String id) => 'orders/$id';
+  static String getOrderLocations(String id) => 'orders/$id/locations';
   // transporters routes
   static String transporters = 'transporters';
   

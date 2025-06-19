@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/core/widgets/slide_widget.dart';
@@ -12,12 +13,18 @@ import 'package:transplusconnect/screens/orders/widgets/order_details_body.dart'
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class OrderDetailsPage extends StatelessWidget {
-  const OrderDetailsPage({super.key, required this.deliveryState});
-  final DeliveryState deliveryState;
+  const OrderDetailsPage({super.key, required this.order});
+
+  final OrderModel order;
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
+    final DeliveryState status;
+    if(order.isReserved ==1){
+      status = DeliveryState.reservation;
+    }else{
+      status = DeliveryState.values.firstWhere((e)=>e.name == order.status);
+    }
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
@@ -41,9 +48,9 @@ class OrderDetailsPage extends StatelessWidget {
         children: [
           Expanded(
             child:
-                (deliveryState == DeliveryState.pending ||
-                        deliveryState == DeliveryState.accepted)
-                    ? OrderDetailsBody(deliveryState: deliveryState)
+                (status == DeliveryState.pending ||
+                        status == DeliveryState.accepted)
+                    ? OrderDetailsBody( order: order,)
                     : Stack(
                       children: [
                         Container(
@@ -97,7 +104,7 @@ class OrderDetailsPage extends StatelessWidget {
                                               ),
                                             ),
                                             OrderDetailsBody(
-                                              deliveryState: deliveryState,
+                                              order: order,
                                             ),
                                           ],
                                         ),
@@ -110,17 +117,17 @@ class OrderDetailsPage extends StatelessWidget {
           ),
 
           if (isDriver &&
-              (deliveryState == DeliveryState.pending ||
-                  deliveryState == DeliveryState.accepted ||
-                  deliveryState == DeliveryState.inRoad ||
-                  deliveryState == DeliveryState.receive))
+              (status == DeliveryState.pending ||
+                  status == DeliveryState.accepted ||
+                  status == DeliveryState.on_delivery ||
+                  status == DeliveryState.receive))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.w),
               child: SlideButton(
                 onSlideEnd: () {
                   context.go(AppRoute.startUpView);
                 },
-                title: slideTitle(context, state: deliveryState),
+                title: slideTitle(context, state: status),
               ),
             ),
         ],
@@ -135,7 +142,7 @@ class OrderDetailsPage extends StatelessWidget {
         return appLocalizations.slideToAccept;
       case DeliveryState.accepted:
         return appLocalizations.slideToGet;
-      case DeliveryState.inRoad:
+      case DeliveryState.on_delivery:
         return appLocalizations.slideToReceive;
       case DeliveryState.receive:
         return appLocalizations.slideToDelivered;

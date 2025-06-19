@@ -533,4 +533,90 @@ class UserRepository {
 
     return f;
   }
+
+  Future<FetchData> changePassword(Map<String, dynamic> data) async {
+    FetchData f = FetchData(data: null, error: null);
+    String? token = StorageManager.retrieveStringValue(
+      AppConstants.ACCESSTOKEN,
+    );
+    try {
+      final url = ApiRoute.baseAPIUrl + ApiRoute.changePassword;
+
+      Response response = await ref
+          .read(dio)
+          .post(
+        url,
+        data:data,
+        options: Options(
+          headers: {
+            "accept": "application/json",
+            "content-type": "application/json",
+            'Authorization': 'Bearer $token',
+          },
+          followRedirects: false,
+          validateStatus: (status) {
+            return status! < 500;
+          },
+        ),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        f.data = response.data;
+      } else if (response.statusCode == 401) {
+        f.error = "Unauthenticated";
+      } else {
+        Map<String, dynamic> res = jsonDecode(response.toString());
+        f.error = res["message"];
+      }
+    } on DioException catch (e) {
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
+  Future<FetchData> deleteAccount() async {
+    FetchData f = FetchData(data: null, error: null);
+    String? token = StorageManager.retrieveStringValue(
+      AppConstants.ACCESSTOKEN,
+    );
+    try {
+      final url = ApiRoute.baseAPIUrl + ApiRoute.deleteAccount;
+
+      Response response = await ref
+          .read(dio)
+          .delete(
+        url,
+        options: Options(
+          headers: {
+            "accept": "application/json",
+            "content-type": "application/json",
+            'Authorization': 'Bearer $token',
+          },
+          followRedirects: false,
+          validateStatus: (status) {
+            return status! < 500;
+          },
+        ),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        f.data = response.data;
+      } else if (response.statusCode == 401) {
+        f.error = "Unauthenticated";
+      } else {
+        Map<String, dynamic> res = jsonDecode(response.toString());
+        f.error = res["message"];
+      }
+    } on DioException catch (e) {
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
 }
+
+

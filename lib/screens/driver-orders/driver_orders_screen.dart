@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
@@ -9,13 +12,54 @@ import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries
 import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries_historique_reservation.dart';
 import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries_historique_view.dart';
 
-class DriverOrdersPage extends StatelessWidget {
+import '../../core/apiService/parser_result.dart';
+import '../../core/config/providers.dart';
+import '../../core/models/order_model.dart';
+import '../../core/utils/loading.dart';
+
+class DriverOrdersPage extends ConsumerStatefulWidget {
   const DriverOrdersPage({super.key});
 
   @override
+  ConsumerState<DriverOrdersPage> createState() => _DriverOrdersPageState();
+}
+
+class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
+  late List<OrderModel> orders;
+  late List<OrderModel> reservedOrders;
+  late List<OrderModel> inProgressOrders;
+  bool _loading = false;
+
+  void getUserOrders() async {
+    setState(() {
+      _loading = true;
+    });
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.getOrders();
+    setState(() {
+      _loading = false;
+    });
+
+    if (f.data != null) {
+      orders = orderModelFromJson(jsonEncode(f.data["data"]));
+      orders.map((e)=>{
+        if (e.isReserved == 1 ){
+          reservedOrders.add(e)
+        }else if (e.status == 'processing' || e.status == 'on_delivery'){
+          inProgressOrders.add(e)
+        }
+      });
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+          isAlert: true,
+          isSuccess: false);
+    }
+  }
+  @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
+    getUserOrders();
     return DefaultTabController(
       length: 3,
       child: Scaffold(
@@ -65,9 +109,9 @@ class DriverOrdersPage extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  DriverDeliveriesHistoriqueInProgressView(),
-                  DriverDeliveriesHistoriqueReservation(),
-                  DriverDeliveriesHistoriqueView(),
+                  _loading?Center(child: CircularProgressIndicator(),):DriverDeliveriesHistoriqueInProgressView(orders: inProgressOrders,),
+                  _loading?Center(child: CircularProgressIndicator(),):DriverDeliveriesHistoriqueReservation(orders: reservedOrders,),
+                  _loading?Center(child: CircularProgressIndicator(),):DriverDeliveriesHistoriqueView(orders: orders),
                 ],
               ),
             ),

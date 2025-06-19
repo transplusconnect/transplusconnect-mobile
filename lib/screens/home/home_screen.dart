@@ -17,6 +17,7 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
+import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
 import '../../core/models/address_model.dart';
@@ -250,9 +251,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ),
                     ),
+                    SizedBox(
+                      height: 50.h,
+                      width: 100.w,
+                      child:DeliveriesActivesTempPage() ,
+                    ),
 
-                    DeliveryWidget(deliveryState: DeliveryState.pending),
-                    DeliveryWidget(deliveryState: DeliveryState.accepted),
 
                     //bottom padding
                     SizedBox(height: 77),

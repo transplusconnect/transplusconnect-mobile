@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
@@ -10,11 +13,59 @@ import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_al
 import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_in_progress_view.dart';
 import 'package:transplusconnect/screens/orders/widgets/deliveries_historique_pending_view.dart';
 
+import '../../core/apiService/parser_result.dart';
 import '../../core/config/app_routes.dart';
+import '../../core/config/providers.dart';
+import '../../core/models/order_model.dart';
+import '../../core/utils/loading.dart';
 
-class OrdersPage extends StatelessWidget {
+class OrdersPage extends ConsumerStatefulWidget {
   const OrdersPage({super.key});
 
+  @override
+  ConsumerState<OrdersPage> createState() => _OrdersPageState();
+}
+
+class _OrdersPageState extends ConsumerState<OrdersPage> {
+
+  List<OrderModel> orders = [];
+  List<OrderModel> pendingOrders = [];
+  List<OrderModel> inProgressOrders = [];
+  bool _loading = false;
+
+  void getUserOrders() async {
+    setState(() {
+      _loading = true;
+    });
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.getOrders();
+    setState(() {
+      _loading = false;
+    });
+
+    if (f.data != null) {
+      orders = orderModelFromJson(jsonEncode(f.data['data']));
+      orders.map((e)=>{
+        if (e.status == 'pending'){
+          pendingOrders.add(e)
+        }else if (e.status == 'processing' || e.status == 'on_delivery' || e.isReserved == 1){
+          inProgressOrders.add(e)
+        }
+      });
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+          isAlert: true,
+          isSuccess: false);
+    }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    getUserOrders();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
@@ -73,9 +124,9 @@ class OrdersPage extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  DeliveriesHistoriqueAllView(),
-                  DeliveriesHistoriquePendingView(),
-                  DeliveriesHistoriqueInProgressView(),
+                  _loading?Center(child: CircularProgressIndicator(),):DeliveriesHistoriqueAllView(orders: orders,),
+                  _loading?Center(child: CircularProgressIndicator(),):DeliveriesHistoriquePendingView(orders: pendingOrders,),
+                  _loading?Center(child: CircularProgressIndicator(),):DeliveriesHistoriqueInProgressView(orders: inProgressOrders,),
                 ],
               ),
             ),

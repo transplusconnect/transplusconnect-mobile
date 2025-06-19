@@ -164,4 +164,20 @@ class UserController {
     return result;
   }
 
+  Future<FetchData> changePassword(String oldPassword, String newPassword) async{
+    Map<String, dynamic> data = {
+      "old_password":oldPassword,
+      "new_password":newPassword,
+    };
+    FetchData result = FetchData(data: null,error:"");
+    result = await ref.read(userRepository).changePassword(data);
+    return result;
+  }
+
+  Future<FetchData> deleteAccount() async{
+    FetchData result = FetchData(data: null,error:"");
+    result = await ref.read(userRepository).deleteAccount();
+    return result;
+  }
+
 }
