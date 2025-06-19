@@ -1,20 +1,116 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/models/address_model.dart';
+import 'package:transplusconnect/core/models/location_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
+import 'package:transplusconnect/core/utils/loading.dart';
+import 'package:transplusconnect/core/utils/map_service.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 
-class DeliveryWidget extends StatelessWidget {
-  const DeliveryWidget({super.key, required this.deliveryState});
-  final DeliveryState deliveryState;
+
+
+class DeliveryWidget extends ConsumerStatefulWidget {
+  const DeliveryWidget({super.key,required this.order});
+  final OrderModel order;
+
+  @override
+  ConsumerState<DeliveryWidget> createState() => _DeliveryWidgetState();
+}
+
+class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
+  bool loading = false;
+  late final LocationModel orderLocation;
+  late final GoogleMapController _mapController;
+  Set<Marker> _marker ={};
+  Set<Polyline> _polylines = {};
+  String duration = "";
+  late DeliveryState status;
+
+
+  Future<void> getOrderLocations () async {
+    setState(() {
+      loading = true;
+    });
+   final order = ref.read(orderControllerProvider);
+
+   FetchData f = await order.getOrderLocations(widget.order.id);
+
+   setState(() {
+     loading = false;
+   });
+   if (f.data!=null){
+     logd(f.data);
+     orderLocation = LocationModel.fromJson(f.data["data"][0]);
+     logd(orderLocation);
+   }else{
+     if (!mounted) return;
+     Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+   }
+  }
+
+  void mapInit () async {
+    setState(() {
+      loading= true;
+    });
+    final orderStart = AddressModel(address: orderLocation.departure, lat: double.parse(orderLocation.departureLatitude), lng: double.parse(orderLocation.departureLongitude) );
+    final orderDestination = AddressModel(address: orderLocation.destination, lat: double.parse(orderLocation.destinationLatitude), lng: double.parse(orderLocation.destinationLongitude));
+    final road = await MapService.drawRoad(orderStart, orderDestination);
+    setState(() {
+      loading = false;
+    });
+    if(road!=null){
+      _marker = road["markers"];
+      _polylines = {}..add(
+        Polyline(
+          polylineId: PolylineId('route'),
+          points: road["points"],
+          color: AppColors.orange700,
+          width: 3,
+        ),
+      );
+      final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
+      duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+    }else{
+      if(!mounted)return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+  void init() async{
+    await getOrderLocations();
+    mapInit();
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    init();
+    if(widget.order.isReserved ==1){
+      status = DeliveryState.reservation;
+    }else{
+      status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.go(AppRoute.orderDetails, extra: deliveryState);
+        context.go(AppRoute.orderDetails, extra: widget.order);
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 15),
@@ -28,37 +124,42 @@ class DeliveryWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DeliveryIDWidget(),
+                DeliveryIDWidget(id: widget.order.code,),
 
                 // Delivery State container
-                DeliveryContainerShowState(deliveryState: deliveryState),
+                DeliveryContainerShowState(deliveryState: status),
               ],
             ),
 
             // Map
             if (!isDriver &&
-                (deliveryState != DeliveryState.accepted &&
-                    deliveryState != DeliveryState.pending))
-              Container(
-                height: 140,
-                margin: EdgeInsets.only(top: 20),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColors.black50),
-                  image: DecorationImage(
-                    image: Assets.svgs.mapSample.provider(),
-                    fit: BoxFit.cover,
+                (status != DeliveryState.accepted &&
+                    status != DeliveryState.pending))
+              loading ? Center(child: CircularProgressIndicator()) :SizedBox(
+                height: 50.h,
+                width: 50.w,
+                child: GoogleMap(
+                  initialCameraPosition: CameraPosition(
+                    target: LatLng( double.parse(orderLocation.departureLatitude),double.parse(orderLocation.departureLongitude)),
+                    zoom: 12,
                   ),
+                  onMapCreated: (controller) {
+                  },
+                  myLocationEnabled: false,
+                  myLocationButtonEnabled: false,
+                  markers: _marker,
+                  polylines: _polylines,
+
                 ),
               ),
 
-            if (deliveryState != DeliveryState.delivered)
-              DeliveryOnComingTimeEstimation(deliveryState: deliveryState),
+            if (status != DeliveryState.delivered)
+              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration),
 
-            DeliveryWithdrawalDepositPoints(),
+            loading?Center(child: CircularProgressIndicator(),):DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation.departure, depositPoint: orderLocation.destination,),
 
             // Transporter
-            if (!isDriver && deliveryState != DeliveryState.pending)
+            if (!isDriver && status != DeliveryState.pending)
               DeliveryTransporterWidget(),
           ],
         ),
@@ -69,10 +170,10 @@ class DeliveryWidget extends StatelessWidget {
 
 enum DeliveryState {
   pending, // En attente
-  inProgress, // En cours
+  processing, // En cours
   delivered, // Livré
   accepted, // Accepté
-  inRoad, // En chemin
+  on_delivery, // En chemin
   receive, // Récupérer
   reservation, // Réservation
 }
@@ -82,7 +183,7 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
   switch (deliveryState) {
     case DeliveryState.pending:
       return AppColors.red500;
-    case DeliveryState.inProgress:
+    case DeliveryState.processing:
       return AppColors.orange600;
     case DeliveryState.reservation:
       return AppColors.orange600;
@@ -90,7 +191,7 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
       return AppColors.green500;
     case DeliveryState.accepted:
       return AppColors.indigo;
-    case DeliveryState.inRoad:
+    case DeliveryState.on_delivery:
       return AppColors.brown;
     case DeliveryState.receive:
       return AppColors.purple;
@@ -109,10 +210,10 @@ String deliveryStateToString(
     case DeliveryState.delivered:
       return AppLocalizations.of(context)!.delivered;
 
-    case DeliveryState.inProgress:
+    case DeliveryState.processing:
       return AppLocalizations.of(context)!.inProgess;
 
-    case DeliveryState.inRoad:
+    case DeliveryState.on_delivery:
       return AppLocalizations.of(context)!.inRoad;
 
     case DeliveryState.pending:
@@ -160,7 +261,7 @@ class DeliveryContainerShowState extends StatelessWidget {
 }
 
 class DeliveryIDWidget extends StatelessWidget {
-  const DeliveryIDWidget({super.key, this.id = 'ID-000223'});
+  const DeliveryIDWidget({super.key, this.id='ID-000223'});
   final String id; //'ID-000223'
   @override
   Widget build(BuildContext context) {
@@ -193,8 +294,7 @@ class DeliveryIDWidget extends StatelessWidget {
 class DeliveryOnComingTimeEstimation extends StatelessWidget {
   const DeliveryOnComingTimeEstimation({
     super.key,
-    this.time = '08:40',
-    required this.deliveryState,
+    required this.deliveryState, required this.time,
   });
   final String time;
   final DeliveryState deliveryState;
@@ -210,11 +310,7 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
             size: 16,
           ),
           AppText(
-            deliveryState == DeliveryState.inProgress
-                ? '08:45'
-                : deliveryState == DeliveryState.delivered
-                ? '08:50'
-                : time,
+            time,
             weight: FontWeight.w700,
             size: 41,
           ),
@@ -227,8 +323,8 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
 class DeliveryWithdrawalDepositPoints extends StatelessWidget {
   const DeliveryWithdrawalDepositPoints({
     super.key,
-    this.withdrawalPoint = 'Angers, France',
-    this.depositPoint = 'Poitiers, France',
+    this.withdrawalPoint = "Angers,France" ,
+    this.depositPoint = "Poitiers,France"
   });
   final String withdrawalPoint;
   final String depositPoint;

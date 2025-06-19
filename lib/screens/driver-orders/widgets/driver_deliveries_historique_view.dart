@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
 class DriverDeliveriesHistoriqueView extends StatelessWidget {
-  const DriverDeliveriesHistoriqueView({super.key});
+  final List<OrderModel> orders;
+  const DriverDeliveriesHistoriqueView({super.key, required this.orders});
+
 
   @override
   Widget build(BuildContext context) {
@@ -13,11 +16,7 @@ class DriverDeliveriesHistoriqueView extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 20),
-
-            DeliveryWidget(deliveryState: DeliveryState.delivered),
-            DeliveryWidget(deliveryState: DeliveryState.delivered),
-            DeliveryWidget(deliveryState: DeliveryState.delivered),
-
+            ...orders.map((order)=>DeliveryWidget(order: order)),
             //
             SizedBox(height: 77),
           ],

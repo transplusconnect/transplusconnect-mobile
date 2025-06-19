@@ -39,4 +39,12 @@ class OrderController {
     return fetchData;
   }
 
+  Future<FetchData> getOrderLocations(String id) async{
+    //This method will retrieve locations associated  to an order
+
+    FetchData f = FetchData(data: null, error: null);
+    f = await ref.read(orderRepositoryProvider).getOrderLocation(id);
+    return f;
+  }
+
 }

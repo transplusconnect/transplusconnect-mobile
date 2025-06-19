@@ -11,6 +11,7 @@ import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/loading.dart';
+import 'package:transplusconnect/core/utils/storage_manager.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
@@ -26,6 +27,7 @@ class UserInfosPage extends ConsumerStatefulWidget {
 
 class _UserInfosPageState extends ConsumerState<UserInfosPage> {
   final _key = GlobalKey<FormBuilderState>();
+  final _oldpasskey = GlobalKey<FormBuilderState>();
   Map<String, dynamic> userInfosChanged = {};
   // final _firstnameController = TextEditingController();
   // final _lastnameController = TextEditingController();
@@ -36,8 +38,10 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
 
   bool isVisible = false;
   bool isConfirmVisible = false;
+  bool isOldPasswordVisible = false;
   final _passwordController = TextEditingController();
   final _passwordConfirmationController = TextEditingController();
+  final _oldPasswordController = TextEditingController();
 
   changeUserInfos(Map<String, dynamic> data) async {
     setState(() {
@@ -68,6 +72,136 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
         isSuccess: false,
       );
     }
+  }
+
+  void changePassword() async {
+    final user = ref.read(userController);
+    Loading.show("En cours...");
+    FetchData f = await user.changePassword(_oldPasswordController.text.trim(), _passwordConfirmationController.text.trim());
+    Loading.dismiss();
+    if (f.data!=null){
+      if (!mounted) return;
+      Loading.toast(
+        text: AppLocalizations.of(context)!.userInfosChangeSuccessfull,
+        isSuccess: true,
+      );
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isSuccess: false, isAlert: true);
+    }
+  }
+
+  void deleteAccount() async {
+    final user = ref.read(userController);
+    Loading.show("En cours...");
+    FetchData f = await user.deleteAccount();
+    Loading.dismiss();
+    if (f.data!=null){
+      if (!mounted) return;
+      StorageManager.clear();
+      context.go(AppRoute.chooseRole);
+      Loading.toast(
+        text: "Compte supprimé avec succès",
+        isSuccess: true,
+      );
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isSuccess: false, isAlert: true);
+    }
+  }
+
+
+  void passwordChangeDialog() async {
+    showDialog(context: context, builder: (context)=>AlertDialog(
+      title: AppText("Changement de mot de passe"),
+      content: Center(
+        child: Column(
+          children: [
+            AppText("Voulez vous vraiement changer vôtre mot de passe"),
+            SizedBox(height: 2.h,),
+            FormBuilder(
+                key: _oldpasskey,
+                child:  FormBuilderTextField(
+                  controller: _passwordConfirmationController,
+                  name: 'oldPassword',
+                  validator: FormBuilderValidators.password(
+                    minLength: 6,
+                    errorText: AppLocalizations.of(context)!.enterValidPassword,
+                  ),
+                  obscureText: !isOldPasswordVisible,
+                  keyboardType: TextInputType.visiblePassword,
+                  textInputAction: TextInputAction.done,
+                  textCapitalization: TextCapitalization.none,
+                  decoration: InputDecoration(
+                    hintText: AppLocalizations.of(context)!.password,
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          isOldPasswordVisible = !isOldPasswordVisible;
+                        });
+                      },
+                      icon:
+                      isOldPasswordVisible
+                          ? Assets.svgs.see.svg()
+                          : Assets.svgs.notSee.svg(),
+                    ),
+                  ),
+                ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        AppButton(onPressed: (){
+          if(_oldpasskey.currentState!.validate()){
+            changePassword();
+          }
+        },
+          backgroundColor: Colors.white,
+          borderColor: AppColors.orange700,
+          child: AppText(
+            "Oui",
+            color: AppColors.orange700,
+            size: 16,
+            weight: FontWeight.w600,
+          ),
+        ),
+
+        AppButton(onPressed: (){
+          Navigator.pop(context);
+        },
+          title: "Non",
+        )
+      ],
+
+    ));
+  }
+
+  void deleteAccountDialog() async {
+    showDialog(context: context, builder: (context)=>AlertDialog(
+      title: AppText("Suppression de compte"),
+      content: AppText("Voulez-vous vraiment supprimer votre compte: cette action est irréversible"),
+      actions: [
+        AppButton(onPressed: ()=>{
+          deleteAccount()
+        },
+        backgroundColor: Colors.white,
+        borderColor: AppColors.orange700,
+        child: AppText(
+            "Oui",
+            color: AppColors.orange700,
+            size: 16,
+            weight: FontWeight.w600
+
+          ),
+        ),
+        AppButton(onPressed: ()=>{
+          Navigator.pop(context),
+        },
+        title: "Non",
+        )
+      ],
+    ));
   }
 
   @override
@@ -337,7 +471,13 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
                           padding: EdgeInsets.only(bottom: 30),
                           child: AppButton(
                             onPressed: () {
-                              if (_key.currentState!.validate()) {}
+                              if (_key.currentState!.validate()) {
+                                if(_passwordController.text.trim() !=_passwordConfirmationController.text.trim()){
+                                  Loading.toast(text: "Mots de passes différents", isSuccess: false, isAlert: true);
+                                }else{
+                                  passwordChangeDialog();
+                                }
+                              }
                             },
                             backgroundColor: Colors.white,
                             borderColor: AppColors.orange700,
@@ -382,7 +522,9 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
                           padding: EdgeInsets.only(bottom: 50),
                           child: AppButton(
                             onPressed: () {
-                              if (_key.currentState!.validate()) {}
+                              if (_key.currentState!.validate()) {
+                                deleteAccountDialog();
+                              }
                             },
                             backgroundColor: AppColors.red500,
                             child: AppText(

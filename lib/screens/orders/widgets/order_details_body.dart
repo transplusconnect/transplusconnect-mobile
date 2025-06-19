@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/models/address_model.dart';
+import 'package:transplusconnect/core/models/location_model.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/map_service.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -9,22 +14,78 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 import 'package:transplusconnect/screens/orders/widgets/star_rating_widget.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
-class OrderDetailsBody extends StatefulWidget {
-  const OrderDetailsBody({super.key, required this.deliveryState});
-  final DeliveryState deliveryState;
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
+import '../../../core/utils/loading.dart';
+
+class OrderDetailsBody extends ConsumerStatefulWidget {
+  const OrderDetailsBody({super.key, required this.order});
+  final OrderModel order;
 
   @override
-  State<OrderDetailsBody> createState() => _OrderDetailsBodyState();
+  ConsumerState<OrderDetailsBody> createState() => _OrderDetailsBodyState();
 }
 
-class _OrderDetailsBodyState extends State<OrderDetailsBody> {
+class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   bool hasGiveOpinion = false;
+  bool loading = false;
+  late DeliveryState status;
+  late String estimatedDeliveryTime ;
+  late LocationModel orderLocation;
+
+  Future<void> getOrderLocations () async {
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.getOrderLocations(widget.order.id);
+
+    if (f.data!=null){
+      orderLocation = LocationModel.fromJson(f.data["data"][0]);
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+  void getDeliveryTime() async{
+    setState(() {
+      loading = true;
+    });
+    final departure = AddressModel(address: orderLocation.departure, lat: double.parse(orderLocation.departureLatitude), lng: double.parse(orderLocation.departureLongitude));
+    final destination = AddressModel(address: orderLocation.destination, lat: double.parse(orderLocation.destinationLatitude), lng: double.parse(orderLocation.destinationLongitude));
+    final response = await MapService.fetchDistanceAndTime(departure,destination);
+    setState(() {
+      loading = false;
+    });
+
+    if(response!=null){
+      final arrivalTime = widget.order.createdAt.add(Duration(seconds: response["durationInSecond"]));
+      estimatedDeliveryTime = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+    }else{
+      if(!mounted)return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+  void init () async {
+    await getOrderLocations();
+    getDeliveryTime();
+    if(widget.order.isReserved ==1){
+      status = DeliveryState.reservation;
+    }else{
+      status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
+    }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    init();
+  }
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
-    if (widget.deliveryState == DeliveryState.delivered && !hasGiveOpinion) {
+    if (status == DeliveryState.delivered && !hasGiveOpinion) {
       return SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5.w),
@@ -103,13 +164,14 @@ class _OrderDetailsBodyState extends State<OrderDetailsBody> {
         child: Column(
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (!isDriver && !(widget.deliveryState == DeliveryState.accepted ||
-                widget.deliveryState == DeliveryState.pending))
+            if (!isDriver && !(status == DeliveryState.accepted ||
+                status == DeliveryState.pending))
               Column(
                 children: [
                   DeliveryTransporterWidget(),
-                  DeliveryOnComingTimeEstimation(
-                    deliveryState: widget.deliveryState,
+                  loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
+                    deliveryState: status,
+                    time: widget.order.expectedDeliveryTime ?? estimatedDeliveryTime,
                   ),
                 ],
               ),
@@ -121,16 +183,17 @@ class _OrderDetailsBodyState extends State<OrderDetailsBody> {
                 children: [
                   DeliveryIDWidget(),
                   DeliveryContainerShowState(
-                    deliveryState: widget.deliveryState,
+                    deliveryState: status,
                   ),
                 ],
               ),
             ),
             DeliveryWithdrawalDepositPoints(),
-            if (widget.deliveryState == DeliveryState.accepted ||
-                widget.deliveryState == DeliveryState.pending)
-              DeliveryOnComingTimeEstimation(
-                deliveryState: widget.deliveryState,
+            if (status == DeliveryState.accepted ||
+                status == DeliveryState.pending)
+              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
+                deliveryState: status,
+                time: widget.order.expectedDeliveryTime ??estimatedDeliveryTime,
               ),
 
             // Package Details
@@ -274,8 +337,8 @@ class _OrderDetailsBodyState extends State<OrderDetailsBody> {
             ),
 
             // Image
-            if (widget.deliveryState != DeliveryState.pending &&
-                widget.deliveryState != DeliveryState.accepted)
+            if (status != DeliveryState.pending &&
+                status != DeliveryState.accepted)
               Padding(
                 padding: const EdgeInsets.only(top: 25.0),
                 child: Row(
@@ -350,12 +413,12 @@ class _OrderDetailsBodyState extends State<OrderDetailsBody> {
                               _buildHistoryItem(
                                 title: appLocalizations.accepted,
                                 subtitle:
-                                    widget.deliveryState !=
+                                    status !=
                                             DeliveryState.pending
                                         ? 'Denis Chateau'
                                         : null,
                                 date:
-                                    widget.deliveryState !=
+                                    status !=
                                             DeliveryState.pending
                                         ? '19 mars 2025 8:18'
                                         : null,
@@ -363,50 +426,50 @@ class _OrderDetailsBodyState extends State<OrderDetailsBody> {
                               _buildHistoryItem(
                                 title: appLocalizations.recover,
                                 subtitle:
-                                    (widget.deliveryState !=
+                                    (status !=
                                                 DeliveryState.pending &&
-                                            widget.deliveryState !=
+                                            status !=
                                                 DeliveryState.accepted &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inRoad)
+                                            status !=
+                                                DeliveryState.on_delivery)
                                         ? 'Angers, France'
                                         : null,
                                 date:
-                                    (widget.deliveryState !=
+                                    (status !=
                                                 DeliveryState.pending &&
-                                            widget.deliveryState !=
+                                            status !=
                                                 DeliveryState.accepted &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inRoad)
+                                            status !=
+                                                DeliveryState.on_delivery)
                                         ? '19 mars 2025 8:30'
                                         : null,
                               ),
                               _buildHistoryItem(
                                 title: appLocalizations.delivered,
                                 subtitle:
-                                    (widget.deliveryState !=
+                                    (status !=
                                                 DeliveryState.pending &&
-                                            widget.deliveryState !=
+                                            status !=
                                                 DeliveryState.accepted &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inRoad &&
-                                            widget.deliveryState !=
+                                            status !=
+                                                DeliveryState.on_delivery &&
+                                            status !=
                                                 DeliveryState.receive &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inProgress)
+                                            status !=
+                                                DeliveryState.processing)
                                         ? 'Poitiers, France'
                                         : null,
                                 date:
-                                    (widget.deliveryState !=
+                                    (status !=
                                                 DeliveryState.pending &&
-                                            widget.deliveryState !=
+                                            status !=
                                                 DeliveryState.accepted &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inRoad &&
-                                            widget.deliveryState !=
+                                            status !=
+                                                DeliveryState.on_delivery &&
+                                            status !=
                                                 DeliveryState.receive &&
-                                            widget.deliveryState !=
-                                                DeliveryState.inProgress)
+                                            status !=
+                                                DeliveryState.processing)
                                         ? '19 mars 2025 8:50'
                                         : null,
                               ),

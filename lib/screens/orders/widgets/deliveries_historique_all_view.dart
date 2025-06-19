@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
+import '../../../core/models/order_model.dart';
+import '../../../core/utils/loading.dart';
+import '../../../l10n/app_localizations.dart';
+
 class DeliveriesHistoriqueAllView extends StatelessWidget {
-  const DeliveriesHistoriqueAllView({super.key});
+  final List<OrderModel> orders;
+
+  const DeliveriesHistoriqueAllView({super.key, required this.orders});
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +22,7 @@ class DeliveriesHistoriqueAllView extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 20),
-
-            DeliveryWidget(deliveryState: DeliveryState.pending),
-            DeliveryWidget(deliveryState: DeliveryState.inRoad),
-            DeliveryWidget(deliveryState: DeliveryState.accepted),
-            DeliveryWidget(deliveryState: DeliveryState.delivered),
-            DeliveryWidget(deliveryState: DeliveryState.inProgress),
-            DeliveryWidget(deliveryState: DeliveryState.receive),
+            ...orders.map((order)=>DeliveryWidget(order: order)),
             SizedBox(height: 77),
           ],
         ),

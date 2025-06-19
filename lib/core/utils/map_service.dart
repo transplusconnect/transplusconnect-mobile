@@ -146,6 +146,7 @@ class MapService{
           "markers": data["markers"],
           "distance": response["distance"],
           "duration": response["duration"],
+          "durationInSecond": response["durationInSecond"],
         };
       } else {
         Loading.toast(text: "Impossible de tracer la route");
@@ -237,6 +238,7 @@ class MapService{
           final distanceValue = leg['distance']['value']; // En mètres
           final distanceInKm = (distanceValue / 1000).ceil();
           final duration = leg['duration']['text']; // Exemple : "5 heures 32 minutes"
+          final durationInSecond = leg['duration']['value'];
           final encodedPolyline = route['overview_polyline']['points']; // Points encodés
 
           logd("Distance : $distance, valueIn Kilometre:$distanceInKm,  Durée : $duration");
@@ -246,6 +248,7 @@ class MapService{
             'distance': distanceInKm,
             'duration': duration,
             'encodedPolyline': encodedPolyline, // Ajouter les points encodés
+            'durationInSecond': durationInSecond,
           };
         } else {
           return {
