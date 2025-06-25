@@ -74,6 +74,7 @@ class OrderRepository {
             validateStatus: (status)  {return status! <500;}
         ),
       );
+      logd(response.data);
 
       if(response.statusCode == 200 || response.statusCode==201){
         f.data = response.data;

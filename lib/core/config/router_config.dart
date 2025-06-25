@@ -1,5 +1,6 @@
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
@@ -14,6 +15,7 @@ import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_id_screen.
 import 'package:transplusconnect/screens/driver-auth/driver_auth_docs_pro_screen.dart';
 import 'package:transplusconnect/screens/driver-auth/driver_auth_infos_bank_screen.dart';
 import 'package:transplusconnect/screens/driver-auth/driver_auth_state_screen.dart';
+import 'package:transplusconnect/screens/driver-home/driver_home_screen.dart';
 import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
 import 'package:transplusconnect/screens/notifications/notification_details_page.dart';
 import 'package:transplusconnect/screens/notifications/notifications_page.dart';
@@ -172,6 +174,10 @@ final myGoRouter = GoRouter(
           path: AppRoute.driverAuthState,
           builder: (context, state) => DriverAuthStateScreen(),
         ),
+        GoRoute(
+            path: AppRoute.driverHomeScreen,
+          builder: (context,state)=>DriverHomeScreen()
+        )
       ],
     ),
   ],

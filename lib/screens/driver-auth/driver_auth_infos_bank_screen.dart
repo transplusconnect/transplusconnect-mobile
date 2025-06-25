@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_constants.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/loading.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
+import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/driver-auth/widgets/driver_auth_text_field_widget.dart';
+import 'package:transplusconnect/screens/driver-auth/widgets/driver_date_picker_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DriverAuthInfosBankScreen extends ConsumerStatefulWidget {
   const DriverAuthInfosBankScreen({super.key});
@@ -22,11 +29,23 @@ class DriverAuthInfosBankScreen extends ConsumerStatefulWidget {
 class _DriverAuthInfosBankScreenState
     extends ConsumerState<DriverAuthInfosBankScreen> {
   bool isLoading = false;
+  bool acceptStripeTerms = false;
+
   @override
   Widget build(BuildContext context) {
-    String? ribNumber = ref.watch(transporterStateNotifier).ribNumber;
+    String? accountNumber = ref.watch(transporterStateNotifier).accountNumber;
     bool isValideForCreation =
         ref.watch(transporterStateNotifier.notifier).isValideForCreation;
+    DateTime? birthday = ref.watch(transporterStateNotifier).birthday;
+    String? countryCode = ref.watch(transporterStateNotifier).countryCode;
+    String? city = ref.watch(transporterStateNotifier).city;
+    String? postalCode = ref.watch(transporterStateNotifier).postalCode;
+    String? addressLine_1 = ref.watch(transporterStateNotifier).addressLine1;
+    String? addressLine_2 = ref.watch(transporterStateNotifier).addressLine2;
+
+
+
+
     final appLocalizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
@@ -72,36 +91,166 @@ class _DriverAuthInfosBankScreenState
               padding: EdgeInsets.symmetric(horizontal: 5.w),
               child: Column(
                 children: [
-                  // DriverAuthImportFilesWidget(
-                  //   onChargedUrl: (url) {
-                  //     debugPrint("########### URL ----> $url");
-                  //     ref
-                  //         .read(transporterStateNotifier.notifier)
-                  //         .editControleTechnicalUrl(url);
-                  //   },
-                  //   title: appLocalizations.permitBuild,
-                  //   subTitle: appLocalizations.permitBuildMsg,
-                  // ),
+
+                  // IBAN
                   DriverAuthTextFieldWidget(
-                    initValue: ribNumber,
+                    initValue: accountNumber,
                     onChanged: (value) {
                       debugPrint("########### URL ----> $value");
                       ref
                           .read(transporterStateNotifier.notifier)
-                          .editRIBnumber(value);
+                          .editAccountNumber(value);
                       setState(() {});
                     },
                     title: appLocalizations.rib,
                     hintText: appLocalizations.enterRIB,
                     subTitle: appLocalizations.ribMsg,
+                    keyboardType: TextInputType.text,
+                    isBan: true,
                   ),
+
+                  // birthday
+                  DriverDatePickerWidget(
+                    title: 'Date de naissance',
+                    subTitle: 'Ex: 1990-06-10',
+                    initialDate:birthday,
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+
+                      // val = "1990-06-10"
+                      ref.read(transporterStateNotifier.notifier).editBirthday(val);
+                      setState(() {});
+                    },
+                  ),
+
+                  // Country code
+                  DriverAuthTextFieldWidget(
+                    title: 'Code pays',
+                    subTitle: 'Code ISO du pays, ex: FR',
+                    hintText: 'Ex: FR',
+                    initValue: countryCode?.toUpperCase(),
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+
+                      ref.read(transporterStateNotifier.notifier).editCountryCode(val);
+                      setState((){});
+                    },
+                    keyboardType: TextInputType.text,
+                  ),
+
+
+                  // City
+                  DriverAuthTextFieldWidget(
+                    title: 'Ville',
+                    subTitle: 'Ville de résidence',
+                    hintText: 'Ex: Paris',
+                    initValue: city?.toUpperCase(),
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+                      ref.read(transporterStateNotifier.notifier).editCity(val);
+                      setState((){});                    },
+                    keyboardType: TextInputType.text,
+                  ),
+
+                  // Postal Code
+                  DriverAuthTextFieldWidget(
+                    title: 'Code postal',
+                    subTitle: 'Code postal de votre adresse',
+                    hintText: 'Ex: 75001',
+                    initValue: postalCode,
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+
+                      ref.read(transporterStateNotifier.notifier).editPostalCode(val);
+                      setState(() {});
+                    },
+                    keyboardType: TextInputType.numberWithOptions(),
+                  ),
+
+                  // Address Line 1
+                  DriverAuthTextFieldWidget(
+                    title: 'Adresse - Ligne 1',
+                    subTitle: 'Numéro et nom de rue',
+                    hintText: '12 rue de la Paix',
+                    initValue: addressLine_1?.toUpperCase(),
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+
+                      //     addressLine1 = val;
+                      ref.read(transporterStateNotifier.notifier).editAddressLine1(val);
+                      setState(() {});
+                    },
+                    keyboardType: TextInputType.text,
+                  ),
+
+                  // Address Line 2
+                  DriverAuthTextFieldWidget(
+                    title: 'Adresse - Ligne 2',
+                    subTitle: 'Complément d’adresse (Bâtiment, Appartement, etc.)',
+                    hintText: 'Bâtiment A',
+                    initValue: addressLine_2,
+                    onChanged: (val) {
+                      debugPrint("########### URL ----> $val");
+                      //  addressLine2 = val;
+                      ref.read(transporterStateNotifier.notifier).editAddressLine2(val);
+                      setState(() {});
+                    },
+                    keyboardType: TextInputType.text,
+                  ),
+
+                  AppText(
+                    "Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ",size:14.sp, color: AppColors.black50,),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Checkbox(
+                        value: acceptStripeTerms,
+                        onChanged: (value) {
+                          setState(() {
+                            acceptStripeTerms = value ?? false;
+                          });
+                        },
+                      ),
+                      Expanded(
+                        child: Center(
+                          child: GestureDetector(
+                            onTap: () {
+                              // Tu peux rediriger vers le lien Stripe ici, si tu veux
+                            },
+                            child: RichText(
+                              text: TextSpan(
+                                style: TextStyle(fontSize: 14, color: Colors.black),
+                                children: [
+                                  TextSpan(text: "J’ai lu et j’accepte les "),
+                                  TextSpan(
+                                    text: "Conditions d’utilisation de Stripe",
+                                    style: TextStyle(
+                                      color: AppColors.orange700,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                  TextSpan(text: "."),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+
+
 
                   Padding(
                     padding: const EdgeInsets.only(bottom: 50, top: 25),
                     child: AppButton(
                       onPressed:
-                          (isValideForCreation)
+                          (isValideForCreation && acceptStripeTerms)
                               ? () async {
+                        
+                                logd(GetStorage().read(AppConstants.ACCESSTOKEN));
                                 setState(() {
                                   isLoading = true;
                                 });
@@ -113,7 +262,7 @@ class _DriverAuthInfosBankScreenState
                                   isLoading = false;
                                 });
                                 if (context.mounted) {
-                                  if (data != null && data.data != null) {
+                                  if (data != null && data == "success") {
                                     Loading.toast(
                                       text:
                                           AppLocalizations.of(

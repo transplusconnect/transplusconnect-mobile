@@ -55,6 +55,8 @@ class DriverAuthBeginScreen extends StatelessWidget {
                   child: AppButton(
                     onPressed: () {
                       context.go(AppRoute.driverAuthDocsID);
+                      //context.go(AppRoute.driverAuthInfosBank);
+
                     },
                     title: appLocalizations.beginAuth,
                   ),

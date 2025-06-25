@@ -11,19 +11,24 @@ class DriverAuthTextFieldWidget extends StatelessWidget {
     required this.title,
     required this.hintText,
     required this.subTitle,
+    required this.keyboardType,
+    this.isBan = false
   });
   final void Function(String? value) onChanged;
   final String? initValue;
   final String title;
   final String hintText;
   final String subTitle;
+  final  TextInputType keyboardType;
+  final bool isBan;
+
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 25, bottom: 5),
+          padding: const EdgeInsets.only(top: 10, bottom: 5),
           child: Text(
             title,
             style: TextStyle(
@@ -45,8 +50,12 @@ class DriverAuthTextFieldWidget extends StatelessWidget {
           child: FormBuilderTextField(
             name: 'name',
             initialValue: initValue,
-            validator: FormBuilderValidators.email(errorText: 'Message'),
-            keyboardType: TextInputType.numberWithOptions(),
+            validator:isBan ? FormBuilderValidators.match(
+              RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$'),
+              errorText: 'Le numéro de compte doit être un IBAN valide.',
+            ): FormBuilderValidators.email(errorText: 'Message'),
+           // keyboardType: TextInputType.numberWithOptions(),
+            keyboardType: keyboardType,
             textInputAction: TextInputAction.go,
             onChanged: (value) {
               if (value != null && value.isEmpty) {

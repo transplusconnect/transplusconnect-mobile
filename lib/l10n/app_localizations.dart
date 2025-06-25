@@ -1032,19 +1032,19 @@ abstract class AppLocalizations {
   /// No description provided for @rib.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro RIB'**
+  /// **'votre IBAN'**
   String get rib;
 
   /// No description provided for @ribMsg.
   ///
   /// In fr, this message translates to:
-  /// **'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB'**
+  /// **'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre IBAN'**
   String get ribMsg;
 
   /// No description provided for @enterRIB.
   ///
   /// In fr, this message translates to:
-  /// **'Entrer votre numéro RIB'**
+  /// **'Entrer votre IBAN'**
   String get enterRIB;
 
   /// No description provided for @driverAuthSubmitSuccessfully.

@@ -51,15 +51,24 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
       });
     } else {
       if (!mounted) return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+      Loading.toast(text: "Erooooooooooooooorrrrrrrrrr",
           isAlert: true,
           isSuccess: false);
     }
   }
+
+  @override
+  void initState() {
+    super.initState();
+    getUserOrders();
+
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-    getUserOrders();
+
     return DefaultTabController(
       length: 3,
       child: Scaffold(
