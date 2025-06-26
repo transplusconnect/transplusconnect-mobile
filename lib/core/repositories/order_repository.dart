@@ -191,5 +191,71 @@ class OrderRepository {
     return f;
   }
 
+  Future<FetchData> acceptOrder (String id) async {
+    FetchData f = FetchData(data: null, error: null);
+    String? token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
+    try{
+      final url = ApiRoute.baseAPIUrl + ApiRoute.acceptOrder(id);
+
+      Response response =  await ref.read(dio).put(
+        url,
+        options: Options(
+            headers: {
+              "accept":"application/json",
+              "content-type":"application/json",
+              "Authorization": "Bearer $token",
+            },
+            followRedirects: false,
+            validateStatus: (status)  {return status! <500;}
+        ),
+      );
+
+      if(response.statusCode == 200 || response.statusCode==201){
+        f.data = response.data;
+      }else{
+        Map<String,dynamic> res = jsonDecode(response.toString());
+        f.error = res["message"];
+      }
+    } on DioException catch (e){
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
+  Future<FetchData> getPendingOrders () async {
+    FetchData f = FetchData(data: null, error: null);
+    String? token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
+    try{
+      final url = ApiRoute.baseAPIUrl + ApiRoute.getPendingOrders;
+
+      Response response =  await ref.read(dio).get(
+        url,
+        options: Options(
+            headers: {
+              "accept":"application/json",
+              "content-type":"application/json",
+              "Authorization": "Bearer $token",
+            },
+            followRedirects: false,
+            validateStatus: (status)  {return status! <500;}
+        ),
+      );
+
+      if(response.statusCode == 200 || response.statusCode==201){
+        f.data = response.data;
+      }else{
+        Map<String,dynamic> res = jsonDecode(response.toString());
+        f.error = res["message"];
+      }
+    } on DioException catch (e){
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
 }
 

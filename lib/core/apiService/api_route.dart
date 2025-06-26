@@ -20,13 +20,17 @@ class ApiRoute {
 
   // natures routes
   static String natures = 'natures';
-
+  static String getNatureById(String id) => 'natures/$id';
 
   // orders routes
   static String createOrder = 'orders';
   static String getOrders = 'current-user/orders';
   static String getOrderById(String id) => 'orders/$id';
   static String getOrderLocations(String id) => 'orders/$id/locations';
+  static String acceptOrder(String id)=>'orders/$id/assign-transporter';
+  static String getPendingOrders = 'orders/pending';
+
+
   // transporters routes
   static String transporters = 'transporters';
   

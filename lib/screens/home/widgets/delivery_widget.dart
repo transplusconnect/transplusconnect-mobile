@@ -32,8 +32,8 @@ class DeliveryWidget extends ConsumerStatefulWidget {
 
 class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
   bool loading = false;
-  late final LocationModel orderLocation;
-  late final GoogleMapController _mapController;
+  LocationModel? orderLocation;
+
   Set<Marker> _marker ={};
   Set<Polyline> _polylines = {};
   String duration = "";
@@ -65,27 +65,32 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
     setState(() {
       loading= true;
     });
-    final orderStart = AddressModel(address: orderLocation.departure, lat: double.parse(orderLocation.departureLatitude), lng: double.parse(orderLocation.departureLongitude) );
-    final orderDestination = AddressModel(address: orderLocation.destination, lat: double.parse(orderLocation.destinationLatitude), lng: double.parse(orderLocation.destinationLongitude));
-    final road = await MapService.drawRoad(orderStart, orderDestination);
-    setState(() {
-      loading = false;
-    });
-    if(road!=null){
-      _marker = road["markers"];
-      _polylines = {}..add(
-        Polyline(
-          polylineId: PolylineId('route'),
-          points: road["points"],
-          color: AppColors.orange700,
-          width: 3,
-        ),
-      );
-      final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
-      duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
-    }else{
+    if(orderLocation==null){
       if(!mounted)return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }else{
+      final orderStart = AddressModel(address: orderLocation!.departure, lat: double.parse(orderLocation!.departureLatitude), lng: double.parse(orderLocation!.departureLongitude) );
+      final orderDestination = AddressModel(address: orderLocation!.destination, lat: double.parse(orderLocation!.destinationLatitude), lng: double.parse(orderLocation!.destinationLongitude));
+      final road = await MapService.drawRoad(orderStart, orderDestination);
+      setState(() {
+        loading = false;
+      });
+      if(road!=null){
+        _marker = road["markers"];
+        _polylines = {}..add(
+          Polyline(
+            polylineId: PolylineId('route'),
+            points: road["points"],
+            color: AppColors.orange700,
+            width: 3,
+          ),
+        );
+        final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
+        duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+      }else{
+        if(!mounted)return;
+        Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+      }
     }
   }
 
@@ -135,12 +140,14 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
             if (!isDriver &&
                 (status != DeliveryState.accepted &&
                     status != DeliveryState.pending))
-              loading ? Center(child: CircularProgressIndicator()) :SizedBox(
+              loading
+                  ? Center(child: CircularProgressIndicator())
+                  :orderLocation!=null?SizedBox(
                 height: 50.h,
                 width: 50.w,
                 child: GoogleMap(
                   initialCameraPosition: CameraPosition(
-                    target: LatLng( double.parse(orderLocation.departureLatitude),double.parse(orderLocation.departureLongitude)),
+                    target: LatLng( double.parse(orderLocation!.departureLatitude),double.parse(orderLocation!.departureLongitude)),
                     zoom: 12,
                   ),
                   onMapCreated: (controller) {
@@ -151,12 +158,16 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                   polylines: _polylines,
 
                 ),
-              ),
+              ):SizedBox(),
 
             if (status != DeliveryState.delivered)
               loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration),
 
-            loading?Center(child: CircularProgressIndicator(),):DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation.departure, depositPoint: orderLocation.destination,),
+            loading
+                ?Center(child: CircularProgressIndicator(),)
+                :orderLocation!=null
+                  ?DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation!.departure, depositPoint: orderLocation!.destination,)
+                  :SizedBox(),
 
             // Transporter
             if (!isDriver && status != DeliveryState.pending)
