@@ -13,4 +13,12 @@ class NatureController {
 
     return result;
   }
+
+  Future<FetchData> getNature(String id) async {
+    FetchData result = FetchData(data: null, error: "");
+    result = await ref.read(natureRepository).getNature(id);
+
+    return result;
+  }
+
 }

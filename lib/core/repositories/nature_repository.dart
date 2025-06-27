@@ -46,4 +46,39 @@ class NatureRepository {
     }
     return f;
   }
+
+  Future<FetchData> getNature(String id) async {
+    FetchData f = FetchData(data: null, error: null);
+
+    String token = GetStorage().read(AppConstants.ACCESSTOKEN);
+    try {
+      String url = ApiRoute.baseAPIUrl + ApiRoute.getNatureById(id);
+
+      Response response = await ref
+          .read(dio)
+          .get(
+            url,
+            options: Options(
+              headers: {
+                "accept": "application/json",
+                'content-type': 'application/json',
+                'Authorization': 'Bearer $token',
+              },
+              followRedirects: false,
+              validateStatus: (status) {
+                return status! < 500;
+              },
+            ),
+          );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        logd("200 OKKKK");
+        f.data = response.data;
+        logd(f.data);
+      }
+    } on DioException catch (e) {
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+    return f;
+  }
 }

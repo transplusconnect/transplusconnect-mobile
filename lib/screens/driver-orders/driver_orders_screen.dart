@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -25,9 +26,9 @@ class DriverOrdersPage extends ConsumerStatefulWidget {
 }
 
 class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
-  late List<OrderModel> orders;
-  late List<OrderModel> reservedOrders;
-  late List<OrderModel> inProgressOrders;
+  List<OrderModel> orders = [];
+  List<OrderModel> reservedOrders = [];
+  List<OrderModel> inProgressOrders = [];
   bool _loading = false;
 
   void getUserOrders() async {
@@ -39,7 +40,6 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
     setState(() {
       _loading = false;
     });
-
     if (f.data != null) {
       orders = orderModelFromJson(jsonEncode(f.data["data"]));
       orders.map((e)=>{
@@ -61,10 +61,8 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
   void initState() {
     super.initState();
     getUserOrders();
-
   }
-
-
+  
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
