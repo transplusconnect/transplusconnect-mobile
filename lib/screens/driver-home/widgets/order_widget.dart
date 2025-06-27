@@ -1,31 +1,116 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:transplusconnect/core/models/location_model.dart';
+import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
-class OrderWidget extends StatefulWidget {
-  const OrderWidget({super.key, required this.orderState});
-  final OrderState orderState;
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
+import '../../../core/utils/loading.dart';
+
+class OrderWidget extends ConsumerStatefulWidget {
+  const OrderWidget({super.key, required this.order});
+  final OrderModel order;
 
   @override
-  State<OrderWidget> createState() => _OrderWidgetState();
+  ConsumerState<OrderWidget> createState() => _OrderWidgetState();
 }
 
-class _OrderWidgetState extends State<OrderWidget> {
+class _OrderWidgetState extends ConsumerState<OrderWidget> {
+
+  bool loading = false;
+  bool _loading_accept_order = false;
+
   OrderState? myOrderState;
+  LocationModel? orderLocation;
+  Nature? orderNature;
+
+  void getOrderNature () async {
+    setState(() {
+      loading = true;
+    });
+
+    final nature = ref.read(natureController);
+    FetchData f = await nature.getNature(widget.order.id);
+
+    setState(() {
+      loading = false;
+    });
+    if(f.data !=null){
+      orderNature = Nature.fromMap(f.data);
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+  void getOrderLocations () async {
+    setState(() {
+      loading = true;
+    });
+    final order = ref.read(orderControllerProvider);
+
+    FetchData f = await order.getOrderLocations(widget.order.id);
+
+    setState(() {
+      loading = false;
+    });
+    logd('get order locations: $f');
+    if (f.data!=null){
+      orderLocation = LocationModel.fromJson(f.data["data"][0]);
+
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+  void acceptOrder () async {
+    setState(() {
+      _loading_accept_order = true;
+    });
+    final order = ref.read(orderControllerProvider);
+
+    FetchData f = await order.acceptOrder(widget.order.id);
+
+    setState(() {
+      _loading_accept_order = false;
+    });
+    logd('accept order: $f');
+    if (f.data!=null){
+      if (!mounted) return;
+      Loading.toast(text: "Commande acceptée", isSuccess: true);
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
+
   @override
   void initState() {
-    myOrderState = widget.orderState;
     super.initState();
+    getOrderLocations();
+    getOrderNature();
+    if(widget.order.isReserved ==1){
+      myOrderState = OrderState.reservation;
+    }else{
+      myOrderState = OrderState.values.firstWhere((e)=>e.name == widget.order.status);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-    return Container(
+    final user = ref.watch(userStateNotifier);
+    return user!=null?Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 15),
       margin: EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -38,13 +123,17 @@ class _OrderWidgetState extends State<OrderWidget> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              DeliveryIDWidget(),
+              DeliveryIDWidget(id: widget.order.code,),
 
               // order State container
               OrderContainerShowState(orderState: myOrderState!),
             ],
           ),
-          DeliveryWithdrawalDepositPoints(),
+          loading?
+              Center(child: CircularProgressIndicator(),)
+              :orderLocation!=null
+                ?DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation!.departure, depositPoint: orderLocation!.destination,)
+                :SizedBox(),
 
           //
           Padding(
@@ -58,20 +147,22 @@ class _OrderWidgetState extends State<OrderWidget> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 10,
                       children: [
-                        orderDetail(
-                          title: 'Fauteuil',
+                        loading?Center(child: CircularProgressIndicator(),):
+                        orderNature!=null? orderDetail(
+                          title: orderNature!.name!,
                           image: Assets.svgs.orderNature,
-                        ),
-                        orderDetail(title: '10 kg', image: Assets.svgs.weigth),
-                        orderDetail(
-                          title: '2 étages',
+                        ):SizedBox(),
+                        orderDetail(title: '${widget.order.weight}${widget.order.weightUnit}', image: Assets.svgs.weigth),
+                        if(widget.order.floorNumber!=null)
+                          orderDetail(
+                          title: '${widget.order.floorNumber!}',
                           image: Assets.svgs.etage,
-                        ),
+                         ),
                       ],
                     ),
                   ),
                 ),
-                if (widget.orderState == OrderState.reserve)
+                if (myOrderState == OrderState.reservation)
                   Center(
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
@@ -80,10 +171,10 @@ class _OrderWidgetState extends State<OrderWidget> {
                         spacing: 10,
                         children: [
                           orderDetail(
-                            title: '20/05/2025',
+                            title: widget.order.expectedDeliveryDate,
                             image: Assets.svgs.calendar,
                           ),
-                          orderDetail(title: '02:00', image: Assets.svgs.time),
+                          orderDetail(title: widget.order.expectedDeliveryTime, image: Assets.svgs.time),
                         ],
                       ),
                     ),
@@ -93,7 +184,7 @@ class _OrderWidgetState extends State<OrderWidget> {
           ),
 
           //
-          Padding(
+          widget.order.description != null?Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,43 +195,47 @@ class _OrderWidgetState extends State<OrderWidget> {
                   color: AppColors.black300,
                 ),
                 AppText(
-                  'Lorem ipsum bla bla bla lorem ipsum',
+                  widget.order.description!,
                   size: 14,
                   weight: FontWeight.w600,
                 ),
               ],
             ),
-          ),
+          ):SizedBox(),
 
-          AppButton(
+          myOrderState == OrderState.pending?AppButton(
+            loading: _loading_accept_order,
             onPressed: () {
-              if (myOrderState != OrderState.inAttent) {
-                myOrderState = OrderState.inAttent;
-                setState(() {});
+              if(user.verified){
+                acceptOrder();
               }
             },
             backgroundColor:
-                myOrderState == OrderState.inAttent
-                    ? AppColors.orange100
-                    : null,
+              user.verified
+                    ? AppColors.orange700
+                    : AppColors.orange100,
             title: appLocalizations.accepte,
-          ),
+          ):SizedBox(),
         ],
       ),
-    );
+    ):Center(child: CircularProgressIndicator(),);
   }
 }
 
-enum OrderState { immediately, reserve, inAttent }
+enum OrderState {
+  pending, // En attente
+  reservation, // Réservation
+  immediately,
+}
 
 // order state to color
 Color orderStateToColor(OrderState orderState) {
   switch (orderState) {
     case OrderState.immediately:
       return AppColors.red500;
-    case OrderState.inAttent:
+    case OrderState.pending:
       return AppColors.red500;
-    case OrderState.reserve:
+    case OrderState.reservation:
       return AppColors.orange600;
   }
 }
@@ -150,9 +245,9 @@ String orderStateToString(BuildContext context, OrderState orderState) {
   switch (orderState) {
     case OrderState.immediately:
       return AppLocalizations.of(context)!.immediate;
-    case OrderState.inAttent:
+    case OrderState.pending:
       return AppLocalizations.of(context)!.inAttent;
-    case OrderState.reserve:
+    case OrderState.reservation:
       return AppLocalizations.of(context)!.reservation;
   }
 }

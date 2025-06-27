@@ -54,9 +54,7 @@ class DriverAuthBeginScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 20),
                   child: AppButton(
                     onPressed: () {
-                      context.go(AppRoute.driverAuthDocsID);
-                      //context.go(AppRoute.driverAuthInfosBank);
-
+                      context.go(AppRoute.startUpView);
                     },
                     title: appLocalizations.beginAuth,
                   ),

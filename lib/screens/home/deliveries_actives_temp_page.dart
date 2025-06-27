@@ -47,7 +47,6 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
 
   @override
   void initState() {
-    // TODO: implement initState
     getUserOrders();
     super.initState();
   }
