@@ -36,7 +36,7 @@ class TransporterRepository {
               },
               followRedirects: false,
               validateStatus: (status) {
-                return status! < 500;
+                return true;
               },
             ),
           );

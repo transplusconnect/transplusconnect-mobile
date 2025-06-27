@@ -24,6 +24,8 @@ class AppRoute {
   static String driverAuthDocsPro = '/driver-auth-docs-pro';
   static String driverAuthInfosBank = '/driver-auth-infos-bank';
   static String driverAuthState = '/driver-auth-state';
+  static String driverHomeScreen = '/driver-home-screen';
+
 
   // Notifications
   static String notifications = '/notifications';

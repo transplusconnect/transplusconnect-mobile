@@ -100,11 +100,16 @@ class _DriverAuthDocsProScreenState
                     title: appLocalizations.nbSIRET,
                     hintText: appLocalizations.enterNbSIRET,
                     subTitle: appLocalizations.nbSIRETMsg,
+                    keyboardType: TextInputType.numberWithOptions(),
                   ),
 
 
                   DriverAuthDropdownWidget(
-                      onChanged: (value){},
+                      onChanged: (value){
+                        debugPrint("########### Order Volume ----> $value");
+
+                        ref.read(transporterStateNotifier.notifier).editOrderVolume(convertirVolume(value));
+                      },
                       initValue: volumePlag,
                       title: "Volume maximal du véhicule",
                       hintText: "Sélectionnez le volume",
@@ -130,4 +135,18 @@ class _DriverAuthDocsProScreenState
       ),
     );
   }
+
+
+  String? convertirVolume(String? input) {
+    final mapping = {
+      "1 à 3 m³": "1-3",
+      "3 à 5m³": "3-5",
+      "5 à 7m³": "5-7",
+      "7 à 10m³": "7-10",
+      "10 à 20m³": "10-20",
+      "Plus de 20m³": "20",
+    };
+    return mapping[input];
+  }
+
 }

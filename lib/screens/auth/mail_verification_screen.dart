@@ -84,7 +84,12 @@ class _MailVerificationScreenState
         );
 
         if (isDriver) {
-          context.go(AppRoute.driverAuthBegin, extra: f.data);
+          if(userModel.isDocumentsSent == 1){
+            context.go(AppRoute.driverHomeScreen);
+          }else{
+            context.go(AppRoute.driverAuthBegin, extra: f.data);
+
+          }
         } else {
           context.go(AppRoute.startUpView);
         }

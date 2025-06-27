@@ -41,6 +41,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         logd(":::::::TOKEN:::::: $token");
 
         String? accessToken = GetStorage().read(AppConstants.ACCESSTOKEN);
+
+        logd("access token :$accessToken");
         if (accessToken != null) {
           final user_controller = ref.read(userController);
 
@@ -55,7 +57,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               });
             }
             if (!mounted) return;
-            context.go(AppRoute.startUpView);
+            if(user.role == "Driver" && user.isDocumentsSent == 0){
+              context.go(AppRoute.driverAuthBegin);
+            } else{
+              context.go(AppRoute.startUpView);
+            }
           } else if (f.error == "Unauthenticated") {
             if (!mounted) return;
             context.go(AppRoute.login);

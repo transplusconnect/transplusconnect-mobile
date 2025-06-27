@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
@@ -12,26 +14,37 @@ class TransporterNotifier extends StateNotifier<Transporter> {
   bool isValideForCreation = false;
   bool isLoading = false;
 
-  Future<FetchData?> create() async {
+  Future<String?> create() async {
+
+    String? result ;
     if (!state.isValideToCreate()) {
       return null;
     }
     isLoading = true;
+    logd(state);
     final transporter = ref.read(transporterController);
     final map = state.toCreate();
+    logd("keys ${map.keys}");
     logd('#### DATA: ----> $map');
+    logd(const JsonEncoder.withIndent('  ').convert(map));
     FetchData f = await transporter.create(map);
     if (f.data != null) {
-      Transporter data = Transporter.fromMap(f.data['data'][0]);
-      state = data;
+
+      logd("data ======> ${f.data}");
+
+      result == "success";
+     // Transporter data = Transporter.fromMap(f.data['data'][0]);
+      //state = data;
+    }else{
+      result = 'error';
     }
     isLoading = false;
-    return f;
+    return result;
   }
 
   // add or edit RIB number
-  editRIBnumber(String? rib) {
-    state.ribNumber = rib;
+  editAccountNumber(String? iban) {
+    state.accountNumber = iban;
     isValideForCreation = state.isValideToCreate();
     logd('### Is Valide :----> $isValideForCreation');
   }
@@ -57,6 +70,8 @@ class TransporterNotifier extends StateNotifier<Transporter> {
   // add or edit Identity Card Url
   editIdentityCardUrl(String url) {
     state.identityCardUrl = url;
+    isValideForCreation = state.isValideToCreate();
+
   }
 
   // add or edit licence File Url
@@ -76,4 +91,46 @@ class TransporterNotifier extends StateNotifier<Transporter> {
     state.siretNumber = siret;
     isValideForCreation = state.isValideToCreate();
   }
+
+  // editOrderVolume
+  editOrderVolume(String? volume){
+    state.orderVolume = volume;
+    isValideForCreation = state.isValideToCreate();
+  }
+
+  void editBirthday(DateTime? birthday) {
+    state = state.copyWith(birthday: birthday);
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
+  void editCity(String? city) {
+    state = state.copyWith(city: city);
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
+  void editPostalCode(String? postalCode) {
+    state = state.copyWith(postalCode: postalCode);
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
+  void editAddressLine1(String? addressLine1) {
+    state = state.copyWith(addressLine1: addressLine1);
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
+  void editAddressLine2(String? addressLine2) {
+    state = state.copyWith(addressLine2: addressLine2);
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
+  void editCountryCode(String? countryCode) {
+    state = state.copyWith(countryCode: countryCode);
+    isValideForCreation = state.isValideToCreate();
+  }
+
 }

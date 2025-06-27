@@ -483,13 +483,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noAccountFound => 'Aucun compte n\'est associé à ce mail';
 
   @override
-  String get rib => 'Numéro RIB';
+  String get rib => 'votre IBAN';
 
   @override
-  String get ribMsg => 'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre numéro RIB';
+  String get ribMsg => 'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre IBAN';
 
   @override
-  String get enterRIB => 'Entrer votre numéro RIB';
+  String get enterRIB => 'Entrer votre IBAN';
 
   @override
   String get driverAuthSubmitSuccessfully => 'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
