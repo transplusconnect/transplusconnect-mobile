@@ -199,7 +199,8 @@ class _DriverAuthInfosBankScreenState
                   ),
 
                   AppText(
-                    "Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ",size:14.sp, color: AppColors.black50,),
+                    "Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ",size:16.sp, color: AppColors.black500,),
+                  SizedBox(height: 10,),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -216,7 +217,7 @@ class _DriverAuthInfosBankScreenState
                         child: Center(
                           child: GestureDetector(
                             onTap: () {
-                              // Tu peux rediriger vers le lien Stripe ici, si tu veux
+                              launchUrl(Uri.parse("https://docs.stripe.com/connect/updating-service-agreements#referencing-stripe%E2%80%99s-service-agreement"));
                             },
                             child: RichText(
                               text: TextSpan(
@@ -261,6 +262,8 @@ class _DriverAuthInfosBankScreenState
                                 setState(() {
                                   isLoading = false;
                                 });
+
+                                logd("data du retour .... $data");
                                 if (context.mounted) {
                                   if (data != null && data == "success") {
                                     Loading.toast(

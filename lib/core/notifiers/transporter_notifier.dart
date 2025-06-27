@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/transporter_model.dart';
+import 'package:transplusconnect/core/models/used_transporter_model.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 
 class TransporterNotifier extends StateNotifier<Transporter> {
@@ -32,9 +33,8 @@ class TransporterNotifier extends StateNotifier<Transporter> {
 
       logd("data ======> ${f.data}");
 
-      result == "success";
-     // Transporter data = Transporter.fromMap(f.data['data'][0]);
-      //state = data;
+      result = "success";
+      state = Transporter();
     }else{
       result = 'error';
     }
