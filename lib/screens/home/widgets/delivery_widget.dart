@@ -346,22 +346,25 @@ class DeliveryWithdrawalDepositPoints extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(
-                AppLocalizations.of(context)!.withdrawalPoint,
-                weight: FontWeight.w400,
-                size: 11,
-              ),
-              AppText(withdrawalPoint, weight: FontWeight.w600, size: 14),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  AppLocalizations.of(context)!.withdrawalPoint,
+                  weight: FontWeight.w400,
+                  size: 11,
+                ),
+                AppText(withdrawalPoint, weight: FontWeight.w600, size: 14),
+              ],
+            ),
           ),
 
           Container(
             height: 36,
             width: 36,
             padding: EdgeInsets.all(9),
+            margin: EdgeInsets.symmetric(horizontal: 2.w),
             decoration: BoxDecoration(
               border: Border.all(color: AppColors.black100),
               borderRadius: BorderRadius.circular(18),
@@ -369,16 +372,18 @@ class DeliveryWithdrawalDepositPoints extends StatelessWidget {
             child: Assets.svgs.arrowRight.svg(),
           ),
 
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(
-                AppLocalizations.of(context)!.depositPoint,
-                weight: FontWeight.w400,
-                size: 11,
-              ),
-              AppText(depositPoint, weight: FontWeight.w600, size: 14),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  AppLocalizations.of(context)!.depositPoint,
+                  weight: FontWeight.w400,
+                  size: 11,
+                ),
+                AppText(depositPoint, weight: FontWeight.w600, size: 14),
+              ],
+            ),
           ),
         ],
       ),
