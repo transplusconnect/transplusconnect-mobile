@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
@@ -12,13 +13,20 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 import 'package:transplusconnect/screens/orders/widgets/order_details_body.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
+import '../../core/apiService/parser_result.dart';
+import '../../core/config/providers.dart';
+import '../../core/utils/app_func.dart';
+import '../../core/utils/loading.dart';
+
 class OrderDetailsPage extends StatelessWidget {
   const OrderDetailsPage({super.key, required this.order});
 
+
   final OrderModel order;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context,) {
     final appLocalizations = AppLocalizations.of(context)!;
+
     final DeliveryState status;
     if(order.isReserved ==1){
       status = DeliveryState.reservation;
@@ -123,16 +131,51 @@ class OrderDetailsPage extends StatelessWidget {
                   status == DeliveryState.receive))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.w),
-              child: SlideButton(
-                onSlideEnd: () {
-                  context.go(AppRoute.startUpView);
-                },
-                title: slideTitle(context, state: status),
+              child: Consumer(
+                  builder: (context, ref, child) {
+
+                    final userTransporter = ref.watch(userTransPorterStaterNotifier);
+
+                    return userTransporter!.isAccountValidated ==1?SlideButton(
+                      onSlideEnd: () {
+                        if(status == DeliveryState.pending) {
+
+
+                          acceptOrder(ref, order.id, context.mounted, context, appLocalizations);
+                        } else if (status == DeliveryState.accepted) {
+                          //  context.go(AppRoute.getOrder, extra: order);
+                        } else if (status == DeliveryState.on_delivery) {
+                          //   context.go(AppRoute.receiveOrder, extra: order);
+                        } else if (status == DeliveryState.receive) {
+                          //   context.go(AppRoute.deliverOrder, extra: order);
+                        }
+                        context.go(AppRoute.startUpView);
+                      },
+                      title: slideTitle(context, state: status),
+                    ):SizedBox();
+                  }
               ),
             ),
         ],
       ),
     );
+
+
+  }
+
+  void acceptOrder (WidgetRef ref, String orderId, bool mounted, BuildContext context, AppLocalizations appLocalization) async {
+
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.acceptOrder(orderId);
+
+    logd('accept order: $f');
+    if (f.data!=null){
+      if (!mounted) return;
+      Loading.toast(text: "Commande acceptée", isSuccess: true);
+    }else{
+      if (!mounted) return;
+      Loading.toast(text: appLocalization.errorOccurred, isAlert: true , isSuccess: false);
+    }
   }
 
   String slideTitle(BuildContext context, {required DeliveryState state}) {

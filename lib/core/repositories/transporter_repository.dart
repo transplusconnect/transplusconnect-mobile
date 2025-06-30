@@ -57,5 +57,47 @@ class TransporterRepository {
     return f;
   }
 
+  Future<FetchData> getUserTransporter() async {
+    FetchData f = FetchData(data: null, error: null);
+
+    try {
+      final url = ApiRoute.baseAPIUrl + ApiRoute.userTransporterInfo;
+
+      String? token = StorageManager.retrieveStringValue(
+        AppConstants.ACCESSTOKEN,
+      );
+      Response response = await ref
+          .read(dio)
+          .get(
+             url,
+        options: Options(
+          headers: {
+            "accept": "application/json",
+            "content-type": "application/json",
+            'Authorization': 'Bearer $token',
+          },
+          followRedirects: false,
+          validateStatus: (status) {
+            return true;
+          },
+        ),
+      );
+
+      logd("Data : ${response.data}");
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        f.data = response.data;
+      } else {
+        Map<String, dynamic> res = jsonDecode(response.toString());
+        f.error = res["error"];
+      }
+    } on DioException catch (e) {
+      logd(e.message);
+      f.error = "Une erreur s'est produite";
+    }
+
+    return f;
+  }
+
 
 }

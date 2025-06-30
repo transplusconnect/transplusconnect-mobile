@@ -18,8 +18,10 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
 import '../../core/config/providers.dart';
+import '../../core/models/user_model.dart';
 import '../../core/utils/app_constants.dart';
 import '../../core/utils/storage_manager.dart';
+import '../role-choosing/choose_role.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -92,7 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final user = ref.read(userController);
     FetchData f = await user.signInWithGoogle();
     if (f.data != null) {
-      String? idToken = f.data.user!.getIdToken();
+      String? idToken = await f.data.user!.getIdToken();
       if (context.mounted && idToken != null) {
         Loading.show();
         FetchData fSocialLogin = await ref
@@ -100,21 +102,36 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             .socialLogin(idToken);
         Loading.dismiss();
         if (fSocialLogin.data != null) {
+          UserModel userModel = UserModel.fromJson(fSocialLogin.data['user']);
           StorageManager.saveStringValue(
             AppConstants.ACCESSTOKEN,
-            f.data["access_token"],
+            fSocialLogin.data['token'],
           );
-          StorageManager.saveStringValue(
-            AppConstants.USERID,
-            f.data["user"]["id"],
-          );
-          if (!mounted) return;
 
+          StorageManager.saveStringValue(AppConstants.USERID, userModel.id);
+          await ref.read(userStateNotifier.notifier).initState(userModel);
+          if (userModel.role == 'Driver') {
+            setState(() {
+              isDriver = true;
+            });
+          }
+
+          if (!mounted) return;
           Loading.toast(
-            text: AppLocalizations.of(context)!.authSuccess,
+            text: AppLocalizations.of(context)!.loggedIn,
             isSuccess: true,
           );
-          context.go('/');
+
+          if (isDriver) {
+            if(userModel.isDocumentsSent == 1){
+              context.go(AppRoute.driverHomeScreen);
+            }else{
+              context.go(AppRoute.driverAuthBegin, extra: f.data);
+
+            }
+          } else {
+            context.go(AppRoute.startUpView);
+          }
         } else {
           if (!mounted) return;
 

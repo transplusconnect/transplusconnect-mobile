@@ -89,7 +89,9 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
         duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
       }else{
         if(!mounted)return;
-        Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+
+        Loading.toast(text: "Jeu pi");
+       // Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
       }
     }
   }

@@ -70,14 +70,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     FetchData f = await user.signInWithGoogle();
 
     if(f.data !=null){
-      String? idToken = f.data.user!.getIdToken();
+      String? idToken = await f.data.user!.getIdToken();
       if(context.mounted && idToken != null){
         Loading.show();
         FetchData fSocialRegister =  await ref.read(userController).socialRegister(idToken);
         Loading.dismiss();
         if(fSocialRegister.data!=null){
-          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, f.data["access_token"]);
-          StorageManager.saveStringValue(AppConstants.USERID, f.data["user"]["id"]);
+          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, fSocialRegister.data["access_token"]);
+          StorageManager.saveStringValue(AppConstants.USERID, fSocialRegister.data["user"]["id"]);
           Loading.toast(text:AppLocalizations.of(context)!.authSuccess, isSuccess: true);
           context.go(AppRoute.startUpView);
         }else{

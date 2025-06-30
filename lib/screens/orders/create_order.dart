@@ -98,7 +98,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     });
   }
 
-  List<XFile> _photos = [];
+  final List<XFile> _photos = [];
 
   bool loading = false;
 
@@ -1490,7 +1490,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       AppButton(
                                         onPressed: () {
 
-                                          if(createOrder!.natureId.isEmpty) {
+                                          if(createOrder.natureId.isEmpty) {
                                             Loading.toast(text: "Veuillez sélectionner la nature du colis");
                                             return;
                                           }
@@ -2714,6 +2714,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           SizedBox(height: 1.h,),
                           TextField(
                             controller: controller,
+                            autofocus: true,
                             decoration: InputDecoration(
                                 hintText: 'Rechercher le lieu',
                                 prefixIcon: Icon(Icons.search),

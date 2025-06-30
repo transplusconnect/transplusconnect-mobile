@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,8 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
   List<OrderModel> orders = [];
   bool _loading = false;
 
+  Timer? _timer;
+
   void getUserOrders() async{
     setState(() {
       _loading = true;
@@ -47,7 +50,11 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
 
   @override
   void initState() {
+
     getUserOrders();
+    _timer = Timer.periodic(Duration(minutes: 1), (timer) {
+      getUserOrders();
+    });
     super.initState();
   }
 

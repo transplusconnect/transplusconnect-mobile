@@ -1202,6 +1202,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Mise à jour de vos informations éffectuée avec succès'**
   String get userInfosChangeSuccessfull;
+
+  /// No description provided for @accountNotValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte n\'est pas encore validé'**
+  String get accountNotValidated;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

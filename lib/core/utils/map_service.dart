@@ -45,15 +45,15 @@ class MapService{
 
     if (permission == LocationPermission.deniedForever) {
       // Permissions are denied forever, handle appropriately.
-      Loading.show("Les autorisations de localisation sont définitivement refusées, nous ne pouvons pas demander d'autorisations.");
+      Loading.toast(text:"Les autorisations de localisation sont définitivement refusées, nous ne pouvons pas demander d'autorisations.");
     }
 
     // When we reach here, permissions are granted and we can
     // continue accessing the position of the device.
-    Loading.show("Localisation en cours...");
+   // Loading.show("Localisation en cours...");
     LocationSettings locationSettings = LocationSettings(distanceFilter: 0, accuracy: LocationAccuracy.high);
     Position? p =  await Geolocator.getCurrentPosition(locationSettings: locationSettings);
-    Loading.dismiss();
+    //Loading.dismiss();
     return p;
   }
 

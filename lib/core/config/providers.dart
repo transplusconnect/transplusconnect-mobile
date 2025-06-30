@@ -7,9 +7,11 @@ import 'package:transplusconnect/core/controllers/user_controller.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
 import 'package:transplusconnect/core/models/transporter_model.dart';
+import 'package:transplusconnect/core/models/used_transporter_model.dart';
 import 'package:transplusconnect/core/notifiers/create_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/nature_notifier.dart';
 import 'package:transplusconnect/core/notifiers/transporter_notifier.dart';
+import 'package:transplusconnect/core/notifiers/used_transporter_model.dart';
 import 'package:transplusconnect/core/repositories/nature_repository.dart';
 import 'package:transplusconnect/core/repositories/payment_repository.dart';
 import 'package:transplusconnect/core/repositories/transporter_repository.dart';
@@ -59,3 +61,8 @@ final createOrderNotifier =
     StateNotifierProvider<CreateOrderNotifier, CreateOrderModel>(
       (ref) => CreateOrderNotifier(ref),
     );
+
+final userTransPorterStaterNotifier =
+StateNotifierProvider<UserTransporterNotifier, UserTransporterModel?>(
+        (ref) => UserTransporterNotifier(ref),
+);

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:transplusconnect/core/models/location_model.dart';
-import 'package:transplusconnect/core/models/nature_model.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
@@ -29,48 +27,9 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
   bool _loading_accept_order = false;
 
   OrderState? myOrderState;
-  LocationModel? orderLocation;
-  Nature? orderNature;
 
-  void getOrderNature () async {
-    setState(() {
-      loading = true;
-    });
 
-    final nature = ref.read(natureController);
-    FetchData f = await nature.getNature(widget.order.id);
 
-    setState(() {
-      loading = false;
-    });
-    if(f.data !=null){
-      orderNature = Nature.fromMap(f.data);
-    }else{
-      if (!mounted) return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }
-  }
-
-  void getOrderLocations () async {
-    setState(() {
-      loading = true;
-    });
-    final order = ref.read(orderControllerProvider);
-
-    FetchData f = await order.getOrderLocations(widget.order.id);
-
-    setState(() {
-      loading = false;
-    });
-    logd('get order locations: $f');
-    if (f.data!=null){
-      orderLocation = LocationModel.fromJson(f.data["data"][0]);
-
-    }else{
-      if (!mounted) return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }
-  }
 
   void acceptOrder () async {
     setState(() {
@@ -97,8 +56,6 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
   @override
   void initState() {
     super.initState();
-    getOrderLocations();
-    getOrderNature();
     if(widget.order.isReserved ==1){
       myOrderState = OrderState.reservation;
     }else{
@@ -109,8 +66,10 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-    final user = ref.watch(userStateNotifier);
-    return user!=null?Container(
+    final userTransporter = ref.watch(userTransPorterStaterNotifier);
+
+
+    return userTransporter != null?Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 15),
       margin: EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -131,9 +90,8 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
           ),
           loading?
               Center(child: CircularProgressIndicator(),)
-              :orderLocation!=null
-                ?DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation!.departure, depositPoint: orderLocation!.destination,)
-                :SizedBox(),
+              :DeliveryWithdrawalDepositPoints(withdrawalPoint: widget.order.locations[0].departure, depositPoint: widget.order.locations[0].destination,),
+
 
           //
           Padding(
@@ -143,15 +101,15 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
                 Center(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Wrap(
                       spacing: 10,
+                      runSpacing: 10,
                       children: [
                         loading?Center(child: CircularProgressIndicator(),):
-                        orderNature!=null? orderDetail(
-                          title: orderNature!.name!,
+                        orderDetail(
+                          title: widget.order.nature.name,
                           image: Assets.svgs.orderNature,
-                        ):SizedBox(),
+                        ),
                         orderDetail(title: '${widget.order.weight}${widget.order.weightUnit}', image: Assets.svgs.weigth),
                         if(widget.order.floorNumber!=null)
                           orderDetail(
@@ -206,12 +164,14 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
           myOrderState == OrderState.pending?AppButton(
             loading: _loading_accept_order,
             onPressed: () {
-              if(user.verified){
+              if(userTransporter.isAccountValidated != null && userTransporter.isAccountValidated == 1){
                 acceptOrder();
+              }else{
+                Loading.toast(text: appLocalizations.accountNotValidated, isAlert: true, isSuccess: false);
               }
             },
             backgroundColor:
-              user.verified
+              userTransporter.isAccountValidated != null && userTransporter.isAccountValidated==1
                     ? AppColors.orange700
                     : AppColors.orange100,
             title: appLocalizations.accepte,

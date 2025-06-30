@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
-import 'package:transplusconnect/core/models/location_model.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/utils/map_service.dart';
@@ -14,8 +13,7 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 import 'package:transplusconnect/screens/orders/widgets/star_rating_widget.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
-import '../../../core/apiService/parser_result.dart';
-import '../../../core/config/providers.dart';
+import '../../../core/utils/date.dart';
 import '../../../core/utils/loading.dart';
 
 class OrderDetailsBody extends ConsumerStatefulWidget {
@@ -29,44 +27,33 @@ class OrderDetailsBody extends ConsumerStatefulWidget {
 class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   bool hasGiveOpinion = false;
   bool loading = false;
-  late DeliveryState status;
+   DeliveryState? status;
   late String estimatedDeliveryTime ;
-  late LocationModel orderLocation;
 
-  Future<void> getOrderLocations () async {
-    final order = ref.read(orderControllerProvider);
-    FetchData f = await order.getOrderLocations(widget.order.id);
-
-    if (f.data!=null){
-      orderLocation = LocationModel.fromJson(f.data["data"][0]);
-    }else{
-      if (!mounted) return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }
-  }
 
   void getDeliveryTime() async{
     setState(() {
       loading = true;
     });
-    final departure = AddressModel(address: orderLocation.departure, lat: double.parse(orderLocation.departureLatitude), lng: double.parse(orderLocation.departureLongitude));
-    final destination = AddressModel(address: orderLocation.destination, lat: double.parse(orderLocation.destinationLatitude), lng: double.parse(orderLocation.destinationLongitude));
-    final response = await MapService.fetchDistanceAndTime(departure,destination);
+      final departure = AddressModel(address: widget.order.locations[0].departure, lat: double.parse(widget.order.locations[0].departureLatitude), lng: double.parse(widget.order.locations[0].departureLongitude));
+      final destination = AddressModel(address: widget.order.locations[0].destination, lat: double.parse(widget.order.locations[0].destinationLatitude), lng: double.parse(widget.order.locations[0].destinationLongitude));
+      final response = await MapService.fetchDistanceAndTime(departure,destination);
+      if(response!=null){
+        final arrivalTime = widget.order.createdAt.add(Duration(seconds: response["durationInSecond"]));
+        estimatedDeliveryTime = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+      }else{
+        if(!mounted)return;
+        Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+      }
+
     setState(() {
       loading = false;
     });
 
-    if(response!=null){
-      final arrivalTime = widget.order.createdAt.add(Duration(seconds: response["durationInSecond"]));
-      estimatedDeliveryTime = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
-    }else{
-      if(!mounted)return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }
+
   }
 
   void init () async {
-    await getOrderLocations();
     getDeliveryTime();
     if(widget.order.isReserved ==1){
       status = DeliveryState.reservation;
@@ -159,7 +146,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
     }
 
     return SingleChildScrollView(
-      child: Padding(
+      child: status!=null? Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.w),
         child: Column(
           // crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,8 +156,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
               Column(
                 children: [
                   DeliveryTransporterWidget(),
-                  loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
-                    deliveryState: status,
+                  loading || status!= null?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
+                    deliveryState: status!,
                     time: widget.order.expectedDeliveryTime ?? estimatedDeliveryTime,
                   ),
                 ],
@@ -183,16 +170,17 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                 children: [
                   DeliveryIDWidget(),
                   DeliveryContainerShowState(
-                    deliveryState: status,
+                    deliveryState: status!,
                   ),
                 ],
               ),
             ),
-            DeliveryWithdrawalDepositPoints(),
+            DeliveryWithdrawalDepositPoints(withdrawalPoint: widget.order.locations[0].departure, depositPoint: widget.order.locations[0].destination,),
+
             if (status == DeliveryState.accepted ||
                 status == DeliveryState.pending)
               loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
-                deliveryState: status,
+                deliveryState: status!,
                 time: widget.order.expectedDeliveryTime ??estimatedDeliveryTime,
               ),
 
@@ -223,7 +211,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         ),
                         Expanded(
                           child: AppText(
-                            'Fauteil',
+                            widget.order.nature.name,
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -248,7 +236,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         ),
                         Expanded(
                           child: AppText(
-                            '45 kg',
+                            widget.order.weight,
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -273,7 +261,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         ),
                         Expanded(
                           child: AppText(
-                            appLocalizations.yes,
+                            widget.order.helpLoading ==1? appLocalizations.yes:appLocalizations.no,
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -298,7 +286,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         ),
                         Expanded(
                           child: AppText(
-                            '1',
+                            widget.order.floorNumber!=null? widget.order.floorNumber.toString():'0',
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -322,12 +310,12 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                           ),
                         ),
                         Expanded(
-                          child: AppText(
-                            'Lorem ipsum bla bla bla lorem ipsum',
+                          child: widget.order.description!=null? AppText(
+                            widget.order.description!,
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
-                          ),
+                          ):SizedBox(),
                         ),
                       ],
                     ),
@@ -337,8 +325,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
             ),
 
             // Image
-            if (status != DeliveryState.pending &&
-                status != DeliveryState.accepted)
+            /*if (status != DeliveryState.pending &&
+                status != DeliveryState.accepted)*/
               Padding(
                 padding: const EdgeInsets.only(top: 25.0),
                 child: Row(
@@ -350,22 +338,24 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           fit: BoxFit.cover,
-                          image: Assets.images.imgOrder1.provider(),
+                          image: NetworkImage(
+                            widget.order.photo1Url,),
                         ),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                    Container(
+                    widget.order.photo2Url!=null?Container(
                       height: 68,
                       width: 68,
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           fit: BoxFit.cover,
-                          image: Assets.images.imgOrder2.provider(),
+                          image: NetworkImage(
+                            widget.order.photo2Url,),
                         ),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                    ),
+                    ):SizedBox(),
                   ],
                 ),
               ),
@@ -408,7 +398,9 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                             children: [
                               _buildHistoryItem(
                                 title: appLocalizations.created,
-                                date: '19 mars 2025 8:15',
+                                date: formatDateTime(
+                                  widget.order.createdAt,
+                                ),
                               ),
                               _buildHistoryItem(
                                 title: appLocalizations.accepted,
@@ -504,6 +496,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
             ),
           ],
         ),
+      ):Center(
+        child: CircularProgressIndicator(),
       ),
     );
   }

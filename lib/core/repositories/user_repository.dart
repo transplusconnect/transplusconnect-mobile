@@ -436,6 +436,7 @@ class UserRepository {
           .read(dio)
           .post(
             url,
+            data: data,
             options: Options(
               headers: {
                 "accept": "application/json",
@@ -443,11 +444,12 @@ class UserRepository {
               },
               followRedirects: false,
               validateStatus: (status) {
-                return status! < 500;
+                return true;
               },
             ),
           );
 
+      logd(response.data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         f.data = response.data;
       } else {
@@ -469,8 +471,9 @@ class UserRepository {
 
       Response response = await ref
           .read(dio)
-          .get(
+          .post(
             url,
+            data: data,
             options: Options(
               headers: {
                 "accept": "application/json",
@@ -482,6 +485,8 @@ class UserRepository {
               },
             ),
           );
+
+      logd(response.data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         f.data = response.data;

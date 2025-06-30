@@ -4,71 +4,103 @@
 
 import 'dart:convert';
 
-List<OrderModel> orderModelFromJson(String str) => List <OrderModel>.from(jsonDecode(str).map((x)=> OrderModel.fromJson(x)));
+import 'location_model.dart';
 
-String orderModelToJson(OrderModel data) => json.encode(data.toJson());
+
+List<OrderModel> orderModelFromJson(String str) => List<OrderModel>.from(json.decode(str).map((x) => OrderModel.fromJson(x)));
+
+String orderModelToJson(List<OrderModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class OrderModel {
   String id;
+  int? height;
+  int? width;
+  int? length;
   String userId;
   String natureId;
   String weight;
   String weightUnit;
   String code;
-  String ? type;
-  String ? volume;
-  String ? description;
-  String ? estimatedTime;
-  String ? estimatedPrice;
-  String ? estimatedDistance;
-  int  ? floorNumber;
-  String ? photo1Url;
-  String ? photo2Url;
+  String type;
+  String volume;
+  String? description;
+  String estimatedTime;
+  String estimatedPrice;
+  String estimatedDistance;
+  int? floorNumber;
+  String photo1Url;
+  dynamic photo2Url;
   int helpLoading;
   String status;
   int isReserved;
-  dynamic  expectedDeliveryDate;
-  dynamic  expectedDeliveryTime;
+  dynamic expectedDeliveryDate;
+  dynamic expectedDeliveryTime;
   dynamic transporterId;
-  String ? deliveryPrice;
-  String ? helpLoadingPrice;
-  String ? appMaintenanceFee;
-  String ? totalPrice;
+  String deliveryPrice;
+  String helpLoadingPrice;
+  String? appMaintenanceFee;
+  String totalPrice;
+  int express;
+  dynamic expressPrice;
+  dynamic waitMinutes;
+  dynamic waitPrice;
+  int insurance;
+  dynamic insurancePrice;
   DateTime createdAt;
   DateTime updatedAt;
+  dynamic deletedAt;
+  OrderNature nature;
+  List<OrderConstituant> constituants;
+  List<LocationModel> locations;
 
   OrderModel({
     required this.id,
+    required this.height,
+    required this.width,
+    required this.length,
     required this.userId,
     required this.natureId,
     required this.weight,
     required this.weightUnit,
     required this.code,
-    this.type,
-    this.volume,
-    this.description,
-     this.estimatedTime,
-     this.estimatedPrice,
-     this.estimatedDistance,
-     this.floorNumber,
-     this.photo1Url,
-     this.photo2Url,
+    required this.type,
+    required this.volume,
+    required this.description,
+    required this.estimatedTime,
+    required this.estimatedPrice,
+    required this.estimatedDistance,
+    required this.floorNumber,
+    required this.photo1Url,
+    required this.photo2Url,
     required this.helpLoading,
     required this.status,
     required this.isReserved,
-     this.expectedDeliveryDate,
-     this.expectedDeliveryTime,
-     this.transporterId,
-     this.deliveryPrice,
-     this.helpLoadingPrice,
-     this.appMaintenanceFee,
-     this.totalPrice,
+    required this.expectedDeliveryDate,
+    required this.expectedDeliveryTime,
+    required this.transporterId,
+    required this.deliveryPrice,
+    required this.helpLoadingPrice,
+    required this.appMaintenanceFee,
+    required this.totalPrice,
+    required this.express,
+    required this.expressPrice,
+    required this.waitMinutes,
+    required this.waitPrice,
+    required this.insurance,
+    required this.insurancePrice,
     required this.createdAt,
     required this.updatedAt,
+    required this.deletedAt,
+    required this.nature,
+    required this.constituants,
+    required this.locations,
   });
 
   OrderModel copyWith({
     String? id,
+    int? height,
+    int? width,
+    int? length,
     String? userId,
     String? natureId,
     String? weight,
@@ -82,7 +114,7 @@ class OrderModel {
     String? estimatedDistance,
     int? floorNumber,
     String? photo1Url,
-    String? photo2Url,
+    dynamic photo2Url,
     int? helpLoading,
     String? status,
     int? isReserved,
@@ -93,11 +125,24 @@ class OrderModel {
     String? helpLoadingPrice,
     String? appMaintenanceFee,
     String? totalPrice,
+    int? express,
+    dynamic expressPrice,
+    dynamic waitMinutes,
+    dynamic waitPrice,
+    int? insurance,
+    dynamic insurancePrice,
     DateTime? createdAt,
     DateTime? updatedAt,
+    dynamic deletedAt,
+    OrderNature? nature,
+    List<OrderConstituant>? constituants,
+    List<LocationModel>? locations,
   }) =>
       OrderModel(
         id: id ?? this.id,
+        height: height ?? this.height,
+        width: width ?? this.width,
+        length: length ?? this.length,
         userId: userId ?? this.userId,
         natureId: natureId ?? this.natureId,
         weight: weight ?? this.weight,
@@ -122,12 +167,25 @@ class OrderModel {
         helpLoadingPrice: helpLoadingPrice ?? this.helpLoadingPrice,
         appMaintenanceFee: appMaintenanceFee ?? this.appMaintenanceFee,
         totalPrice: totalPrice ?? this.totalPrice,
+        express: express ?? this.express,
+        expressPrice: expressPrice ?? this.expressPrice,
+        waitMinutes: waitMinutes ?? this.waitMinutes,
+        waitPrice: waitPrice ?? this.waitPrice,
+        insurance: insurance ?? this.insurance,
+        insurancePrice: insurancePrice ?? this.insurancePrice,
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
+        deletedAt: deletedAt ?? this.deletedAt,
+        nature: nature ?? this.nature,
+        constituants: constituants ?? this.constituants,
+        locations: locations ?? this.locations,
       );
 
   factory OrderModel.fromJson(Map<String, dynamic> json) => OrderModel(
     id: json["id"],
+    height: json["height"],
+    width: json["width"],
+    length: json["length"],
     userId: json["user_id"],
     natureId: json["nature_id"],
     weight: json["weight"],
@@ -152,12 +210,25 @@ class OrderModel {
     helpLoadingPrice: json["help_loading_price"],
     appMaintenanceFee: json["app_maintenance_fee"],
     totalPrice: json["total_price"],
+    express: json["express"],
+    expressPrice: json["express_price"],
+    waitMinutes: json["wait_minutes"],
+    waitPrice: json["wait_price"],
+    insurance: json["insurance"],
+    insurancePrice: json["insurance_price"],
     createdAt: DateTime.parse(json["created_at"]),
     updatedAt: DateTime.parse(json["updated_at"]),
+    deletedAt: json["deleted_at"],
+    nature: OrderNature.fromJson(json["nature"]),
+    constituants: List<OrderConstituant>.from(json["constituants"].map((x) => OrderConstituant.fromJson(x))),
+    locations: List<LocationModel>.from(json["locations"].map((x) => LocationModel.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
     "id": id,
+    "height": height,
+    "width": width,
+    "length": length,
     "user_id": userId,
     "nature_id": natureId,
     "weight": weight,
@@ -182,9 +253,101 @@ class OrderModel {
     "help_loading_price": helpLoadingPrice,
     "app_maintenance_fee": appMaintenanceFee,
     "total_price": totalPrice,
+    "express": express,
+    "express_price": expressPrice,
+    "wait_minutes": waitMinutes,
+    "wait_price": waitPrice,
+    "insurance": insurance,
+    "insurance_price": insurancePrice,
     "created_at": createdAt.toIso8601String(),
     "updated_at": updatedAt.toIso8601String(),
+    "deleted_at": deletedAt,
+    "nature": nature.toJson(),
+    "constituants": List<dynamic>.from(constituants.map((x) => x.toJson())),
+    "locations": List<dynamic>.from(locations.map((x) => x.toJson())),
+  };
+}
+
+class OrderConstituant {
+  String id;
+  String natureId;
+  String name;
+
+
+  OrderConstituant({
+    required this.id,
+    required this.natureId,
+    required this.name,
+
+  });
+
+  OrderConstituant copyWith({
+    String? id,
+    String? natureId,
+    String? name,
+
+  }) =>
+      OrderConstituant(
+        id: id ?? this.id,
+        natureId: natureId ?? this.natureId,
+        name: name ?? this.name,
+      );
+
+  factory OrderConstituant.fromJson(Map<String, dynamic> json) => OrderConstituant(
+    id: json["id"],
+    natureId: json["nature_id"],
+    name: json["name"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "nature_id": natureId,
+    "name": name,
   };
 }
 
 
+
+class OrderNature {
+  String id;
+  String name;
+  String description;
+  String imageUrl;
+
+  OrderNature({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.imageUrl,
+
+  });
+
+  OrderNature copyWith({
+    String? id,
+    String? name,
+    String? description,
+    String? imageUrl,
+
+  }) =>
+      OrderNature(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        description: description ?? this.description,
+        imageUrl: imageUrl ?? this.imageUrl,
+      );
+
+  factory OrderNature.fromJson(Map<String, dynamic> json) => OrderNature(
+    id: json["id"],
+    name: json["name"],
+    description: json["description"],
+    imageUrl: json["image_url"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "description": description,
+    "image_url": imageUrl,
+
+  };
+}

@@ -1,7 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
@@ -13,8 +17,12 @@ import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/driver-home/widgets/order_widget.dart';
 
 import '../../core/apiService/parser_result.dart';
+import '../../core/config/app_routes.dart';
 import '../../core/config/providers.dart';
+import '../../core/models/address_model.dart';
 import '../../core/utils/loading.dart';
+import '../../core/utils/map_service.dart';
+
 
 class DriverHomeScreen extends ConsumerStatefulWidget {
   const DriverHomeScreen({super.key});
@@ -27,6 +35,33 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
 
   List<OrderModel> orders = [];
   bool _loading = false;
+
+  AddressModel? addressModel;
+
+  Future<void> _getCurrentLocation() async {
+
+    // Loading.show("En cours ...");
+    Position? p = await MapService.getCurrentPosition();
+
+
+    if(p!=null){
+      List<Placemark> placeMark = await placemarkFromCoordinates(p.latitude, p.longitude);
+      String placeInfo = "${placeMark[0].name} ${placeMark[0].locality} ${placeMark[0].subLocality} ${placeMark[0].street}";
+
+      logd("route description : $placeInfo  $p");
+
+      setState(() {
+        addressModel = AddressModel(
+          lat: p.latitude,
+          lng: p.longitude,
+          address: placeInfo,
+        );
+      });
+
+
+    }
+    //   Loading.dismiss();
+  }
 
   void getPendingOrders() async{
     setState(() {
@@ -48,18 +83,32 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
 
   }
 
+  initScreen()async{
+    ref.read(userTransPorterStaterNotifier.notifier).getUserTransporter();
+  }
+
   @override
   void initState() {
     super.initState();
     getPendingOrders();
+    _getCurrentLocation();
+    Timer.periodic(const Duration(minutes: 3), (timer) {
+      getPendingOrders();
+      _getCurrentLocation();
+      initScreen();
+    });
+    initScreen();
   }
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+    final user = ref.watch(userStateNotifier);
+    final userTransporter = ref.watch(userTransPorterStaterNotifier);
+
 
     return SafeArea(
-      child: Padding(
+      child:user!= null && userTransporter!=null? Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.w),
         child: Column(
           children: [
@@ -73,13 +122,15 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          'Hello Mr Driver !',
+                          'Hello ${user.firstName} !',
                           color: AppColors.black400,
                           weight: FontWeight.w600,
                           size: 14,
                         ),
                         AppText(
-                          'Angers, Rue 123 Parfum des fleurs',
+                          addressModel != null
+                              ? addressModel!.address
+                              : "En attente de localisation...",
                           color: AppColors.orange700,
                           weight: FontWeight.w600,
                           size: 16,
@@ -129,7 +180,12 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                                 ],
                               ),
                             ),
-                            ...orders.map((order)=>OrderWidget(order: order)),
+                            ...orders.map((order)=>GestureDetector(
+                              onTap: (){
+                                context.go(AppRoute.orderDetails, extra: order);
+
+                              },
+                                child: OrderWidget(order: order))),
                             //bottom padding
                             SizedBox(height: 77),
                           ],
@@ -138,6 +194,8 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
             ),
           ],
         ),
+      ): Center(
+        child: CircularProgressIndicator(),
       ),
     );
   }

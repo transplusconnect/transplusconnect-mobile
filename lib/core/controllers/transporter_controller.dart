@@ -13,4 +13,11 @@ class TransporterController {
 
     return result;
   }
+
+  Future<FetchData> getUserTransporter() async {
+    FetchData result = FetchData(data: null, error: "");
+    result = await ref.read(transporterRepository).getUserTransporter();
+
+    return result;
+  }
 }

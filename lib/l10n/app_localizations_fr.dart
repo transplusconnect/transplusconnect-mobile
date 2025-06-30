@@ -568,4 +568,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get userInfosChangeSuccessfull => 'Mise à jour de vos informations éffectuée avec succès';
+
+  @override
+  String get accountNotValidated => 'Votre compte n\'est pas encore validé';
 }

@@ -1,14 +1,14 @@
 // To parse this JSON data, do
 //
-//     final usedTransporterModel = usedTransporterModelFromJson(jsonString);
+//     final userTransporterModel = userTransporterModelFromJson(jsonString);
 
 import 'dart:convert';
 
-UsedTransporterModel usedTransporterModelFromJson(String str) => UsedTransporterModel.fromJson(json.decode(str));
+UserTransporterModel userTransporterModelFromJson(String str) => UserTransporterModel.fromJson(json.decode(str));
 
-String usedTransporterModelToJson(UsedTransporterModel data) => json.encode(data.toJson());
+String userTransporterModelToJson(UserTransporterModel data) => json.encode(data.toJson());
 
-class UsedTransporterModel {
+class UserTransporterModel {
   String id;
   User user;
   dynamic ribNumber;
@@ -19,12 +19,12 @@ class UsedTransporterModel {
   String professionalRcUrl;
   String controleTechnicalUrl;
   String siretNumber;
-  int isAccountValidated;
+  dynamic isAccountValidated;
   String accountNumber;
   DateTime createdAt;
   DateTime updatedAt;
 
-  UsedTransporterModel({
+  UserTransporterModel({
     required this.id,
     required this.user,
     required this.ribNumber,
@@ -41,7 +41,7 @@ class UsedTransporterModel {
     required this.updatedAt,
   });
 
-  UsedTransporterModel copyWith({
+  UserTransporterModel copyWith({
     String? id,
     User? user,
     dynamic ribNumber,
@@ -52,12 +52,12 @@ class UsedTransporterModel {
     String? professionalRcUrl,
     String? controleTechnicalUrl,
     String? siretNumber,
-    int? isAccountValidated,
+    dynamic isAccountValidated,
     String? accountNumber,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) =>
-      UsedTransporterModel(
+      UserTransporterModel(
         id: id ?? this.id,
         user: user ?? this.user,
         ribNumber: ribNumber ?? this.ribNumber,
@@ -74,7 +74,7 @@ class UsedTransporterModel {
         updatedAt: updatedAt ?? this.updatedAt,
       );
 
-  factory UsedTransporterModel.fromJson(Map<String, dynamic> json) => UsedTransporterModel(
+  factory UserTransporterModel.fromJson(Map<String, dynamic> json) => UserTransporterModel(
     id: json["id"],
     user: User.fromJson(json["user"]),
     ribNumber: json["rib_number"],
