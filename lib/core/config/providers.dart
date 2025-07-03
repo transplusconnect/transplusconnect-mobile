@@ -6,10 +6,12 @@ import 'package:transplusconnect/core/controllers/transporter_controller.dart';
 import 'package:transplusconnect/core/controllers/user_controller.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/models/transporter_model.dart';
 import 'package:transplusconnect/core/models/used_transporter_model.dart';
 import 'package:transplusconnect/core/notifiers/create_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/nature_notifier.dart';
+import 'package:transplusconnect/core/notifiers/pending_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/transporter_notifier.dart';
 import 'package:transplusconnect/core/notifiers/used_transporter_model.dart';
 import 'package:transplusconnect/core/repositories/nature_repository.dart';
@@ -20,6 +22,7 @@ import 'package:transplusconnect/core/repositories/user_repository.dart';
 import '../apiService/dio_client.dart';
 import '../controllers/order_controller.dart';
 import '../models/user_model.dart';
+import '../notifiers/transporter_assigned_orders.dart';
 import '../notifiers/user_notifier.dart';
 import '../repositories/order_repository.dart';
 
@@ -65,4 +68,14 @@ final createOrderNotifier =
 final userTransPorterStaterNotifier =
 StateNotifierProvider<UserTransporterNotifier, UserTransporterModel?>(
         (ref) => UserTransporterNotifier(ref),
+);
+
+final pendingOrderStateNotifierProvider =
+StateNotifierProvider<PendingOrderNotifier, List<OrderModel>>(
+        (ref) => PendingOrderNotifier(ref),
+);
+
+final currentTransporterOrdersNotifier =
+StateNotifierProvider<TransporterAssignedOrdersStaterNotifier, List<OrderModel>>(
+        (ref) => TransporterAssignedOrdersStaterNotifier(ref),
 );

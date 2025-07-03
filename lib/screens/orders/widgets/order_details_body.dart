@@ -28,7 +28,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   bool hasGiveOpinion = false;
   bool loading = false;
    DeliveryState? status;
-  late String estimatedDeliveryTime ;
+   String? estimatedDeliveryTime ;
 
 
   void getDeliveryTime() async{
@@ -168,7 +168,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DeliveryIDWidget(),
+                  DeliveryIDWidget(id: widget.order.code,),
                   DeliveryContainerShowState(
                     deliveryState: status!,
                   ),
@@ -179,7 +179,9 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
             if (status == DeliveryState.accepted ||
                 status == DeliveryState.pending)
-              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
+              loading?Center(child: CircularProgressIndicator(),)
+                  :
+              DeliveryOnComingTimeEstimation(
                 deliveryState: status!,
                 time: widget.order.expectedDeliveryTime ??estimatedDeliveryTime,
               ),
@@ -236,7 +238,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         ),
                         Expanded(
                           child: AppText(
-                            widget.order.weight,
+                            "${widget.order.weight} kg",
                             size: 14,
                             weight: FontWeight.w600,
                             color: AppColors.black500,
@@ -295,6 +297,131 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       ],
                     ),
                   ),
+                  // reservation details
+
+
+                  if(widget.order.isReserved==1)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: 45.w,
+                            child: AppText(
+                              'Date de récupération',
+                              weight: FontWeight.w400,
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 45.w,
+                            child: AppText(
+                              widget.order.expectedDeliveryDate,
+                              weight: FontWeight.w600,
+                              size: 14,
+                            ),
+                          ),
+                        ],
+                                          ),
+                      ],
+                    ),
+                    SizedBox(height: 1.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(
+                          width: 45.w,
+                          child: AppText(
+                            'Heure de récupération',
+                            weight: FontWeight.w400,
+                            size: 13,
+                            color: AppColors.black300,
+                          ),
+                        ),
+                        SizedBox(
+                          width: 45.w,
+                          child: AppText(
+                            estimatedDeliveryTime!=null? estimatedDeliveryTime! : widget.order.expectedDeliveryTime ?? "-",
+                            weight: FontWeight.w600,
+                            size: 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 1.h),
+
+
+
+                  // dimensions: Length, width and height
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          'Hauteur:',
+                          weight: FontWeight.w400,
+                          size: 13,
+                          color: AppColors.black300,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          widget.order.length !=null?  widget.order.length.toString() : "",
+                          weight: FontWeight.w600,
+                          size: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          'Longueur:',
+                          weight: FontWeight.w400,
+                          size: 13,
+                          color: AppColors.black300,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          widget.order.height !=null?  widget.order.height.toString() : "",
+                          weight: FontWeight.w600,
+                          size: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          'Largeur:',
+                          weight: FontWeight.w400,
+                          size: 13,
+                          color: AppColors.black300,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 45.w,
+                        child: AppText(
+                          widget.order.width !=null?  widget.order.width.toString() : "",
+                          weight: FontWeight.w600,
+                          size: 14,
+                        ),
+                      ),
+                    ],
+                  ),
 
                   // Description additionnal
                   Padding(
@@ -330,11 +457,12 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
               Padding(
                 padding: const EdgeInsets.only(top: 25.0),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   spacing: 10,
                   children: [
                     Container(
-                      height: 68,
-                      width: 68,
+                      height: 140,
+                      width: 43.w,
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           fit: BoxFit.cover,
@@ -345,8 +473,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       ),
                     ),
                     widget.order.photo2Url!=null?Container(
-                      height: 68,
-                      width: 68,
+                      height: 140,
+                      width: 43.w,
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           fit: BoxFit.cover,

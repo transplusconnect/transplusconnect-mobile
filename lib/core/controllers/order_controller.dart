@@ -55,6 +55,14 @@ class OrderController {
     return f;
   }
 
+  Future<FetchData> getCurrentTransporterAssignedOrders() async{
+    //This method will retrieve all the pending orders on the platform
+
+    FetchData f = FetchData(data: null, error: null);
+    f = await ref.read(orderRepositoryProvider).getCurrentTransporterOrders();
+    return f;
+  }
+
   Future<FetchData> acceptOrder(String id) async{
     //This method will accept an order for the connected driver
 

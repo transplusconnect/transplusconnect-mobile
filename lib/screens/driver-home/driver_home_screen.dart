@@ -33,8 +33,6 @@ class DriverHomeScreen extends ConsumerStatefulWidget {
 
 class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
 
-  List<OrderModel> orders = [];
-  bool _loading = false;
 
   AddressModel? addressModel;
 
@@ -63,37 +61,17 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
     //   Loading.dismiss();
   }
 
-  void getPendingOrders() async{
-    setState(() {
-      _loading = true;
-    });
-    final order = ref.read(orderControllerProvider);
-    FetchData f = await order.getPendingOrders();
-    setState(() {
-      _loading = false;
-    });
-    logd(f);
-    if(f.data!=null){
-      orders = orderModelFromJson(jsonEncode(f.data['data']));
-      orders = orders.take(6).toList();
-    }else{
-      if(!mounted)return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }
-
-  }
 
   initScreen()async{
+    ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
     ref.read(userTransPorterStaterNotifier.notifier).getUserTransporter();
   }
 
   @override
   void initState() {
     super.initState();
-    getPendingOrders();
     _getCurrentLocation();
     Timer.periodic(const Duration(minutes: 3), (timer) {
-      getPendingOrders();
       _getCurrentLocation();
       initScreen();
     });
@@ -105,6 +83,8 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
     final appLocalizations = AppLocalizations.of(context)!;
     final user = ref.watch(userStateNotifier);
     final userTransporter = ref.watch(userTransPorterStaterNotifier);
+    final orders = ref.watch(pendingOrderStateNotifierProvider);
+
 
 
     return SafeArea(
@@ -145,7 +125,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
             ),
 
             // body
-            _loading?Center(child: CircularProgressIndicator(),) :Expanded(
+            ref.watch(pendingOrderStateNotifierProvider.notifier).loading?Center(child: CircularProgressIndicator(),) :Expanded(
               child:
                       orders.isEmpty? Center(
                         child: AppText(

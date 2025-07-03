@@ -85,10 +85,9 @@ class _MailVerificationScreenState
 
         if (isDriver) {
           if(userModel.isDocumentsSent == 1){
-            context.go(AppRoute.driverHomeScreen);
+            context.go(AppRoute.startUpView);
           }else{
             context.go(AppRoute.driverAuthBegin, extra: f.data);
-
           }
         } else {
           context.go(AppRoute.startUpView);
@@ -127,6 +126,7 @@ class _MailVerificationScreenState
     if (f.data != null) {
       Loading.toast(text: "Email envoyé", isSuccess: true);
     } else {
+      if (!mounted) return;
       Loading.toast(
         text: AppLocalizations.of(context)!.errorOccurred,
         isAlert: true,

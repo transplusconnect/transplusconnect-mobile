@@ -18,10 +18,8 @@ import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/home/deliveries_actives_temp_page.dart';
-import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
 import '../../core/models/address_model.dart';
-import '../../core/utils/loading.dart';
 import '../../core/utils/map_service.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {

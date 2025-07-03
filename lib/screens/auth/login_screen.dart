@@ -105,7 +105,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           UserModel userModel = UserModel.fromJson(fSocialLogin.data['user']);
           StorageManager.saveStringValue(
             AppConstants.ACCESSTOKEN,
-            fSocialLogin.data['token'],
+            fSocialLogin.data['access_token'],
           );
 
           StorageManager.saveStringValue(AppConstants.USERID, userModel.id);

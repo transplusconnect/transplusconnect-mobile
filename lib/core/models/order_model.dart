@@ -40,11 +40,10 @@ class OrderModel {
   String helpLoadingPrice;
   String? appMaintenanceFee;
   String totalPrice;
-  int express;
   dynamic expressPrice;
   dynamic waitMinutes;
   dynamic waitPrice;
-  int insurance;
+  int? insurance;
   dynamic insurancePrice;
   DateTime createdAt;
   DateTime updatedAt;
@@ -82,7 +81,6 @@ class OrderModel {
     required this.helpLoadingPrice,
     required this.appMaintenanceFee,
     required this.totalPrice,
-    required this.express,
     required this.expressPrice,
     required this.waitMinutes,
     required this.waitPrice,
@@ -167,7 +165,6 @@ class OrderModel {
         helpLoadingPrice: helpLoadingPrice ?? this.helpLoadingPrice,
         appMaintenanceFee: appMaintenanceFee ?? this.appMaintenanceFee,
         totalPrice: totalPrice ?? this.totalPrice,
-        express: express ?? this.express,
         expressPrice: expressPrice ?? this.expressPrice,
         waitMinutes: waitMinutes ?? this.waitMinutes,
         waitPrice: waitPrice ?? this.waitPrice,
@@ -210,7 +207,6 @@ class OrderModel {
     helpLoadingPrice: json["help_loading_price"],
     appMaintenanceFee: json["app_maintenance_fee"],
     totalPrice: json["total_price"],
-    express: json["express"],
     expressPrice: json["express_price"],
     waitMinutes: json["wait_minutes"],
     waitPrice: json["wait_price"],
@@ -253,7 +249,6 @@ class OrderModel {
     "help_loading_price": helpLoadingPrice,
     "app_maintenance_fee": appMaintenanceFee,
     "total_price": totalPrice,
-    "express": express,
     "express_price": expressPrice,
     "wait_minutes": waitMinutes,
     "wait_price": waitPrice,

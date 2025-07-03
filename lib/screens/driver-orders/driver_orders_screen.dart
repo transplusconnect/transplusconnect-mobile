@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,10 +12,8 @@ import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries
 import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries_historique_reservation.dart';
 import 'package:transplusconnect/screens/driver-orders/widgets/driver_deliveries_historique_view.dart';
 
-import '../../core/apiService/parser_result.dart';
 import '../../core/config/providers.dart';
-import '../../core/models/order_model.dart';
-import '../../core/utils/loading.dart';
+
 
 class DriverOrdersPage extends ConsumerStatefulWidget {
   const DriverOrdersPage({super.key});
@@ -26,46 +23,26 @@ class DriverOrdersPage extends ConsumerStatefulWidget {
 }
 
 class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
-  List<OrderModel> orders = [];
-  List<OrderModel> reservedOrders = [];
-  List<OrderModel> inProgressOrders = [];
-  bool _loading = false;
 
-  void getUserOrders() async {
-    setState(() {
-      _loading = true;
-    });
-    final order = ref.read(orderControllerProvider);
-    FetchData f = await order.getOrders();
-    setState(() {
-      _loading = false;
-    });
-    if (f.data != null) {
-      orders = orderModelFromJson(jsonEncode(f.data["data"]));
-      orders.map((e)=>{
-        if (e.isReserved == 1 ){
-          reservedOrders.add(e)
-        }else if (e.status == 'processing' || e.status == 'on_delivery'){
-          inProgressOrders.add(e)
-        }
-      });
-    } else {
-      if (!mounted) return;
-      Loading.toast(text: "Erooooooooooooooorrrrrrrrrr",
-          isAlert: true,
-          isSuccess: false);
-    }
+  final bool _loading = false;
+
+  initScreen()async{
+    ref.read(currentTransporterOrdersNotifier.notifier).transporterAssignedOrders();
   }
 
   @override
   void initState() {
     super.initState();
-    getUserOrders();
+    initScreen();
   }
   
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
+    final currentTransporterOrders = ref.watch(currentTransporterOrdersNotifier);
+    final inProgressOrders = currentTransporterOrders.where((element)=>(element.status == 'processing' || element.status == 'on_delivery')).toList();
+    final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1).toList();
+    final orders = currentTransporterOrders.where((element)=>(element.status == 'delivered' || element.status == 'cancelled')).toList();
 
     return DefaultTabController(
       length: 3,

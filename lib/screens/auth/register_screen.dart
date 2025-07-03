@@ -19,6 +19,9 @@ import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
+import '../../core/models/user_model.dart';
+import '../role-choosing/choose_role.dart';
+
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
 
@@ -78,12 +81,37 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         if(fSocialRegister.data!=null){
           StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, fSocialRegister.data["access_token"]);
           StorageManager.saveStringValue(AppConstants.USERID, fSocialRegister.data["user"]["id"]);
-          Loading.toast(text:AppLocalizations.of(context)!.authSuccess, isSuccess: true);
-          context.go(AppRoute.startUpView);
+          UserModel userModel = UserModel.fromJson(f.data['user']);
+
+
+          await ref.read(userStateNotifier.notifier).initState(userModel);
+          if (userModel.role == 'Driver') {
+            setState(() {
+              isDriver = true;
+            });
+          }
+
+          if (!mounted) return;
+          Loading.toast(
+            text: AppLocalizations.of(context)!.loggedIn,
+            isSuccess: true,
+          );
+
+          if (isDriver) {
+            if(userModel.isDocumentsSent == 1){
+              context.go(AppRoute.startUpView);
+            }else{
+              context.go(AppRoute.driverAuthBegin, extra: f.data);
+            }
+          } else {
+            context.go(AppRoute.startUpView);
+          }
         }else{
+          if (!mounted) return;
           Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
         }
       }else{
+      if (!mounted) return;
         Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
     }else{

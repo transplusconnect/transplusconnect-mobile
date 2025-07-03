@@ -1,15 +1,11 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sizer/sizer.dart';
-import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
-import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
-import 'package:transplusconnect/core/models/location_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/loading.dart';
@@ -32,80 +28,60 @@ class DeliveryWidget extends ConsumerStatefulWidget {
 
 class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
   bool loading = false;
-  LocationModel? orderLocation;
 
   Set<Marker> _marker ={};
   Set<Polyline> _polylines = {};
   String duration = "";
+  GoogleMapController? _mapController;
+
   late DeliveryState status;
 
 
-  Future<void> getOrderLocations () async {
-    setState(() {
-      loading = true;
-    });
-   final order = ref.read(orderControllerProvider);
-
-   FetchData f = await order.getOrderLocations(widget.order.id);
-
-   setState(() {
-     loading = false;
-   });
-   if (f.data!=null){
-     logd(f.data);
-     orderLocation = LocationModel.fromJson(f.data["data"][0]);
-     logd(orderLocation);
-   }else{
-     if (!mounted) return;
-     Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-   }
-  }
 
   void mapInit () async {
     setState(() {
       loading= true;
     });
-    if(orderLocation==null){
-      if(!mounted)return;
-      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
-    }else{
-      final orderStart = AddressModel(address: orderLocation!.departure, lat: double.parse(orderLocation!.departureLatitude), lng: double.parse(orderLocation!.departureLongitude) );
-      final orderDestination = AddressModel(address: orderLocation!.destination, lat: double.parse(orderLocation!.destinationLatitude), lng: double.parse(orderLocation!.destinationLongitude));
+      final orderStart = AddressModel(address: widget.order.locations[0].departure, lat: double.parse(widget.order.locations[0].departureLatitude), lng: double.parse(widget.order.locations[0].departureLongitude) );
+      final orderDestination = AddressModel(address: widget.order.locations[0].destination, lat: double.parse(widget.order.locations[0].destinationLatitude), lng: double.parse(widget.order.locations[0].destinationLongitude));
       final road = await MapService.drawRoad(orderStart, orderDestination);
+
+      logd("le condtenu de $road");
       setState(() {
         loading = false;
       });
       if(road!=null){
-        _marker = road["markers"];
-        _polylines = {}..add(
-          Polyline(
-            polylineId: PolylineId('route'),
-            points: road["points"],
-            color: AppColors.orange700,
-            width: 3,
-          ),
-        );
-        final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
-        duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+        setState(() {
+          _marker = road["markers"];
+          _polylines = {}..add(
+            Polyline(
+              polylineId: PolylineId('route'),
+              points: road["points"],
+              color: AppColors.orange700,
+              width: 3,
+            ),
+          );
+          final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
+          duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
+        });
+
+
+        logd("le contenu de _marker $_marker _polylines ${_polylines}");
       }else{
         if(!mounted)return;
 
-        Loading.toast(text: "Jeu pi");
-       // Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
       }
-    }
+
   }
 
-  void init() async{
-    await getOrderLocations();
-    mapInit();
-  }
+
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    init();
+    mapInit();
     if(widget.order.isReserved ==1){
       status = DeliveryState.reservation;
     }else{
@@ -144,32 +120,39 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                     status != DeliveryState.pending))
               loading
                   ? Center(child: CircularProgressIndicator())
-                  :orderLocation!=null?SizedBox(
+                  :SizedBox(
                 height: 50.h,
                 width: 50.w,
                 child: GoogleMap(
                   initialCameraPosition: CameraPosition(
-                    target: LatLng( double.parse(orderLocation!.departureLatitude),double.parse(orderLocation!.departureLongitude)),
+                    target: LatLng( double.parse(widget.order.locations[0].departureLatitude),double.parse(widget.order.locations[0].departureLongitude)),
                     zoom: 12,
                   ),
                   onMapCreated: (controller) {
-                  },
+                    setState(() {
+                      _mapController = controller;
+                    });
+
+                    updateCameraLocation(
+                      LatLng(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
+                      LatLng(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude)),
+                      controller,
+                    );
+                    },
                   myLocationEnabled: false,
                   myLocationButtonEnabled: false,
                   markers: _marker,
                   polylines: _polylines,
 
                 ),
-              ):SizedBox(),
+              ),
 
             if (status != DeliveryState.delivered)
               loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration),
 
             loading
                 ?Center(child: CircularProgressIndicator(),)
-                :orderLocation!=null
-                  ?DeliveryWithdrawalDepositPoints(withdrawalPoint: orderLocation!.departure, depositPoint: orderLocation!.destination,)
-                  :SizedBox(),
+                :DeliveryWithdrawalDepositPoints(withdrawalPoint: widget.order.locations[0].departure, depositPoint: widget.order.locations[0].destination,),
 
             // Transporter
             if (!isDriver && status != DeliveryState.pending)
@@ -178,6 +161,47 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
         ),
       ),
     );
+  }
+
+
+  Future<void> updateCameraLocation(
+      LatLng source,
+      LatLng destination,
+      GoogleMapController? mapController,
+      ) async {
+    if (mapController == null) return;
+
+    LatLngBounds bounds;
+
+    if (source.latitude > destination.latitude &&
+        source.longitude > destination.longitude) {
+      bounds = LatLngBounds(southwest: destination, northeast: source);
+    } else if (source.longitude > destination.longitude) {
+      bounds = LatLngBounds(
+          southwest: LatLng(source.latitude, destination.longitude),
+          northeast: LatLng(destination.latitude, source.longitude));
+    } else if (source.latitude > destination.latitude) {
+      bounds = LatLngBounds(
+          southwest: LatLng(destination.latitude, source.longitude),
+          northeast: LatLng(source.latitude, destination.longitude));
+    } else {
+      bounds = LatLngBounds(southwest: source, northeast: destination);
+    }
+
+    CameraUpdate cameraUpdate = CameraUpdate.newLatLngBounds(bounds, 50);
+
+    return checkCameraLocation(cameraUpdate, mapController);
+  }
+
+  Future<void> checkCameraLocation(
+      CameraUpdate cameraUpdate, GoogleMapController mapController) async {
+    mapController.animateCamera(cameraUpdate);
+    LatLngBounds l1 = await mapController.getVisibleRegion();
+    LatLngBounds l2 = await mapController.getVisibleRegion();
+
+    if (l1.southwest.latitude == -90 || l2.southwest.latitude == -90) {
+      return checkCameraLocation(cameraUpdate, mapController);
+    }
   }
 }
 
