@@ -1,9 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/tracking_order_service.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
@@ -219,7 +221,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                       onSlideEnd: () async {
                         if(status == DeliveryState.pending) {
                           Loading.show();
-                          await acceptOrder(ref, widget.order.id, context.mounted, context, appLocalizations);
+                          await acceptOrder(ref, widget.order.id,userTransporter.id, context.mounted, context, appLocalizations);
                           Loading.dismiss();
                         } else if (status == DeliveryState.accepted) {
                           //  context.go(AppRoute.getOrder, extra: order);
@@ -243,7 +245,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
   }
 
-  Future<void> acceptOrder (WidgetRef ref, String orderId, bool mounted, BuildContext context, AppLocalizations appLocalization) async {
+  Future<void> acceptOrder (WidgetRef ref, String orderId, String transporterId, bool mounted, BuildContext context, AppLocalizations appLocalization) async {
 
     final order = ref.read(orderControllerProvider);
     FetchData f = await order.acceptOrder(orderId);
@@ -252,6 +254,15 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     if (f.data!=null){
       Loading.dismiss();
       ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+
+      // create order on cloud firestore
+      TrackingOrderService().createTrackingOrder(
+          orderId: orderId,
+          transporterId:transporterId,
+          departure: GeoPoint(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
+          destination: GeoPoint(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude))
+      );
+      
       if (!mounted) return;
       Loading.toast(text: "Commande acceptée", isSuccess: true);
     }else{

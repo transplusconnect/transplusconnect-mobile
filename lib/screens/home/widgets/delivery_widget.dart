@@ -212,7 +212,8 @@ enum DeliveryState {
   accepted, // Accepté
   on_delivery, // En chemin
   receive, // Récupérer
-  reservation, // Réservation
+  reservation,
+  on_road// Réservation
 }
 
 // delivery state to color
@@ -220,6 +221,8 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
   switch (deliveryState) {
     case DeliveryState.pending:
       return AppColors.red500;
+    case DeliveryState.on_road:
+      return AppColors.brown;
     case DeliveryState.processing:
       return AppColors.orange600;
     case DeliveryState.reservation:
@@ -251,6 +254,8 @@ String deliveryStateToString(
       return AppLocalizations.of(context)!.inProgess;
 
     case DeliveryState.on_delivery:
+      return AppLocalizations.of(context)!.inRoad;
+    case DeliveryState.on_road:
       return AppLocalizations.of(context)!.inRoad;
 
     case DeliveryState.pending:
