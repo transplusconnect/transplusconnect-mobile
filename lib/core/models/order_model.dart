@@ -32,6 +32,9 @@ class OrderModel {
   dynamic photo2Url;
   int helpLoading;
   String status;
+  DateTime? acceptedAt;
+  DateTime? retrievedAt;
+  DateTime? deliveredAt;
   int isReserved;
   dynamic expectedDeliveryDate;
   dynamic expectedDeliveryTime;
@@ -73,6 +76,9 @@ class OrderModel {
     required this.photo2Url,
     required this.helpLoading,
     required this.status,
+    required this.acceptedAt,
+    required this.retrievedAt,
+    required this.deliveredAt,
     required this.isReserved,
     required this.expectedDeliveryDate,
     required this.expectedDeliveryTime,
@@ -115,6 +121,9 @@ class OrderModel {
     dynamic photo2Url,
     int? helpLoading,
     String? status,
+    DateTime? acceptedAt,
+    DateTime? retrievedAt,
+    DateTime? deliveredAt,
     int? isReserved,
     dynamic expectedDeliveryDate,
     dynamic expectedDeliveryTime,
@@ -157,6 +166,9 @@ class OrderModel {
         photo2Url: photo2Url ?? this.photo2Url,
         helpLoading: helpLoading ?? this.helpLoading,
         status: status ?? this.status,
+        acceptedAt: acceptedAt ?? this.acceptedAt,
+        deliveredAt: deliveredAt ?? this.deliveredAt,
+        retrievedAt: retrievedAt ?? this.retrievedAt,
         isReserved: isReserved ?? this.isReserved,
         expectedDeliveryDate: expectedDeliveryDate ?? this.expectedDeliveryDate,
         expectedDeliveryTime: expectedDeliveryTime ?? this.expectedDeliveryTime,
@@ -199,6 +211,9 @@ class OrderModel {
     photo2Url: json["photo_2_url"],
     helpLoading: json["help_loading"],
     status: json["status"],
+    acceptedAt: json["accepted_at"],
+    retrievedAt: json["retrieved_at"],
+    deliveredAt: json["delivered_at"],
     isReserved: json["is_reserved"],
     expectedDeliveryDate: json["expected_delivery_date"],
     expectedDeliveryTime: json["expected_delivery_time"],
@@ -241,6 +256,9 @@ class OrderModel {
     "photo_2_url": photo2Url,
     "help_loading": helpLoading,
     "status": status,
+    "accepted_at" : acceptedAt,
+    "retrieved_at" : retrievedAt,
+    "delivered_at" : deliveredAt,
     "is_reserved": isReserved,
     "expected_delivery_date": expectedDeliveryDate,
     "expected_delivery_time": expectedDeliveryTime,

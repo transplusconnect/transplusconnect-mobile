@@ -16,7 +16,8 @@ class Transporter {
   String? userId;
   String? accountNumber;
   bool? isAccountValidated;
-  String? identityCardUrl;
+  String? identityCardFrontUrl;
+  String? identityCardBackUrl;
   String? facialPhotoUrl;
   String? licenceFileUrl;
   String? grayCardFileUrl;
@@ -39,7 +40,8 @@ class Transporter {
     this.userId,
     this.accountNumber,
     this.isAccountValidated,
-    this.identityCardUrl,
+    this.identityCardFrontUrl,
+    this.identityCardBackUrl,
     this.facialPhotoUrl,
     this.licenceFileUrl,
     this.grayCardFileUrl,
@@ -62,7 +64,8 @@ class Transporter {
     String? userId,
     String? accountNumber,
     bool? isAccountValidated,
-    String? identityCardUrl,
+    String? identityCardFrontUrl,
+    String? identityCardBackUrl,
     String? facialPhotoUrl,
     String? licenceFileUrl,
     String? grayCardFileUrl,
@@ -83,7 +86,8 @@ class Transporter {
     userId: userId ?? this.userId,
     accountNumber: accountNumber ?? this.accountNumber,
     isAccountValidated: isAccountValidated ?? this.isAccountValidated,
-    identityCardUrl: identityCardUrl ?? this.identityCardUrl,
+    identityCardFrontUrl: identityCardFrontUrl ?? this.identityCardFrontUrl,
+    identityCardBackUrl: identityCardBackUrl ?? this.identityCardBackUrl,
     facialPhotoUrl: facialPhotoUrl ?? this.facialPhotoUrl,
     licenceFileUrl: licenceFileUrl ?? this.licenceFileUrl,
     grayCardFileUrl: grayCardFileUrl ?? this.grayCardFileUrl,
@@ -106,7 +110,8 @@ class Transporter {
     userId: json["user_id"],
     accountNumber: json["account_number"],
     isAccountValidated: json["is_account_validated"],
-    identityCardUrl: json["identity_card_url"],
+    identityCardFrontUrl: json["identity_card_front_url"],
+    identityCardBackUrl: json["identity_card_back_url"],
     facialPhotoUrl: json["facial_photo_url"],
     licenceFileUrl: json["licence_file_url"],
     grayCardFileUrl: json["gray_card_file_url"],
@@ -131,7 +136,8 @@ class Transporter {
     "user_id": userId,
     "account_number": accountNumber,
     "is_account_validated": isAccountValidated,
-    "identity_card_url": identityCardUrl,
+    "identity_card_front_url": identityCardFrontUrl,
+    "identity_card_back_url": identityCardBackUrl,
     "facial_photo_url": facialPhotoUrl,
     "licence_file_url": licenceFileUrl,
     "gray_card_file_url": grayCardFileUrl,
@@ -151,7 +157,8 @@ class Transporter {
 
   Map<String, dynamic> toCreate() => {
     "account_number": accountNumber,
-    "identity_card_url": identityCardUrl,
+    "identity_card_front_url": identityCardFrontUrl,
+    "identity_card_back_url": identityCardBackUrl,
     "facial_photo_url": facialPhotoUrl,
     "licence_file_url": licenceFileUrl,
     "gray_card_file_url": grayCardFileUrl,
@@ -170,7 +177,8 @@ class Transporter {
   };
 
   bool isValideToCreate() =>
-      (identityCardUrl != null &&
+      (identityCardFrontUrl != null &&
+          identityCardBackUrl != null &&
           facialPhotoUrl != null &&
           licenceFileUrl != null &&
           grayCardFileUrl != null &&

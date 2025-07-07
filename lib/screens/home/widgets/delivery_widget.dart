@@ -82,7 +82,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
     // TODO: implement initState
     super.initState();
     mapInit();
-    if(widget.order.isReserved ==1){
+    if(widget.order.isReserved ==1 && widget.order.status=="pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -207,13 +207,12 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
 
 enum DeliveryState {
   pending, // En attente
-  processing, // En cours
-  delivered, // Livré
   accepted, // Accepté
+  on_road ,// Réservation
   on_delivery, // En chemin
-  receive, // Récupérer
+  delivered, // Livré
   reservation,
-  on_road// Réservation
+
 }
 
 // delivery state to color
@@ -223,8 +222,6 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
       return AppColors.red500;
     case DeliveryState.on_road:
       return AppColors.brown;
-    case DeliveryState.processing:
-      return AppColors.orange600;
     case DeliveryState.reservation:
       return AppColors.orange600;
     case DeliveryState.delivered:
@@ -232,9 +229,7 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
     case DeliveryState.accepted:
       return AppColors.indigo;
     case DeliveryState.on_delivery:
-      return AppColors.brown;
-    case DeliveryState.receive:
-      return AppColors.purple;
+      return AppColors.orange600;
   }
 }
 
@@ -250,19 +245,14 @@ String deliveryStateToString(
     case DeliveryState.delivered:
       return AppLocalizations.of(context)!.delivered;
 
-    case DeliveryState.processing:
+    case DeliveryState.on_delivery:
       return AppLocalizations.of(context)!.inProgess;
 
-    case DeliveryState.on_delivery:
-      return AppLocalizations.of(context)!.inRoad;
     case DeliveryState.on_road:
       return AppLocalizations.of(context)!.inRoad;
 
     case DeliveryState.pending:
       return AppLocalizations.of(context)!.inAttent;
-
-    case DeliveryState.receive:
-      return AppLocalizations.of(context)!.recover;
 
     case DeliveryState.reservation:
       return AppLocalizations.of(context)!.reservation;

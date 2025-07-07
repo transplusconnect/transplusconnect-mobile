@@ -55,7 +55,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
   void init () async {
     getDeliveryTime();
-    if(widget.order.isReserved ==1){
+    if(widget.order.isReserved ==1 && widget.order.status == "pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -537,11 +537,10 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             DeliveryState.pending
                                         ? 'Denis Chateau'
                                         : null,
-                                date:
-                                    status !=
-                                            DeliveryState.pending
-                                        ? '19 mars 2025 8:18'
-                                        : null,
+                                date: status !=
+                                    DeliveryState.pending && widget.order.acceptedAt!=null
+                                    ? formatDateTime(widget.order.acceptedAt!)
+                                    : null,
                               ),
                               _buildHistoryItem(
                                 title: appLocalizations.recover,
@@ -551,8 +550,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.accepted &&
                                             status !=
-                                                DeliveryState.on_delivery)
-                                        ? 'Angers, France'
+                                                DeliveryState.on_road)
+                                        ? widget.order.locations[0].departure
                                         : null,
                                 date:
                                     (status !=
@@ -560,8 +559,9 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.accepted &&
                                             status !=
-                                                DeliveryState.on_delivery)
-                                        ? '19 mars 2025 8:30'
+                                                DeliveryState.on_road &&
+                                            widget.order.retrievedAt!=null)
+                                        ? formatDateTime(widget.order.retrievedAt!)
                                         : null,
                               ),
                               _buildHistoryItem(
@@ -572,12 +572,11 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.accepted &&
                                             status !=
-                                                DeliveryState.on_delivery &&
+                                            DeliveryState.on_road &&
                                             status !=
-                                                DeliveryState.receive &&
-                                            status !=
-                                                DeliveryState.processing)
-                                        ? 'Poitiers, France'
+                                                DeliveryState.on_delivery
+                                            )
+                                        ? widget.order.locations[0].destination
                                         : null,
                                 date:
                                     (status !=
@@ -585,12 +584,12 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.accepted &&
                                             status !=
-                                                DeliveryState.on_delivery &&
-                                            status !=
-                                                DeliveryState.receive &&
-                                            status !=
-                                                DeliveryState.processing)
-                                        ? '19 mars 2025 8:50'
+                                                DeliveryState.on_road &&
+                                        status !=
+                                            DeliveryState.on_delivery
+                                        && widget.order.deliveredAt!=null
+                                    )
+                                        ? formatDateTime(widget.order.deliveredAt!)
                                         : null,
                               ),
                             ],

@@ -28,6 +28,9 @@ class ApiRoute {
   static String getOrderById(String id) => 'orders/$id';
   static String getOrderLocations(String id) => 'orders/$id/locations';
   static String acceptOrder(String id)=>'orders/$id/assign-transporter';
+  static String setOnRoad(String id)=>'orders/$id/status/on_road';
+  static String setOnDelivery(String id)=>'orders/$id/status/on_delivered';
+  static String deliver(String id)=>'orders/$id/status/delivered';
   static String getPendingOrders = 'orders/pending';
   static String getCurrentTransporterAssignedOrders = 'current-transporter/orders';
 

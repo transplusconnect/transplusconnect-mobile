@@ -40,9 +40,9 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
     final currentTransporterOrders = ref.watch(currentTransporterOrdersNotifier);
-    final inProgressOrders = currentTransporterOrders.where((element)=>(element.status == 'processing' || element.status == 'on_delivery')).toList();
+    final inProgressOrders = currentTransporterOrders.where((element)=>(element.status == 'on_road' || element.status == 'on_delivery')).toList();
     final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1).toList();
-    final orders = currentTransporterOrders.where((element)=>(element.status == 'delivered' || element.status == 'cancelled')).toList();
+    final orders = currentTransporterOrders.where((element)=>(element.status == 'delivered')).toList();
 
     return DefaultTabController(
       length: 3,

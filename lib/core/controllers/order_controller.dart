@@ -71,4 +71,28 @@ class OrderController {
     return f;
   }
 
+  Future<FetchData> setOnRoad(String id) async{
+    //This method will set the status of the order to on_road
+
+    FetchData f = FetchData(data: null, error: null);
+    f = await ref.read(orderRepositoryProvider).setOnRoad(id);
+    return f;
+  }
+
+  Future<FetchData> setOnDelivery(String id) async{
+    //This method will set the status of the order to on_delivery
+
+    FetchData f = FetchData(data: null, error: null);
+    f = await ref.read(orderRepositoryProvider).setOnDelivery(id);
+    return f;
+  }
+
+  Future<FetchData> deliver(String id) async{
+    //This method will set the status of the order to on_delivery
+
+    FetchData f = FetchData(data: null, error: null);
+    f = await ref.read(orderRepositoryProvider).deliver(id);
+    return f;
+  }
+
 }

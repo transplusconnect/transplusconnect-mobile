@@ -22,8 +22,9 @@ class _DriverAuthDocsIdScreenState extends ConsumerState<DriverAuthDocsIdScreen>
   Widget build(BuildContext context) {
     String? facialPhotoUrl =
         ref.watch(transporterStateNotifier).facialPhotoUrl;
-    String? identityCardUrl =
-        ref.watch(transporterStateNotifier).identityCardUrl;
+    String? identityCardFrontUrl =
+        ref.watch(transporterStateNotifier).identityCardFrontUrl;
+    String ? identityCardBackUrl = ref.watch(transporterStateNotifier).identityCardBackUrl;
     final appLocalizations = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
@@ -70,15 +71,27 @@ class _DriverAuthDocsIdScreenState extends ConsumerState<DriverAuthDocsIdScreen>
               child: Column(
                 children: [
                   DriverAuthImportFilesWidget(
-                    url: identityCardUrl,
+                    url: identityCardFrontUrl,
                     onChargedUrl: (url) {
                       debugPrint("########### URL ----> $url");
                       ref
                           .read(transporterStateNotifier.notifier)
-                          .editIdentityCardUrl(url);
+                          .editIdentityCardFrontUrl(url);
                     },
-                    title: appLocalizations.cniOrPassport,
-                    subTitle: appLocalizations.importCniOrPassport,
+                    title: "Face avant de votre carte d'identité nationale ou passport valide",
+                    subTitle: "Importer le face avant de votre carte d'identité nationale ou passport valide",
+                  ),
+
+                  DriverAuthImportFilesWidget(
+                    url: identityCardBackUrl,
+                    onChargedUrl: (url) {
+                      debugPrint("########### URL ----> $url");
+                      ref
+                          .read(transporterStateNotifier.notifier)
+                          .editIdentityCardBackUrl(url);
+                    },
+                    title: "Face arrière de votre carte d'identité nationale ou passport valide",
+                    subTitle: "Importer le face avant de votre carte d'identité nationale ou passport valide",
                   ),
 
                   DriverAuthImportFilesWidget(

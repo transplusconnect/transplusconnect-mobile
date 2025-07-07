@@ -23,17 +23,17 @@ import '../../core/utils/app_func.dart';
 import '../../core/utils/loading.dart';
 import '../../core/utils/map_service.dart';
 
-class OrderDetailsPage extends StatefulWidget {
+class OrderDetailsPage extends ConsumerStatefulWidget {
   const OrderDetailsPage({super.key, required this.order});
 
 
   final OrderModel order;
 
   @override
-  State<OrderDetailsPage> createState() => _OrderDetailsPageState();
+  ConsumerState<OrderDetailsPage> createState() => _OrderDetailsPageState();
 }
 
-class _OrderDetailsPageState extends State<OrderDetailsPage> {
+class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
   bool loading = false;
 
@@ -42,6 +42,50 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   String duration = "";
   GoogleMapController? _mapController;
 
+  void setOnRoad () async {
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.setOnRoad(widget.order.id);
+
+    if (f.data != null) {
+      if (!mounted) return;
+      Loading.toast(text: "Status mis à jour", isSuccess: true);
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+          isAlert: true,
+          isSuccess: false);
+    }
+  }
+
+  void setOnDelivery () async {
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.setOnDelivery(widget.order.id);
+
+    if (f.data != null) {
+      if (!mounted) return;
+      Loading.toast(text: "Status mis à jour", isSuccess: true);
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+          isAlert: true,
+          isSuccess: false);
+    }
+  }
+
+  void deliver () async {
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.deliver(widget.order.id);
+
+    if (f.data != null) {
+      if (!mounted) return;
+      Loading.toast(text: "Status mis à jour", isSuccess: true);
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+          isAlert: true,
+          isSuccess: false);
+    }
+  }
 
   void mapInit () async {
     setState(() {
@@ -92,7 +136,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     final DeliveryState status;
-    if(widget.order.isReserved ==1){
+    if(widget.order.isReserved ==1 && widget.order.status == "pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -207,9 +251,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
           if (isDriver &&
               (status == DeliveryState.pending ||
                   status == DeliveryState.accepted ||
-                  status == DeliveryState.processing ||
-                  status == DeliveryState.on_delivery ||
-                  status == DeliveryState.receive))
+                  status == DeliveryState.on_delivery
+                  ))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
               child: Consumer(
@@ -224,14 +267,23 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                           await acceptOrder(ref, widget.order.id,userTransporter.id, context.mounted, context, appLocalizations);
                           Loading.dismiss();
                         } else if (status == DeliveryState.accepted) {
+                          Loading.show();
+                          setOnRoad();
+                          Loading.dismiss();
                           //  context.go(AppRoute.getOrder, extra: order);
-                        } else if (status == DeliveryState.on_delivery) {
+                        } else if (status == DeliveryState.on_road) {
+                          Loading.show();
+                          setOnDelivery();
+                          Loading.dismiss();
                           //   context.go(AppRoute.receiveOrder, extra: order);
-                        } else if (status == DeliveryState.receive) {
-                          //   context.go(AppRoute.deliverOrder, extra: order);
+                        } else if (status == DeliveryState.on_delivery) {
+                          Loading.show();
+                          deliver();
+                          Loading.dismiss();
+                          if(!context.mounted) return;
+                          context.go(AppRoute.startUpView);
+                          //   context.go(AppRoute.receiveOrder, extra: order);
                         }
-                        if(!context.mounted) return;
-                        context.go(AppRoute.startUpView);
                       },
                       title: slideTitle(context, state: status),
                     ):SizedBox();
@@ -276,14 +328,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     switch (state) {
       case DeliveryState.pending:
         return appLocalizations.slideToAccept;
-      case DeliveryState.processing:
-        return "Marquer récupérer";
       case DeliveryState.accepted:
         return appLocalizations.slideToGet;
       case DeliveryState.on_delivery:
         return appLocalizations.slideToReceive;
-      case DeliveryState.receive:
-        return appLocalizations.slideToDelivered;
       default:
         return '';
     }

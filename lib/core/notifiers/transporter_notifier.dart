@@ -67,9 +67,16 @@ class TransporterNotifier extends StateNotifier<Transporter> {
     isValideForCreation = state.isValideToCreate();
   }
 
+  // add or edit Identity Card front Url
+  editIdentityCardFrontUrl(String url) {
+    state.identityCardFrontUrl = url;
+    isValideForCreation = state.isValideToCreate();
+
+  }
+
   // add or edit Identity Card Url
-  editIdentityCardUrl(String url) {
-    state.identityCardUrl = url;
+  editIdentityCardBackUrl(String url) {
+    state.identityCardBackUrl = url;
     isValideForCreation = state.isValideToCreate();
 
   }

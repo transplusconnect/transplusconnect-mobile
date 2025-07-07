@@ -56,7 +56,7 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
   @override
   void initState() {
     super.initState();
-    if(widget.order.isReserved ==1){
+    if(widget.order.isReserved ==1 && widget.order.status =="pending"){
       myOrderState = OrderState.reservation;
     }else{
       myOrderState = OrderState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -184,18 +184,27 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
 
 enum OrderState {
   pending, // En attente
-  reservation, // Réservation
-  immediately,
+  accepted, // Accepté
+  on_road ,// Réservation
+  on_delivery, // En chemin
+  delivered, // Livré
+  reservation,
 }
 
 // order state to color
 Color orderStateToColor(OrderState orderState) {
   switch (orderState) {
-    case OrderState.immediately:
-      return AppColors.red500;
     case OrderState.pending:
       return AppColors.red500;
+    case OrderState.on_road:
+      return AppColors.brown;
     case OrderState.reservation:
+      return AppColors.orange600;
+    case OrderState.delivered:
+      return AppColors.green500;
+    case OrderState.accepted:
+      return AppColors.indigo;
+    case OrderState.on_delivery:
       return AppColors.orange600;
   }
 }
@@ -203,10 +212,21 @@ Color orderStateToColor(OrderState orderState) {
 // state to text
 String orderStateToString(BuildContext context, OrderState orderState) {
   switch (orderState) {
-    case OrderState.immediately:
-      return AppLocalizations.of(context)!.immediate;
+    case OrderState.accepted:
+      return AppLocalizations.of(context)!.accepted;
+
+    case OrderState.delivered:
+      return AppLocalizations.of(context)!.delivered;
+
+    case OrderState.on_delivery:
+      return AppLocalizations.of(context)!.inProgess;
+
+    case OrderState.on_road:
+      return AppLocalizations.of(context)!.inRoad;
+
     case OrderState.pending:
       return AppLocalizations.of(context)!.inAttent;
+
     case OrderState.reservation:
       return AppLocalizations.of(context)!.reservation;
   }
