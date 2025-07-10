@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/map_service.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
@@ -13,6 +18,8 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 import 'package:transplusconnect/screens/orders/widgets/star_rating_widget.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
+import '../../../core/apiService/parser_result.dart';
+import '../../../core/config/providers.dart';
 import '../../../core/utils/date.dart';
 import '../../../core/utils/loading.dart';
 
@@ -27,8 +34,12 @@ class OrderDetailsBody extends ConsumerStatefulWidget {
 class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   bool hasGiveOpinion = false;
   bool loading = false;
+  bool reviewLoading = false;
    DeliveryState? status;
    String? estimatedDeliveryTime ;
+   final TextEditingController reviewController = TextEditingController();
+   final _key = GlobalKey<FormBuilderState>();
+   int? rating;
 
 
   void getDeliveryTime() async{
@@ -53,6 +64,36 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
   }
 
+  void addReview() async {
+    setState(() {
+      reviewLoading = true;
+    });
+    if(rating==null){
+      if(!mounted) return;
+      Loading.toast(text: "Veuillez noter la commande avant de soumettre votre avis");
+    }else{
+      final order = ref.read(orderControllerProvider);
+      FetchData f = await order.addReview(reviewController.text.trim(), rating!, widget.order.id);
+      logd(f);
+      setState(() {
+        reviewLoading = false;
+      });
+      if (f.data != null) {
+        setState(() {
+          hasGiveOpinion = true;
+        });
+        if (!mounted) return;
+        Loading.toast(text: "Avis publié", isSuccess: true);
+      } else {
+        if (!mounted) return;
+        Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
+            isAlert: true,
+            isSuccess: false);
+      }
+    }
+
+  }
+
   void init () async {
     getDeliveryTime();
     if(widget.order.isReserved ==1 && widget.order.status == "pending"){
@@ -66,13 +107,14 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
     init();
   }
 
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-    if (status == DeliveryState.delivered && !hasGiveOpinion) {
+    if (!isDriver && status == DeliveryState.delivered && !hasGiveOpinion) {
       return SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5.w),
@@ -94,7 +136,11 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 25.0),
-                child: StarRatingWidget(onChangedRate: (rate) {}),
+                child: StarRatingWidget(onChangedRate: (rate) {
+                  setState(() {
+                    rating = rate;
+                  });
+                }),
               ),
 
               AppText(
@@ -105,20 +151,32 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 15.0),
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    hintText: appLocalizations.addOpinion,
-                  ),
-                ),
+                child: FormBuilder(
+                  key: _key,
+                    child: FormBuilderTextField(
+                      controller: reviewController,
+                      name: 'review-content',
+                      validator: FormBuilderValidators.required(
+                        errorText: 'Veuillez ajouter un commentaire à vôtre avis'
+                      ),
+                      decoration: InputDecoration(
+                        hintText: appLocalizations.addOpinion,
+                      ),
+                    ),
+                )
               ),
 
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 20.0),
                 child: AppButton(
+                  loading: reviewLoading,
                   onPressed: () {
-                    setState(() {
-                      hasGiveOpinion = true;
-                    });
+                    if(_key.currentState!.validate()){
+                      if(rating==null){
+                        Loading.toast(text: "Veuillez noter la commande avant de soumettre votre avis");
+                      }
+                      addReview();
+                    }
                   },
                   title: appLocalizations.submit,
                 ),
@@ -127,7 +185,9 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10.0),
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+
+                  },
                   child: AppText(
                     appLocalizations.orderNoGet,
                     color: AppColors.orange700,
@@ -152,11 +212,11 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (!isDriver && !(status == DeliveryState.accepted ||
-                status == DeliveryState.pending))
+                status == DeliveryState.pending || status == DeliveryState.delivered ))
               Column(
                 children: [
                   DeliveryTransporterWidget(),
-                  loading || status!= null?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
+                  loading ?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
                     deliveryState: status!,
                     time: widget.order.expectedDeliveryTime ?? estimatedDeliveryTime,
                   ),
@@ -532,14 +592,9 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                               ),
                               _buildHistoryItem(
                                 title: appLocalizations.accepted,
-                                subtitle:
-                                    status !=
-                                            DeliveryState.pending
-                                        ? 'Denis Chateau'
-                                        : null,
                                 date: status !=
                                     DeliveryState.pending && widget.order.acceptedAt!=null
-                                    ? formatDateTime(widget.order.acceptedAt!)
+                                    ? formatDateTime(DateTime.parse(widget.order.acceptedAt!))
                                     : null,
                               ),
                               _buildHistoryItem(
@@ -551,7 +606,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                                 DeliveryState.accepted &&
                                             status !=
                                                 DeliveryState.on_road)
-                                        ? widget.order.locations[0].departure
+                                        ? widget.order.locations[0].departure.length >18 ? '${widget.order.locations[0].departure.substring(0,18).trimRight()}...':widget.order.locations[0].departure
                                         : null,
                                 date:
                                     (status !=
@@ -561,7 +616,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.on_road &&
                                             widget.order.retrievedAt!=null)
-                                        ? formatDateTime(widget.order.retrievedAt!)
+                                        ? formatDateTime(DateTime.parse(widget.order.retrievedAt!))
                                         : null,
                               ),
                               _buildHistoryItem(
@@ -576,7 +631,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             status !=
                                                 DeliveryState.on_delivery
                                             )
-                                        ? widget.order.locations[0].destination
+                                        ? widget.order.locations[0].destination.length >18 ? '${widget.order.locations[0].destination.substring(0,18).trimRight()}...':widget.order.locations[0].destination
                                         : null,
                                 date:
                                     (status !=
@@ -589,7 +644,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                                             DeliveryState.on_delivery
                                         && widget.order.deliveredAt!=null
                                     )
-                                        ? formatDateTime(widget.order.deliveredAt!)
+                                        ? formatDateTime(DateTime.parse(widget.order.deliveredAt!))
                                         : null,
                               ),
                             ],

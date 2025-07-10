@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +39,8 @@ class OrderDetailsPage extends ConsumerStatefulWidget {
 class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
   bool loading = false;
-
+  OrderModel? pageOrder;
+  Timer? _timer;
   Set<Marker> _marker ={};
   Set<Polyline> _polylines = {};
   String duration = "";
@@ -44,9 +48,10 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
   void setOnRoad () async {
     final order = ref.read(orderControllerProvider);
-    FetchData f = await order.setOnRoad(widget.order.id);
-
+    FetchData f = await order.setOnRoad(pageOrder!.id);
+    logd(f);
     if (f.data != null) {
+
       if (!mounted) return;
       Loading.toast(text: "Status mis à jour", isSuccess: true);
     } else {
@@ -59,7 +64,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
   void setOnDelivery () async {
     final order = ref.read(orderControllerProvider);
-    FetchData f = await order.setOnDelivery(widget.order.id);
+    FetchData f = await order.setOnDelivery(pageOrder!.id);
 
     if (f.data != null) {
       if (!mounted) return;
@@ -74,7 +79,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
   void deliver () async {
     final order = ref.read(orderControllerProvider);
-    FetchData f = await order.deliver(widget.order.id);
+    FetchData f = await order.deliver(pageOrder!.id);
 
     if (f.data != null) {
       if (!mounted) return;
@@ -87,15 +92,31 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     }
   }
 
+  void updateOrderData() async {
+    late OrderModel newOrder ;
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.getOrderById(pageOrder!.id);
+    logd("Updated data request : $f");
+    if (f.data != null) {
+     newOrder = OrderModel.fromJson(f.data['data']);
+     if (!mounted) return;
+     setState(() {
+       pageOrder = newOrder;
+     });
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true, isSuccess: false);
+    }
+  }
+
   void mapInit () async {
     setState(() {
       loading= true;
     });
-    final orderStart = AddressModel(address: widget.order.locations[0].departure, lat: double.parse(widget.order.locations[0].departureLatitude), lng: double.parse(widget.order.locations[0].departureLongitude) );
-    final orderDestination = AddressModel(address: widget.order.locations[0].destination, lat: double.parse(widget.order.locations[0].destinationLatitude), lng: double.parse(widget.order.locations[0].destinationLongitude));
+    final orderStart = AddressModel(address: pageOrder!.locations[0].departure, lat: double.parse(pageOrder!.locations[0].departureLatitude), lng: double.parse(pageOrder!.locations[0].departureLongitude) );
+    final orderDestination = AddressModel(address: pageOrder!.locations[0].destination, lat: double.parse(pageOrder!.locations[0].destinationLatitude), lng: double.parse(pageOrder!.locations[0].destinationLongitude));
     final road = await MapService.drawRoad(orderStart, orderDestination);
 
-    logd("le condtenu de $road");
     setState(() {
       loading = false;
     });
@@ -110,15 +131,12 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
             width: 3,
           ),
         );
-        final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
+        final arrivalTime = pageOrder!.createdAt.add(Duration(seconds: road["durationInSecond"]));
         duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
       });
 
-
-      logd("le contenu de _marker $_marker _polylines ${_polylines}");
     }else{
       if(!mounted)return;
-
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
     }
 
@@ -126,9 +144,21 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
 @override
   void initState() {
-
-    super.initState();
+    setState(() {
+      pageOrder = widget.order;
+    });
     mapInit();
+    _timer = Timer.periodic(Duration(minutes: 1), (timer) {
+      updateOrderData();
+    });
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -136,10 +166,10 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     final appLocalizations = AppLocalizations.of(context)!;
 
     final DeliveryState status;
-    if(widget.order.isReserved ==1 && widget.order.status == "pending"){
+    if(pageOrder!.isReserved ==1 && pageOrder!.status == "pending"){
       status = DeliveryState.reservation;
     }else{
-      status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
+      status = DeliveryState.values.firstWhere((e)=>e.name == pageOrder!.status);
     }
     return Scaffold(
       appBar: AppBar(
@@ -166,7 +196,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
             child:
                 (/*status == DeliveryState.pending ||*/
                         status == DeliveryState.accepted)
-                    ? OrderDetailsBody( order: widget.order,)
+                    ? OrderDetailsBody( order: pageOrder!,)
                     : Stack(
                       children: [
                         Container(
@@ -179,7 +209,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                             ),
                           ),
                           child: GoogleMap(
-                              initialCameraPosition: CameraPosition(target: LatLng(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude))),
+                              initialCameraPosition: CameraPosition(target: LatLng(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude))),
                               markers: _marker,
                               polylines: _polylines,
                             onMapCreated: (controller){
@@ -188,8 +218,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                                 });
 
                                 updateCameraLocation(
-                                  LatLng(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
-                                  LatLng(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude)),
+                                  LatLng(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude)),
+                                  LatLng(double.parse(pageOrder!.locations[0].destinationLatitude), double.parse(pageOrder!.locations[0].destinationLongitude)),
                                   controller,);                      
                             },
 
@@ -236,7 +266,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                                               ),
                                             ),
                                             OrderDetailsBody(
-                                              order: widget.order,
+                                              order: pageOrder!,
                                             ),
                                           ],
                                         ),
@@ -251,7 +281,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
           if (isDriver &&
               (status == DeliveryState.pending ||
                   status == DeliveryState.accepted ||
-                  status == DeliveryState.on_delivery
+                  status == DeliveryState.on_delivery||
+                  status == DeliveryState.on_road
                   ))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
@@ -264,25 +295,20 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                       onSlideEnd: () async {
                         if(status == DeliveryState.pending) {
                           Loading.show();
-                          await acceptOrder(ref, widget.order.id,userTransporter.id, context.mounted, context, appLocalizations);
+                          await acceptOrder(ref, pageOrder!.id,userTransporter.id, context.mounted, context, appLocalizations);
                           Loading.dismiss();
                         } else if (status == DeliveryState.accepted) {
                           Loading.show();
                           setOnRoad();
                           Loading.dismiss();
-                          //  context.go(AppRoute.getOrder, extra: order);
                         } else if (status == DeliveryState.on_road) {
                           Loading.show();
                           setOnDelivery();
                           Loading.dismiss();
-                          //   context.go(AppRoute.receiveOrder, extra: order);
                         } else if (status == DeliveryState.on_delivery) {
                           Loading.show();
                           deliver();
                           Loading.dismiss();
-                          if(!context.mounted) return;
-                          context.go(AppRoute.startUpView);
-                          //   context.go(AppRoute.receiveOrder, extra: order);
                         }
                       },
                       title: slideTitle(context, state: status),
@@ -311,8 +337,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       TrackingOrderService().createTrackingOrder(
           orderId: orderId,
           transporterId:transporterId,
-          departure: GeoPoint(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
-          destination: GeoPoint(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude))
+          departure: GeoPoint(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude)),
+          destination: GeoPoint(double.parse(pageOrder!.locations[0].destinationLatitude), double.parse(pageOrder!.locations[0].destinationLongitude))
       );
       
       if (!mounted) return;
@@ -330,8 +356,10 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
         return appLocalizations.slideToAccept;
       case DeliveryState.accepted:
         return appLocalizations.slideToGet;
-      case DeliveryState.on_delivery:
+        case DeliveryState.on_road:
         return appLocalizations.slideToReceive;
+      case DeliveryState.on_delivery:
+        return appLocalizations.slideToDelivered;
       default:
         return '';
     }

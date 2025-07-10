@@ -32,9 +32,9 @@ class OrderModel {
   dynamic photo2Url;
   int helpLoading;
   String status;
-  DateTime? acceptedAt;
-  DateTime? retrievedAt;
-  DateTime? deliveredAt;
+  String? acceptedAt;
+  String? retrievedAt;
+  String? deliveredAt;
   int isReserved;
   dynamic expectedDeliveryDate;
   dynamic expectedDeliveryTime;
@@ -54,6 +54,7 @@ class OrderModel {
   OrderNature nature;
   List<OrderConstituant> constituants;
   List<LocationModel> locations;
+  List<Review> reviews;
 
   OrderModel({
     required this.id,
@@ -98,6 +99,7 @@ class OrderModel {
     required this.nature,
     required this.constituants,
     required this.locations,
+    required this.reviews
   });
 
   OrderModel copyWith({
@@ -121,9 +123,9 @@ class OrderModel {
     dynamic photo2Url,
     int? helpLoading,
     String? status,
-    DateTime? acceptedAt,
-    DateTime? retrievedAt,
-    DateTime? deliveredAt,
+    String? acceptedAt,
+    String? retrievedAt,
+    String? deliveredAt,
     int? isReserved,
     dynamic expectedDeliveryDate,
     dynamic expectedDeliveryTime,
@@ -144,6 +146,7 @@ class OrderModel {
     OrderNature? nature,
     List<OrderConstituant>? constituants,
     List<LocationModel>? locations,
+    List<Review>? reviews
   }) =>
       OrderModel(
         id: id ?? this.id,
@@ -188,6 +191,7 @@ class OrderModel {
         nature: nature ?? this.nature,
         constituants: constituants ?? this.constituants,
         locations: locations ?? this.locations,
+        reviews: reviews ?? this.reviews
       );
 
   factory OrderModel.fromJson(Map<String, dynamic> json) => OrderModel(
@@ -233,6 +237,7 @@ class OrderModel {
     nature: OrderNature.fromJson(json["nature"]),
     constituants: List<OrderConstituant>.from(json["constituants"].map((x) => OrderConstituant.fromJson(x))),
     locations: List<LocationModel>.from(json["locations"].map((x) => LocationModel.fromJson(x))),
+    reviews: List<Review>.from(json["reviews"].map((x)=> Review.fromJson(x)))
   );
 
   Map<String, dynamic> toJson() => {
@@ -278,6 +283,7 @@ class OrderModel {
     "nature": nature.toJson(),
     "constituants": List<dynamic>.from(constituants.map((x) => x.toJson())),
     "locations": List<dynamic>.from(locations.map((x) => x.toJson())),
+    "reviews": List<dynamic>.from(reviews.map((x)=>x.toJson()))
   };
 }
 
@@ -362,5 +368,47 @@ class OrderNature {
     "description": description,
     "image_url": imageUrl,
 
+  };
+
+}
+
+class Review {
+  String id;
+  String content;
+  int rating;
+  String userId;
+
+  Review({
+    required this.id,
+    required this.content,
+    required this.rating,
+    required this.userId,
+  });
+
+  Review copyWith({
+    String? id,
+    String? content,
+    int? rating,
+    String? userId,
+  }) =>
+      Review(
+        id: id ?? this.id,
+        content: content ?? this.content,
+        rating: rating ?? this.rating,
+        userId: userId ?? this.userId,
+      );
+
+  factory Review.fromJson(Map<String, dynamic> json) => Review(
+    id: json["id"],
+    content: json["content"],
+    rating: json["rating"],
+    userId: json["user_id"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "content": content,
+    "rating": rating,
+    "user_id": userId,
   };
 }

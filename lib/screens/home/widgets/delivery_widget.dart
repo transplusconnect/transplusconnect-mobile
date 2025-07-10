@@ -46,7 +46,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
       final orderDestination = AddressModel(address: widget.order.locations[0].destination, lat: double.parse(widget.order.locations[0].destinationLatitude), lng: double.parse(widget.order.locations[0].destinationLongitude));
       final road = await MapService.drawRoad(orderStart, orderDestination);
 
-      logd("le condtenu de $road");
       setState(() {
         loading = false;
       });
@@ -64,9 +63,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
           final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
           duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
         });
-
-
-        logd("le contenu de _marker $_marker _polylines ${_polylines}");
       }else{
         if(!mounted)return;
 
@@ -121,8 +117,8 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
               loading
                   ? Center(child: CircularProgressIndicator())
                   :SizedBox(
-                height: 50.h,
-                width: 50.w,
+                height: 30.h,
+                width: 100.w,
                 child: GoogleMap(
                   initialCameraPosition: CameraPosition(
                     target: LatLng( double.parse(widget.order.locations[0].departureLatitude),double.parse(widget.order.locations[0].departureLongitude)),
@@ -139,8 +135,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                       controller,
                     );
                     },
-                  myLocationEnabled: false,
-                  myLocationButtonEnabled: false,
                   markers: _marker,
                   polylines: _polylines,
 

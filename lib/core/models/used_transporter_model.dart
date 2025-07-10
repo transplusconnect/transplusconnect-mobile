@@ -12,7 +12,8 @@ class UserTransporterModel {
   String id;
   User user;
   dynamic ribNumber;
-  String identityCardUrl;
+  String identityCardFrontUrl;
+  String identityCardBackUrl;
   String facialPhotoUrl;
   String licenceFileUrl;
   String grayCardFileUrl;
@@ -28,7 +29,8 @@ class UserTransporterModel {
     required this.id,
     required this.user,
     required this.ribNumber,
-    required this.identityCardUrl,
+    required this.identityCardFrontUrl,
+    required this.identityCardBackUrl,
     required this.facialPhotoUrl,
     required this.licenceFileUrl,
     required this.grayCardFileUrl,
@@ -45,7 +47,8 @@ class UserTransporterModel {
     String? id,
     User? user,
     dynamic ribNumber,
-    String? identityCardUrl,
+    String? identityCardFrontUrl,
+    String? identityCardBackUrl,
     String? facialPhotoUrl,
     String? licenceFileUrl,
     String? grayCardFileUrl,
@@ -61,7 +64,8 @@ class UserTransporterModel {
         id: id ?? this.id,
         user: user ?? this.user,
         ribNumber: ribNumber ?? this.ribNumber,
-        identityCardUrl: identityCardUrl ?? this.identityCardUrl,
+        identityCardFrontUrl: identityCardFrontUrl ?? this.identityCardFrontUrl,
+        identityCardBackUrl: identityCardBackUrl ?? this.identityCardBackUrl,
         facialPhotoUrl: facialPhotoUrl ?? this.facialPhotoUrl,
         licenceFileUrl: licenceFileUrl ?? this.licenceFileUrl,
         grayCardFileUrl: grayCardFileUrl ?? this.grayCardFileUrl,
@@ -78,7 +82,8 @@ class UserTransporterModel {
     id: json["id"],
     user: User.fromJson(json["user"]),
     ribNumber: json["rib_number"],
-    identityCardUrl: json["identity_card_url"],
+    identityCardFrontUrl: json["identity_card_front_url"],
+    identityCardBackUrl: json["identity_card_back_url"],
     facialPhotoUrl: json["facial_photo_url"],
     licenceFileUrl: json["licence_file_url"],
     grayCardFileUrl: json["gray_card_file_url"],
@@ -95,7 +100,8 @@ class UserTransporterModel {
     "id": id,
     "user": user.toJson(),
     "rib_number": ribNumber,
-    "identity_card_url": identityCardUrl,
+    "identity_card_front_url": identityCardFrontUrl,
+    "identity_card_back_url" : identityCardBackUrl,
     "facial_photo_url": facialPhotoUrl,
     "licence_file_url": licenceFileUrl,
     "gray_card_file_url": grayCardFileUrl,

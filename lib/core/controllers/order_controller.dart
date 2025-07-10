@@ -95,4 +95,20 @@ class OrderController {
     return f;
   }
 
+  Future<FetchData> addReview(String content, int rating, String order_id) async{
+    //This method will add a review on an order
+
+    FetchData f = FetchData(data: null, error: null);
+    Map<String,dynamic> data = {
+      "content":content,
+      "rating":rating,
+      "order_id":order_id
+    };
+
+    f = await ref.read(orderRepositoryProvider).addReview(data);
+    return f;
+  }
+
+
+
 }

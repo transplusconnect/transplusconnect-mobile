@@ -29,10 +29,11 @@ class ApiRoute {
   static String getOrderLocations(String id) => 'orders/$id/locations';
   static String acceptOrder(String id)=>'orders/$id/assign-transporter';
   static String setOnRoad(String id)=>'orders/$id/status/on_road';
-  static String setOnDelivery(String id)=>'orders/$id/status/on_delivered';
+  static String setOnDelivery(String id)=>'orders/$id/status/on_delivery';
   static String deliver(String id)=>'orders/$id/status/delivered';
   static String getPendingOrders = 'orders/pending';
   static String getCurrentTransporterAssignedOrders = 'current-transporter/orders';
+  static String addReview ='reviews';
 
 
 
@@ -43,6 +44,12 @@ class ApiRoute {
 
   // notifications routes
   static String notifications = 'notifications';
+  static String notification(String id) => 'notifications/$id';
+  static String unreadNotifications = 'notifications/unread';
+  static String readNotifications = 'notifications/read';
+  static String markAllNotificationsAsRead = 'notifications/read/all';
+  static String markNotificationAsRead(String id) => 'notifications/$id/read';
+  static String markNotificationAsUnread(String id)=>'notifications/$id/unread';
 
   // users routes
   static String users = 'users';
