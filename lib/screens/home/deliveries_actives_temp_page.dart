@@ -46,14 +46,36 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
 
   }
 
+  void updateOrdersPeriodically() async{
+    List<OrderModel> newOrders = [];
+    final order = ref.read(orderControllerProvider);
+    FetchData f = await order.getOrders();
+    if(f.data!=null){
+      newOrders = orderModelFromJson(jsonEncode(f.data['data']));
+      newOrders = newOrders.take(6).toList();
+      setState(() {
+          orders = newOrders;
+      });
+    }else{
+      if(!mounted)return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
+
   @override
   void initState() {
-
+    super.initState();
     getUserOrders();
     _timer = Timer.periodic(Duration(minutes: 1), (timer) {
-      getUserOrders();
+      updateOrdersPeriodically();
     });
-    super.initState();
+
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override

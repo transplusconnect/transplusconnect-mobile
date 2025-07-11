@@ -32,6 +32,9 @@ class OrderModel {
   dynamic photo2Url;
   int helpLoading;
   String status;
+  String? acceptedAt;
+  String? retrievedAt;
+  String? deliveredAt;
   int isReserved;
   dynamic expectedDeliveryDate;
   dynamic expectedDeliveryTime;
@@ -51,6 +54,7 @@ class OrderModel {
   OrderNature nature;
   List<OrderConstituant> constituants;
   List<LocationModel> locations;
+  List<Review> reviews;
 
   OrderModel({
     required this.id,
@@ -73,6 +77,9 @@ class OrderModel {
     required this.photo2Url,
     required this.helpLoading,
     required this.status,
+    required this.acceptedAt,
+    required this.retrievedAt,
+    required this.deliveredAt,
     required this.isReserved,
     required this.expectedDeliveryDate,
     required this.expectedDeliveryTime,
@@ -92,6 +99,7 @@ class OrderModel {
     required this.nature,
     required this.constituants,
     required this.locations,
+    required this.reviews
   });
 
   OrderModel copyWith({
@@ -115,6 +123,9 @@ class OrderModel {
     dynamic photo2Url,
     int? helpLoading,
     String? status,
+    String? acceptedAt,
+    String? retrievedAt,
+    String? deliveredAt,
     int? isReserved,
     dynamic expectedDeliveryDate,
     dynamic expectedDeliveryTime,
@@ -135,6 +146,7 @@ class OrderModel {
     OrderNature? nature,
     List<OrderConstituant>? constituants,
     List<LocationModel>? locations,
+    List<Review>? reviews
   }) =>
       OrderModel(
         id: id ?? this.id,
@@ -157,6 +169,9 @@ class OrderModel {
         photo2Url: photo2Url ?? this.photo2Url,
         helpLoading: helpLoading ?? this.helpLoading,
         status: status ?? this.status,
+        acceptedAt: acceptedAt ?? this.acceptedAt,
+        deliveredAt: deliveredAt ?? this.deliveredAt,
+        retrievedAt: retrievedAt ?? this.retrievedAt,
         isReserved: isReserved ?? this.isReserved,
         expectedDeliveryDate: expectedDeliveryDate ?? this.expectedDeliveryDate,
         expectedDeliveryTime: expectedDeliveryTime ?? this.expectedDeliveryTime,
@@ -176,6 +191,7 @@ class OrderModel {
         nature: nature ?? this.nature,
         constituants: constituants ?? this.constituants,
         locations: locations ?? this.locations,
+        reviews: reviews ?? this.reviews
       );
 
   factory OrderModel.fromJson(Map<String, dynamic> json) => OrderModel(
@@ -199,6 +215,9 @@ class OrderModel {
     photo2Url: json["photo_2_url"],
     helpLoading: json["help_loading"],
     status: json["status"],
+    acceptedAt: json["accepted_at"],
+    retrievedAt: json["retrieved_at"],
+    deliveredAt: json["delivered_at"],
     isReserved: json["is_reserved"],
     expectedDeliveryDate: json["expected_delivery_date"],
     expectedDeliveryTime: json["expected_delivery_time"],
@@ -218,6 +237,7 @@ class OrderModel {
     nature: OrderNature.fromJson(json["nature"]),
     constituants: List<OrderConstituant>.from(json["constituants"].map((x) => OrderConstituant.fromJson(x))),
     locations: List<LocationModel>.from(json["locations"].map((x) => LocationModel.fromJson(x))),
+    reviews: List<Review>.from(json["reviews"].map((x)=> Review.fromJson(x)))
   );
 
   Map<String, dynamic> toJson() => {
@@ -241,6 +261,9 @@ class OrderModel {
     "photo_2_url": photo2Url,
     "help_loading": helpLoading,
     "status": status,
+    "accepted_at" : acceptedAt,
+    "retrieved_at" : retrievedAt,
+    "delivered_at" : deliveredAt,
     "is_reserved": isReserved,
     "expected_delivery_date": expectedDeliveryDate,
     "expected_delivery_time": expectedDeliveryTime,
@@ -260,6 +283,7 @@ class OrderModel {
     "nature": nature.toJson(),
     "constituants": List<dynamic>.from(constituants.map((x) => x.toJson())),
     "locations": List<dynamic>.from(locations.map((x) => x.toJson())),
+    "reviews": List<dynamic>.from(reviews.map((x)=>x.toJson()))
   };
 }
 
@@ -344,5 +368,47 @@ class OrderNature {
     "description": description,
     "image_url": imageUrl,
 
+  };
+
+}
+
+class Review {
+  String id;
+  String content;
+  int rating;
+  String userId;
+
+  Review({
+    required this.id,
+    required this.content,
+    required this.rating,
+    required this.userId,
+  });
+
+  Review copyWith({
+    String? id,
+    String? content,
+    int? rating,
+    String? userId,
+  }) =>
+      Review(
+        id: id ?? this.id,
+        content: content ?? this.content,
+        rating: rating ?? this.rating,
+        userId: userId ?? this.userId,
+      );
+
+  factory Review.fromJson(Map<String, dynamic> json) => Review(
+    id: json["id"],
+    content: json["content"],
+    rating: json["rating"],
+    userId: json["user_id"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "content": content,
+    "rating": rating,
+    "user_id": userId,
   };
 }

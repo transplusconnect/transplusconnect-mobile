@@ -46,7 +46,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
       final orderDestination = AddressModel(address: widget.order.locations[0].destination, lat: double.parse(widget.order.locations[0].destinationLatitude), lng: double.parse(widget.order.locations[0].destinationLongitude));
       final road = await MapService.drawRoad(orderStart, orderDestination);
 
-      logd("le condtenu de $road");
       setState(() {
         loading = false;
       });
@@ -64,9 +63,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
           final arrivalTime = widget.order.createdAt.add(Duration(seconds: road["durationInSecond"]));
           duration = '${arrivalTime.hour}:${arrivalTime.minute.toString().padLeft(2,'0')}';
         });
-
-
-        logd("le contenu de _marker $_marker _polylines ${_polylines}");
       }else{
         if(!mounted)return;
 
@@ -82,7 +78,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
     // TODO: implement initState
     super.initState();
     mapInit();
-    if(widget.order.isReserved ==1){
+    if(widget.order.isReserved ==1 && widget.order.status=="pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -121,8 +117,8 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
               loading
                   ? Center(child: CircularProgressIndicator())
                   :SizedBox(
-                height: 50.h,
-                width: 50.w,
+                height: 30.h,
+                width: 100.w,
                 child: GoogleMap(
                   initialCameraPosition: CameraPosition(
                     target: LatLng( double.parse(widget.order.locations[0].departureLatitude),double.parse(widget.order.locations[0].departureLongitude)),
@@ -139,8 +135,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                       controller,
                     );
                     },
-                  myLocationEnabled: false,
-                  myLocationButtonEnabled: false,
                   markers: _marker,
                   polylines: _polylines,
 
@@ -207,13 +201,12 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
 
 enum DeliveryState {
   pending, // En attente
-  processing, // En cours
-  delivered, // Livré
   accepted, // Accepté
+  on_road ,// Réservation
   on_delivery, // En chemin
-  receive, // Récupérer
+  delivered, // Livré
   reservation,
-  on_road// Réservation
+
 }
 
 // delivery state to color
@@ -223,8 +216,6 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
       return AppColors.red500;
     case DeliveryState.on_road:
       return AppColors.brown;
-    case DeliveryState.processing:
-      return AppColors.orange600;
     case DeliveryState.reservation:
       return AppColors.orange600;
     case DeliveryState.delivered:
@@ -232,9 +223,7 @@ Color deliveryStateToColor(DeliveryState deliveryState) {
     case DeliveryState.accepted:
       return AppColors.indigo;
     case DeliveryState.on_delivery:
-      return AppColors.brown;
-    case DeliveryState.receive:
-      return AppColors.purple;
+      return AppColors.orange600;
   }
 }
 
@@ -250,19 +239,14 @@ String deliveryStateToString(
     case DeliveryState.delivered:
       return AppLocalizations.of(context)!.delivered;
 
-    case DeliveryState.processing:
+    case DeliveryState.on_delivery:
       return AppLocalizations.of(context)!.inProgess;
 
-    case DeliveryState.on_delivery:
-      return AppLocalizations.of(context)!.inRoad;
     case DeliveryState.on_road:
       return AppLocalizations.of(context)!.inRoad;
 
     case DeliveryState.pending:
       return AppLocalizations.of(context)!.inAttent;
-
-    case DeliveryState.receive:
-      return AppLocalizations.of(context)!.recover;
 
     case DeliveryState.reservation:
       return AppLocalizations.of(context)!.reservation;

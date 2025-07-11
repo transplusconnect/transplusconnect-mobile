@@ -119,7 +119,12 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                     ),
                   ),
 
-                  CircularAppBarBotton(iconSvg: Assets.svgs.notification),
+                  CircularAppBarBotton(
+                    iconSvg: Assets.svgs.notification,
+                    onTap: () {
+                      context.go(AppRoute.notifications);
+                    },
+                  ),
                 ],
               ),
             ),

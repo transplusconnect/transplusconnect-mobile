@@ -48,7 +48,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
       orders.map((e)=>{
         if (e.status == 'pending'){
           pendingOrders.add(e)
-        }else if (e.status == 'processing' || e.status == 'on_delivery' || e.isReserved == 1){
+        }else if (e.status == 'on_road' || e.status == 'on_delivery' ){
           inProgressOrders.add(e)
         }
       });

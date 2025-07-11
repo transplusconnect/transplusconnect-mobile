@@ -2,6 +2,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/models/notification_model.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/screens/auth/login_screen.dart';
 import 'package:transplusconnect/screens/auth/mail_verification_screen.dart';
@@ -56,7 +57,7 @@ final myGoRouter = GoRouter(
                   path: 'details',
                   builder:
                       (context, state) => NotificationDetailsPage(
-                        type: state.extra! as NotificationType,
+                        notification: state.extra as NotificationModel ,
                       ),
                 ),
               ],

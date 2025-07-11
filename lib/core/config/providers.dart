@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/api_route.dart';
 import 'package:transplusconnect/core/controllers/nature_controller.dart';
+import 'package:transplusconnect/core/controllers/notification_controller.dart';
 import 'package:transplusconnect/core/controllers/payment_controller.dart';
 import 'package:transplusconnect/core/controllers/transporter_controller.dart';
 import 'package:transplusconnect/core/controllers/user_controller.dart';
@@ -15,6 +16,7 @@ import 'package:transplusconnect/core/notifiers/pending_order_notifier.dart';
 import 'package:transplusconnect/core/notifiers/transporter_notifier.dart';
 import 'package:transplusconnect/core/notifiers/used_transporter_model.dart';
 import 'package:transplusconnect/core/repositories/nature_repository.dart';
+import 'package:transplusconnect/core/repositories/notification_repository.dart';
 import 'package:transplusconnect/core/repositories/payment_repository.dart';
 import 'package:transplusconnect/core/repositories/transporter_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
@@ -35,7 +37,7 @@ final userRepository = Provider((ref) => UserRepository(ref));
 final natureRepository = Provider((ref) => NatureRepository(ref));
 final orderRepositoryProvider = Provider((ref) => OrderRepository(ref));
 final paymentRepositoryProvider = Provider((ref) => PaymentRepository(ref));
-
+final notificationRepositoryProvider = Provider((ref)=>NotificationRepository(ref));
 
 final transporterRepository = Provider((ref) => TransporterRepository(ref));
 
@@ -45,7 +47,7 @@ final natureController = Provider((ref) => NatureController(ref));
 final orderControllerProvider = Provider((ref) => OrderController(ref));
 final transporterController = Provider((ref) => TransporterController(ref));
 final paymentControllerProvider = Provider((ref) => PaymentController(ref));
-
+final notificationController = Provider((ref)=>NotificationController(ref));
 
 // notifier
 final transporterStateNotifier =

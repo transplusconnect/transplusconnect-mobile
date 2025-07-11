@@ -1,28 +1,54 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
+import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/models/notification_model.dart';
+import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/date.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class NotificationItem extends StatelessWidget {
-  const NotificationItem({super.key, required this.type});
-  final NotificationType type;
+import '../../../core/utils/loading.dart';
 
+class NotificationItem extends ConsumerStatefulWidget {
+  const NotificationItem({super.key, required this.notification});
+  final NotificationModel notification;
+
+  @override
+  ConsumerState<NotificationItem> createState() => _NotificationItemState();
+}
+
+class _NotificationItemState extends ConsumerState<NotificationItem> {
+  OrderModel? order;
+
+  Future<void> getOrder(String id) async{
+    final orderController = ref.read(orderControllerProvider);
+    FetchData f = await orderController.getOrderById(id);
+
+    if(f.data!=null){
+      order = OrderModel.fromJson(f.data['data']);
+    }else{
+      if(!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-
+    final type = NotificationType.values.firstWhere((value)=>value.name == widget.notification.type);
     return Column(
       children: [
         Stack(
           children: [
             ListTile(
               onTap: () {
-                context.go(AppRoute.notificationDetails, extra: type);
+                context.go(AppRoute.notificationDetails, extra: widget.notification);
               },
               leading: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -35,116 +61,34 @@ class NotificationItem extends StatelessWidget {
                       color: AppColors.black50,
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image:
-                            type == NotificationType.orderAccepted
-                                ? Assets.images.person.provider()
-                                : Assets.icons.logoOrange.provider(),
+                        image: Assets.icons.logoOrange.provider(),
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
                 ],
               ),
+
               title:
-                  type == NotificationType.account
-                      ? Text.rich(
-                        TextSpan(
-                          text: 'New Account',
-                          children: [
-                            TextSpan(
-                              text: ' created',
-                              style: TextStyle(fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: AppColors.black500,
-                          ),
-                        ),
-                      )
-                      : type == NotificationType.orderAccepted
-                      ? Text.rich(
-                        TextSpan(
-                          text: 'Dennis Nedry',
-                          children: [
-                            TextSpan(
-                              text: ' accepted your order ',
-                              style: TextStyle(fontWeight: FontWeight.w400),
-                            ),
-                            TextSpan(
-                              text: 'Isla Nublar SOC2 compliance report',
-                            ),
-                          ],
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: AppColors.black500,
-                          ),
-                        ),
-                      )
-                      : type == NotificationType.invoice
-                      ? Column(
+                    Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text.rich(
                             TextSpan(
-                              text: 'The invoice for your order ',
+                              text: widget.notification.title,
                               style: TextStyle(
                                 fontSize: 14,
                                 color: AppColors.black500,
+                                fontWeight: FontWeight.w500,
                               ),
-
-                              children: [
-                                TextSpan(
-                                  text: 'ord65432',
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                TextSpan(text: ' is ready. Check it out !'),
-                              ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: Row(
-                              children: [
-                                Assets.svgs.file.svg(),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                  ),
-                                  child: AppText('EY_review.pdf'),
-                                ),
-                                AppText(
-                                  '2mb',
-                                  color: AppColors.black200,
-                                  weight: FontWeight.w500,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      )
-                      : Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text.rich(
-                            TextSpan(
-                              text: 'You have a new order nearby to ',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: AppColors.black500,
-                              ),
-
-                              children: [
-                                TextSpan(
-                                  text: 'Angers 02 rue',
-                                  style: TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Padding(
+                          (type == NotificationType.order_accepted ||
+                              type == NotificationType.order_delivered ||
+                          type == NotificationType.new_order ||
+                          type == NotificationType.order_on_delivery ||
+                          type == NotificationType.order_delivered)
+                              ?Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
@@ -154,30 +98,29 @@ class NotificationItem extends StatelessWidget {
                                     padding: const EdgeInsets.only(right: 10),
                                     child: AppButton(
                                       width: 150,
-                                      onPressed: () {},
-                                      title: appLocalizations.approve,
+                                      onPressed: () async {
+                                        if(widget.notification.data.orderId!=null){
+                                          await getOrder(widget.notification.data.orderId!);
+                                          if(!mounted) return;
+                                          context.go(AppRoute.orderDetails, extra: order);
+                                        }
+                                      },
+                                      title: "Voir",
                                     ),
-                                  ),
-                                  AppButton(
-                                    width: 150,
-                                    backgroundColor: Colors.white,
-                                    borderColor: AppColors.orange700,
-                                    onPressed: () {},
-                                    title: appLocalizations.decline,
                                   ),
                                 ],
                               ),
                             ),
-                          ),
+                          ):SizedBox(),
                         ],
                       ),
-              subtitle: const Text(
-                'Last Wednesday at 9:42 AM',
+              subtitle: Text(
+                formatDateTime(widget.notification.createdAt),
                 style: TextStyle(fontSize: 14, color: AppColors.black300),
               ),
             ),
 
-            Positioned(
+            widget.notification.readAt==null ?Positioned(
               left: 3.5.w,
               top: 6,
               child: Container(
@@ -189,7 +132,7 @@ class NotificationItem extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-            ),
+            ):SizedBox(),
           ],
         ),
         Padding(
@@ -205,4 +148,12 @@ class NotificationItem extends StatelessWidget {
   }
 }
 
-enum NotificationType { account, orderAccepted, invoice, newOrder }
+enum NotificationType {
+  activation_sucess,
+  order_on_road,
+  order_accepted,
+  order_on_delivery,
+  order_delivered,
+  new_order,
+  activation_failed,
+}

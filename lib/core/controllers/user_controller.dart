@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
+import 'package:transplusconnect/core/utils/storage_manager.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 
 class UserController {
@@ -94,7 +96,8 @@ class UserController {
       "password" : password,
       "phone_number":phone,
       if(isDriver) 'role': 'Driver',
-      "avatar" : null
+      "avatar" : null,
+      "fcm_token":StorageManager.retrieveStringValue(AppConstants.FCMTOKEN)
     };
 
     logd(data);
