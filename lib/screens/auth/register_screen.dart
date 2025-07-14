@@ -81,7 +81,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         if(fSocialRegister.data!=null){
           StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, fSocialRegister.data["access_token"]);
           StorageManager.saveStringValue(AppConstants.USERID, fSocialRegister.data["user"]["id"]);
-          UserModel userModel = UserModel.fromJson(f.data['user']);
+          UserModel userModel = UserModel.fromJson(fSocialRegister.data['user']);
 
 
           await ref.read(userStateNotifier.notifier).initState(userModel);
@@ -106,6 +106,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           } else {
             context.go(AppRoute.startUpView);
           }
+        }else if(fSocialRegister.error == "already-used"){
+          Loading.toast(text: "Mail déja en cours d'utilisation");
         }else{
           if (!mounted) return;
           Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
@@ -114,6 +116,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       if (!mounted) return;
         Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
+    } else if (f.error == "already-used" ){
+      Loading.toast(text: " Mail déja en cours d'utilisation");
     }else{
       Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }

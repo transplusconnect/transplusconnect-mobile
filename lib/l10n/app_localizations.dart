@@ -1208,6 +1208,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre compte n\'est pas encore validé'**
   String get accountNotValidated;
+
+  /// No description provided for @task.
+  ///
+  /// In fr, this message translates to:
+  /// **'Task'**
+  String get task;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

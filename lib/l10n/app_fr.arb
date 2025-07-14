@@ -189,5 +189,6 @@
     "logoutMsg": "voulez-vous vraiment vous déconnecter ?",
     "cancel": "Annuler",
     "userInfosChangeSuccessfull": "Mise à jour de vos informations éffectuée avec succès",
-    "accountNotValidated": "Votre compte n'est pas encore validé"
+    "accountNotValidated": "Votre compte n'est pas encore validé",
+    "task": "Task"
 }

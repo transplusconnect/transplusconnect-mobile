@@ -571,4 +571,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountNotValidated => 'Votre compte n\'est pas encore validé';
+
+  @override
+  String get task => 'Task';
 }
