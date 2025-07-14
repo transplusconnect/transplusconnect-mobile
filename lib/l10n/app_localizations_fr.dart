@@ -474,10 +474,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get slideToDelivered => 'Colis livré !!!';
 
   @override
-  String get recoveryAddress => 'Adresse de récupération';
+  String get recoveryAddress => 'Point de départ';
 
   @override
-  String get destinationPointAddress => 'Adresse du point de destination';
+  String get destinationPointAddress => 'Destination';
 
   @override
   String get noAccountFound => 'Aucun compte n\'est associé à ce mail';
@@ -571,4 +571,237 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountNotValidated => 'Votre compte n\'est pas encore validé';
+
+  @override
+  String get loadingInProgress => 'En cours ...';
+
+  @override
+  String stepProgress(Object step) {
+    return '$step/4';
+  }
+
+  @override
+  String get stepOneTitle => 'Point de départ et destination';
+
+  @override
+  String get stepTwoTitle => 'Détails du colis';
+
+  @override
+  String get stepThreeTitle => 'Paiement';
+
+  @override
+  String get stepFourTitle => 'Récapitulatif de la livraison';
+
+  @override
+  String get defineStartEnd => 'Définissez le point de départ et la destination de votre colis';
+
+  @override
+  String get currentLocation => 'Ma position actuelle';
+
+  @override
+  String get chooseDestination => 'Choisir la destination';
+
+  @override
+  String get continue => 'Continuer';
+
+  @override
+  String get pleaseSelectAddresses => 'Veuillez choisir les adresses de départ et de destination';
+
+  @override
+  String get distance => 'Distance';
+
+  @override
+  String get priceEstimation => 'Estimation du prix';
+
+  @override
+  String get chooseDropoff => 'Choisir la destination';
+
+  @override
+  String get chooseBothAddresses => 'Veuillez choisir les adresses de départ et de destination';
+
+  @override
+  String get estimatedDistance => 'Distance estimée';
+
+  @override
+  String get estimatedPrice => 'Estimation du prix';
+
+  @override
+  String get box => 'Entrez les détails descriptifs de votre colis';
+
+  @override
+  String get pickupPoint => 'Point de retrait';
+
+  @override
+  String get dropoffPoint => 'Point de destination';
+
+  @override
+  String get continueButton => 'Continuer';
+
+  @override
+  String get notSpecified => 'Non spécifié';
+
+  @override
+  String get height => 'Hauteur :';
+
+  @override
+  String get length => 'Longueur :';
+
+  @override
+  String get width => 'Largeur :';
+
+  @override
+  String get deliveryCost => 'Coût de la livraison';
+
+  @override
+  String get totalPayment => 'Paiement total';
+
+  @override
+  String get confirmAndPay => 'Confirmer et payer';
+
+  @override
+  String get logStepArrived => 'Je suis venu ici';
+
+  @override
+  String get paymentSuccessToast => 'Paiement effectué avec succès';
+
+  @override
+  String get paymentInitError => 'Une erreur s\'est produite lors de l\'initialisation du paiement';
+
+  @override
+  String get natureQuestion => 'Quelle est la nature de votre colis ? (plusieurs choix sont possibles)';
+
+  @override
+  String get searchPlaceholder => 'Rechercher le lieu';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get forward => 'Suivant';
+
+  @override
+  String get maxPhotosMessage => 'Vous pouvez ajouter au maximum deux photos.';
+
+  @override
+  String get imageTooLarge => 'L\'image dépasse 2 Mo';
+
+  @override
+  String get reservationDatePastError => 'La date de réservation ne peut pas être dans le passé';
+
+  @override
+  String get categoryLabel => 'Catégorie';
+
+  @override
+  String get natureLabel => 'Nature';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get dayTime => 'Heure du jour';
+
+  @override
+  String get recoveryDate => 'Date de récupération';
+
+  @override
+  String get recoveryDateTime => 'Date & heure de récupération';
+
+  @override
+  String get scheduleOrder => 'Planifier cette commande';
+
+  @override
+  String get floorNumberLabel => 'Nombre d\'étage sans ascenseur à gravir';
+
+  @override
+  String get camera => 'Caméra';
+
+  @override
+  String get browse => 'Parcourir';
+
+  @override
+  String get maxPhotos => 'Deux photos maximum';
+
+  @override
+  String get add => 'Ajouter';
+
+  @override
+  String get dimensionsTitle => 'Dimensions approximatives des objets les plus grands-(cm)';
+
+  @override
+  String get volumeRange => 'Plage du volume';
+
+  @override
+  String get estimatedVolume => 'Volume total estimé';
+
+  @override
+  String get estimatedWeightRange => 'Plage du poids estimé';
+
+  @override
+  String get estimatedWeight => 'Poids total estimé';
+
+  @override
+  String get reservationFieldsMissing => 'Veuillez remplir les champs de réservation';
+
+  @override
+  String get weightAndPhotoRequired => 'Veuillez renseigner le poids et ajouter au moins une photo';
+
+  @override
+  String get volumeRequired => 'Veuillez sélectionner le volume du colis';
+
+  @override
+  String get elementRequired => 'Veuillez sélectionner au moins un élément';
+
+  @override
+  String get natureRequired => 'Veuillez sélectionner la nature du colis';
+
+  @override
+  String get descriptionRequired => 'Veuillez fournir la description du colis';
+
+  @override
+  String get additionalDescription => 'Entrez toute description additionnelle ou vos instructions de livraison';
+
+  @override
+  String get parcelDetails => 'Détails du colis';
+
+  @override
+  String get dropPoint => 'Point de dépôt';
+
+  @override
+  String get elements => 'Élément(s)';
+
+  @override
+  String get volume => 'Volume:';
+
+  @override
+  String get pickupTime => 'Heure de récupération';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get additionalDescriptionLabel => 'Description additionnelle:';
+
+  @override
+  String get floorNumber => 'Nombre d\'étage:';
+
+  @override
+  String get helpLoadingUnloading => 'Aide au déchargement/chargement';
+
+  @override
+  String get imageWarning => 'Png et jpeg supportés - 3 mb';
+
+  @override
+  String get specifyOtherElements => 'Veuillez spécifier les autres éléments';
+
+  @override
+  String get otherElementsRequired => 'Spécifiez les autres éléments';
+
+  @override
+  String get separateElementsWithComma => 'Séparer les éléments par une virgule';
+
+  @override
+  String get natureOfParcel => 'Nature du colis';
+
+  @override
+  String get others => 'Autres:';
 }

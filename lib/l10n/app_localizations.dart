@@ -1014,13 +1014,13 @@ abstract class AppLocalizations {
   /// No description provided for @recoveryAddress.
   ///
   /// In fr, this message translates to:
-  /// **'Adresse de récupération'**
+  /// **'Point de départ'**
   String get recoveryAddress;
 
   /// No description provided for @destinationPointAddress.
   ///
   /// In fr, this message translates to:
-  /// **'Adresse du point de destination'**
+  /// **'Destination'**
   String get destinationPointAddress;
 
   /// No description provided for @noAccountFound.
@@ -1208,6 +1208,468 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre compte n\'est pas encore validé'**
   String get accountNotValidated;
+
+  /// No description provided for @loadingInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours ...'**
+  String get loadingInProgress;
+
+  /// No description provided for @stepProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{step}/4'**
+  String stepProgress(Object step);
+
+  /// No description provided for @stepOneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de départ et destination'**
+  String get stepOneTitle;
+
+  /// No description provided for @stepTwoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails du colis'**
+  String get stepTwoTitle;
+
+  /// No description provided for @stepThreeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement'**
+  String get stepThreeTitle;
+
+  /// No description provided for @stepFourTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif de la livraison'**
+  String get stepFourTitle;
+
+  /// No description provided for @defineStartEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définissez le point de départ et la destination de votre colis'**
+  String get defineStartEnd;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position actuelle'**
+  String get currentLocation;
+
+  /// No description provided for @chooseDestination.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la destination'**
+  String get chooseDestination;
+
+  /// No description provided for @continue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continue;
+
+  /// No description provided for @pleaseSelectAddresses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez choisir les adresses de départ et de destination'**
+  String get pleaseSelectAddresses;
+
+  /// No description provided for @distance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Distance'**
+  String get distance;
+
+  /// No description provided for @priceEstimation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation du prix'**
+  String get priceEstimation;
+
+  /// No description provided for @chooseDropoff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la destination'**
+  String get chooseDropoff;
+
+  /// No description provided for @chooseBothAddresses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez choisir les adresses de départ et de destination'**
+  String get chooseBothAddresses;
+
+  /// No description provided for @estimatedDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Distance estimée'**
+  String get estimatedDistance;
+
+  /// No description provided for @estimatedPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation du prix'**
+  String get estimatedPrice;
+
+  /// No description provided for @box.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez les détails descriptifs de votre colis'**
+  String get box;
+
+  /// No description provided for @pickupPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de retrait'**
+  String get pickupPoint;
+
+  /// No description provided for @dropoffPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de destination'**
+  String get dropoffPoint;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continueButton;
+
+  /// No description provided for @notSpecified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non spécifié'**
+  String get notSpecified;
+
+  /// No description provided for @height.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hauteur :'**
+  String get height;
+
+  /// No description provided for @length.
+  ///
+  /// In fr, this message translates to:
+  /// **'Longueur :'**
+  String get length;
+
+  /// No description provided for @width.
+  ///
+  /// In fr, this message translates to:
+  /// **'Largeur :'**
+  String get width;
+
+  /// No description provided for @deliveryCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût de la livraison'**
+  String get deliveryCost;
+
+  /// No description provided for @totalPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement total'**
+  String get totalPayment;
+
+  /// No description provided for @confirmAndPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer et payer'**
+  String get confirmAndPay;
+
+  /// No description provided for @logStepArrived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis venu ici'**
+  String get logStepArrived;
+
+  /// No description provided for @paymentSuccessToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement effectué avec succès'**
+  String get paymentSuccessToast;
+
+  /// No description provided for @paymentInitError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur s\'est produite lors de l\'initialisation du paiement'**
+  String get paymentInitError;
+
+  /// No description provided for @natureQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle est la nature de votre colis ? (plusieurs choix sont possibles)'**
+  String get natureQuestion;
+
+  /// No description provided for @searchPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher le lieu'**
+  String get searchPlaceholder;
+
+  /// No description provided for @back.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get back;
+
+  /// No description provided for @forward.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get forward;
+
+  /// No description provided for @maxPhotosMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez ajouter au maximum deux photos.'**
+  String get maxPhotosMessage;
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'image dépasse 2 Mo'**
+  String get imageTooLarge;
+
+  /// No description provided for @reservationDatePastError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date de réservation ne peut pas être dans le passé'**
+  String get reservationDatePastError;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get categoryLabel;
+
+  /// No description provided for @natureLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nature'**
+  String get natureLabel;
+
+  /// No description provided for @description.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @dayTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure du jour'**
+  String get dayTime;
+
+  /// No description provided for @recoveryDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de récupération'**
+  String get recoveryDate;
+
+  /// No description provided for @recoveryDateTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date & heure de récupération'**
+  String get recoveryDateTime;
+
+  /// No description provided for @scheduleOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier cette commande'**
+  String get scheduleOrder;
+
+  /// No description provided for @floorNumberLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre d\'étage sans ascenseur à gravir'**
+  String get floorNumberLabel;
+
+  /// No description provided for @camera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caméra'**
+  String get camera;
+
+  /// No description provided for @browse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcourir'**
+  String get browse;
+
+  /// No description provided for @maxPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux photos maximum'**
+  String get maxPhotos;
+
+  /// No description provided for @add.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get add;
+
+  /// No description provided for @dimensionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dimensions approximatives des objets les plus grands-(cm)'**
+  String get dimensionsTitle;
+
+  /// No description provided for @volumeRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plage du volume'**
+  String get volumeRange;
+
+  /// No description provided for @estimatedVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume total estimé'**
+  String get estimatedVolume;
+
+  /// No description provided for @estimatedWeightRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plage du poids estimé'**
+  String get estimatedWeightRange;
+
+  /// No description provided for @estimatedWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids total estimé'**
+  String get estimatedWeight;
+
+  /// No description provided for @reservationFieldsMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez remplir les champs de réservation'**
+  String get reservationFieldsMissing;
+
+  /// No description provided for @weightAndPhotoRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez renseigner le poids et ajouter au moins une photo'**
+  String get weightAndPhotoRequired;
+
+  /// No description provided for @volumeRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez sélectionner le volume du colis'**
+  String get volumeRequired;
+
+  /// No description provided for @elementRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez sélectionner au moins un élément'**
+  String get elementRequired;
+
+  /// No description provided for @natureRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez sélectionner la nature du colis'**
+  String get natureRequired;
+
+  /// No description provided for @descriptionRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez fournir la description du colis'**
+  String get descriptionRequired;
+
+  /// No description provided for @additionalDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez toute description additionnelle ou vos instructions de livraison'**
+  String get additionalDescription;
+
+  /// No description provided for @parcelDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails du colis'**
+  String get parcelDetails;
+
+  /// No description provided for @dropPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de dépôt'**
+  String get dropPoint;
+
+  /// No description provided for @elements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément(s)'**
+  String get elements;
+
+  /// No description provided for @volume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume:'**
+  String get volume;
+
+  /// No description provided for @pickupTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure de récupération'**
+  String get pickupTime;
+
+  /// No description provided for @date.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @additionalDescriptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description additionnelle:'**
+  String get additionalDescriptionLabel;
+
+  /// No description provided for @floorNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre d\'étage:'**
+  String get floorNumber;
+
+  /// No description provided for @helpLoadingUnloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide au déchargement/chargement'**
+  String get helpLoadingUnloading;
+
+  /// No description provided for @imageWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Png et jpeg supportés - 3 mb'**
+  String get imageWarning;
+
+  /// No description provided for @specifyOtherElements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez spécifier les autres éléments'**
+  String get specifyOtherElements;
+
+  /// No description provided for @otherElementsRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spécifiez les autres éléments'**
+  String get otherElementsRequired;
+
+  /// No description provided for @separateElementsWithComma.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séparer les éléments par une virgule'**
+  String get separateElementsWithComma;
+
+  /// No description provided for @natureOfParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nature du colis'**
+  String get natureOfParcel;
+
+  /// No description provided for @others.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres:'**
+  String get others;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
