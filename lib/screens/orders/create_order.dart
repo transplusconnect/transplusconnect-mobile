@@ -71,7 +71,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   Future<void> _getCurrentLocation() async {
 
-    Loading.show("En cours ...");
+    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
     Position? p = await MapService.getCurrentPosition();
 
 
@@ -126,6 +126,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     natures = ref.watch(naturesStateNotifier);
     final createOrder = ref.watch(createOrderNotifier);
     return Scaffold(
@@ -187,12 +188,12 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                         AppText('$actualStep/4'),
                         AppText(
                           actualStep == 1
-                              ? 'Point de départ et destination'
+                              ? AppLocalizations.of(context)!.stepOneTitle
                               : actualStep == 2
-                              ? 'Détails du colis'
+                              ? AppLocalizations.of(context)!.stepTwoTitle
                               : actualStep == 4
-                              ? 'Récapitulatif de la livraison'
-                              : 'Paiement',
+                              ? AppLocalizations.of(context)!.stepThreeTitle
+                              : AppLocalizations.of(context)!.stepFourTitle,
                           color: AppColors.black400,
                           weight: FontWeight.w600,
                           size: 20,
@@ -307,7 +308,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       child: Column(
                                                         children: [
                                                           AppText(
-                                                            "Définissez le point de départ et la destination de votre colis ",
+                                                            AppLocalizations.of(context)!.defineStartEnd,
                                                             color: AppColors.black500,
                                                             weight: FontWeight.w600,
                                                             size: 22,
@@ -426,7 +427,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                             ),
                                                                           ),
                                                                           child:  AppText(
-                                                                            createSheetOrder.recoveryAddress !=null? createSheetOrder.recoveryAddress!.address:'Ma position actuelle',
+                                                                            createSheetOrder.recoveryAddress !=null? createSheetOrder.recoveryAddress!.address:AppLocalizations.of(context)!.currentLocation,
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -467,7 +468,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                             ),
                                                                           ),
                                                                           child: AppText(
-                                                                            createSheetOrder.deliveryAddress != null ? createSheetOrder.deliveryAddress!.address : 'choisir la destination',
+                                                                            createSheetOrder.deliveryAddress != null ? createSheetOrder.deliveryAddress!.address : AppLocalizations.of(context)!.chooseDestination,
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -489,7 +490,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                             onPressed: () async{
 
                                                               if(createSheetOrder.recoveryAddress == null || createSheetOrder.deliveryAddress == null) {
-                                                                Loading.toast(text:"Veuillez choisir les adresses de départ et de destination");
+                                                                Loading.toast(text:AppLocalizations.of(context)!.pleaseSelectAddresses);
                                                               }else{
                                                                 setState(() {
                                                                   loading = true;
@@ -507,7 +508,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                             createSheetOrder.recoveryAddress !=null && createSheetOrder.deliveryAddress !=null? AppColors.orange700: AppColors.orange100,
                                                             loading: loading,
                                                             child: AppText(
-                                                              AppLocalizations.of(context)!.continous,
+                                                              AppLocalizations.of(context)!.continuous,
                                                               color:
                                                               AppColors.white50,
                                                               weight: FontWeight.w600,
@@ -535,7 +536,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     .start,
                                                                 children: [
                                                                   AppText(
-                                                                    'Distance',
+                                                                    AppLocalizations.of(context)!.distance,
                                                                     size: 14,
                                                                     weight:
                                                                     FontWeight
@@ -559,7 +560,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                     .start,
                                                                 children: [
                                                                   AppText(
-                                                                    'Estimation du prix',
+                                                                    AppLocalizations.of(context)!.priceEstimation,
                                                                     size: 14,
                                                                     weight:
                                                                     FontWeight
@@ -693,7 +694,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                          child: AppText(createSheetOrder.recoveryAddress!= null? createSheetOrder.recoveryAddress!.address : 'Ma position actuelle',
+                                                                          child: AppText(createSheetOrder.recoveryAddress!= null? createSheetOrder.recoveryAddress!.address : AppLocalizations.of(context)!.currentLocation,
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -734,7 +735,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                          child: AppText(createSheetOrder.deliveryAddress!= null? createSheetOrder.deliveryAddress!.address : 'choisir la destination',
+                                                                          child: AppText(createSheetOrder.deliveryAddress!= null? createSheetOrder.deliveryAddress!.address : AppLocalizations.of(context)!.chooseDestination,
                                                                             weight:
                                                                             FontWeight
                                                                                 .w600,
@@ -773,7 +774,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                             AppColors.orange700,
                                                             loading: loading,
                                                             child: AppText(
-                                                              'Continuer',
+                                                              AppLocalizations.of(context)!.continueButton,
                                                               color: Colors.white,
                                                               weight: FontWeight.w600,
                                                               size: 16,
@@ -812,7 +813,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  'Distance',
+                                  AppLocalizations.of(context)!.distance,
                                   size: 14,
                                   weight: FontWeight.w600,
                                 ),
@@ -828,7 +829,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  'Estimation du prix',
+                                  AppLocalizations.of(context)!.priceEstimation,
                                   size: 14,
                                   weight: FontWeight.w600,
                                 ),
@@ -849,7 +850,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             child: Column(
                               children: [
                                 AppText(
-                                  "Entrez les détails descriptifs de votre colis",
+                                  AppLocalizations.of(context)!.box,
                                   weight: FontWeight.w600,
                                   size: 20,
                                 ),
@@ -860,7 +861,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       AppText(
-                                        'Nature',
+                                        AppLocalizations.of(context)!.natureLabel,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
@@ -882,7 +883,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                             width: 90.w,
                                             hintText:
                                                 category == null
-                                                    ? 'Nature de colis'
+                                                    ? AppLocalizations.of(context)!.natureOfParcel
                                                     : '$category, $colisType',
                                             enabled: false,
                                             dropdownMenuEntries:
@@ -960,17 +961,17 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              AppText("Spécifiez les autres éléments",
+                                              AppText(AppLocalizations.of(context)!.otherElementsRequired,
                                                 weight: FontWeight.w600,
                                                 size: 14,
                                               ),
-                                              AppText("séparer les élements par une virgule"),
+                                              AppText(AppLocalizations.of(context)!.separateElementsWithComma),
                                               SizedBox(height: 3,),
 
                                               TextFormField(
                                                 controller: _autresController,
                                                 decoration: InputDecoration(
-                                                  hintText: 'Spécifiez les autres éléments',
+                                                  hintText: AppLocalizations.of(context)!.otherElementsRequired,
                                                   border: OutlineInputBorder(
                                                     borderRadius: BorderRadius.circular(10),
                                                     borderSide: BorderSide(color: AppColors.black100),
@@ -978,7 +979,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                 ),
                                                 validator: (value) {
                                                   if (value == null || value.isEmpty) {
-                                                    return 'Veuillez spécifier les autres éléments';
+                                                    return AppLocalizations.of(context)!.specifyOtherElements;
                                                   }
                                                   return null;
                                                 },
@@ -990,14 +991,14 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                      // poids
                                       SizedBox(height: 1.h),
                                       AppText(
-                                        'Poids total estimé *',
+                                        AppLocalizations.of(context)!.estimatedWeight,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
                                       SizedBox(height: 3,),
                                       DropdownButtonFormField(
                                         value: createOrder.weight,
-                                          hint: AppText("Plage du poids estimé",
+                                          hint: AppText(AppLocalizations.of(context)!.estimatedWeightRange,
                                             size: 16,
                                             weight: FontWeight.w400,
                                           ),
@@ -1018,7 +1019,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       SizedBox(height: 1.h),
                                       // volume
                                       AppText(
-                                        'Volume total estimé *',
+                                        AppLocalizations.of(context)!.estimatedVolume,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
@@ -1035,7 +1036,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                               ),
                                             );
                                           }).toList(),
-                                          hint: AppText("Plage du volume",
+                                          hint: AppText(AppLocalizations.of(context)!.volumeRange,
                                             size: 16,
                                             weight: FontWeight.w400,
                                           ),
@@ -1047,7 +1048,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
                                       // dimensions
                                       AppText(
-                                        'Dimensions approximatives des objets les plus grands - (cm)',
+                                        AppLocalizations.of(context)!.dimensionsTitle,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
@@ -1062,7 +1063,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
-                                                    hintText: 'Longueur',
+                                                    hintText: AppLocalizations.of(context)!.length,
                                                     border: OutlineInputBorder(
                                                       borderRadius: BorderRadius.circular(10),
                                                       borderSide: BorderSide(color: AppColors.black100),
@@ -1085,7 +1086,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
-                                                    hintText: 'Largeur',
+                                                    hintText: AppLocalizations.of(context)!.width,
                                                     border: OutlineInputBorder(
                                                       borderRadius: BorderRadius.circular(10),
                                                       borderSide: BorderSide(color: AppColors.black100),
@@ -1107,7 +1108,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
                                                   decoration: InputDecoration(
-                                                    hintText: 'Hauteur',
+                                                    hintText: AppLocalizations.of(context)!.height,
                                                     border: OutlineInputBorder(
                                                       borderRadius: BorderRadius.circular(10),
                                                       borderSide: BorderSide(color: AppColors.black100),
@@ -1126,7 +1127,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       // pictures section
                                       SizedBox(height: 1.h),
                                       AppText(
-                                        'Photos (2 max)',
+                                        AppLocalizations.of(context)!.maxPhotosMessage,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
@@ -1197,17 +1198,17 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                   RichText(
                                                     textAlign: TextAlign.center,
                                                     text: TextSpan(
-                                                      text: 'Ajouter ',
+                                                      text: AppLocalizations.of(context)!.add,
                                                       children: [
                                                         TextSpan(
-                                                          text: 'deux photos maximum \n',
+                                                          text: AppLocalizations.of(context)!.maxPhotos,
                                                           style: TextStyle(
                                                             fontWeight: FontWeight.bold,
                                                           ),
                                                         ),
                                                         TextSpan(
                                                           text:
-                                                              'Png et jpeg supportés - 3mb',
+                                                          AppLocalizations.of(context)!.imageWarning,
                                                         ),
                                                       ],
                                                       style: TextStyle(
@@ -1233,7 +1234,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       borderColor: _photos.length==2? AppColors.orange200:AppColors.orange700,
                                                       child: Center(
                                                         child: AppText(
-                                                          'Parcourir',
+                                                          AppLocalizations.of(context)!.browse,
                                                           color: AppColors.white50,
                                                           size: 12,
                                                           weight: FontWeight.w600,
@@ -1255,7 +1256,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       borderColor: _photos.length==2? AppColors.orange200:AppColors.orange700,
                                                       child: Center(
                                                         child: AppText(
-                                                          'Camera',
+                                                          AppLocalizations.of(context)!.camera,
                                                           color:_photos.length==2? AppColors.orange200: AppColors.orange700,
                                                           size: 12,
                                                           weight: FontWeight.w600,
@@ -1283,7 +1284,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         activeColor: AppColors.orange700,
                                         contentPadding: EdgeInsets.zero,
                                         title: AppText(
-                                          'Aide au déchargement/chargement',
+                                          AppLocalizations.of(context)!.helpLoadingUnloading,
                                           size: 14,
                                           weight: FontWeight.w600,
                                           color: AppColors.black500,
@@ -1310,7 +1311,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                               child: Padding(
                                                 padding: const EdgeInsets.only(left: 12.0),
                                                 child: AppText(
-                                                  'Nombre d\'étage sans ascenceur à gravir',
+                                                  AppLocalizations.of(context)!.floorNumberLabel,
                                                   size: 14,
                                                   weight: FontWeight.w600,
                                                   color: AppColors.black500,
@@ -1386,7 +1387,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         activeColor: AppColors.orange700,
                                         contentPadding: EdgeInsets.zero,
                                         title: AppText(
-                                          'Planifier cette commande ',
+                                          AppLocalizations.of(context)!.scheduleOrder,
                                           size: 14,
                                           weight: FontWeight.w600,
                                           color: AppColors.black500,
@@ -1408,7 +1409,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              AppText("Date & heure de récupération ",
+                                              AppText(AppLocalizations.of(context)!.recoveryDateTime,
                                                 size: 14,
                                                 weight: FontWeight.w600,
                                                 color: AppColors.black500,
@@ -1426,7 +1427,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                       },
                                                       decoration: InputDecoration(
                                                         suffixIcon: Icon(Icons.date_range, color: AppColors.black500),
-                                                        hintText: "Date de récupération",
+                                                        hintText: AppLocalizations.of(context)!.recoveryDate,
                                                       ),
                                                     ),
                                                   ),
@@ -1440,7 +1441,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                                         _selectTime(context);
                                                       },
                                                       decoration: InputDecoration(
-                                                        hintText: "Heure du jour",
+                                                        hintText: AppLocalizations.of(context)!.dayTime,
                                                         suffixIcon: Icon(Icons.access_time, color: AppColors.black500),
                                                       ),
                                                     ),
@@ -1454,7 +1455,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       SizedBox(height: 2.h),
                                 
                                       AppText(
-                                        'Description',
+                                        AppLocalizations.of(context)!.description,
                                         weight: FontWeight.w600,
                                         size: 14,
                                       ),
@@ -1471,7 +1472,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           decoration: InputDecoration(
                                             border: InputBorder.none,
                                             hintText:
-                                                'Entrez toute description additionnelle ou  vos instructions de livraison',
+                                            AppLocalizations.of(context)!.additionalDescription,
                                             hintStyle: TextStyle(
                                               fontWeight: FontWeight.w400,
                                               fontSize: 16,
@@ -1480,7 +1481,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           maxLines: 5,
                                           validator: (value) {
                                             if (value == null) {
-                                              return 'Veuillez fournir la description du colis';
+                                              return AppLocalizations.of(context)!.descriptionRequired;
                                             }
                                             return null;
                                           },
@@ -1491,24 +1492,24 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         onPressed: () {
 
                                           if(createOrder.natureId.isEmpty) {
-                                            Loading.toast(text: "Veuillez sélectionner la nature du colis");
+                                            Loading.toast(text: AppLocalizations.of(context)!.natureRequired);
                                             return;
                                           }
                                           if(createOrder.elements.isEmpty) {
-                                            Loading.toast(text: "Veuillez sélectionner au moins un élément");
+                                            Loading.toast(text: AppLocalizations.of(context)!.elementRequired);
                                             return;
                                           }
                                           if(createOrder.volumePlage == null){
-                                            Loading.toast(text: "Veuillez sélectionner le volume du colis");
+                                            Loading.toast(text: AppLocalizations.of(context)!.volumeRequired);
                                             return;
                                           }
 
                                           if(createOrder.weight == null || _photos.isEmpty) {
-                                            Loading.toast(text: "Veuillez remplir renseigner le poids et ajouter au moins une photo");
+                                            Loading.toast(text: AppLocalizations.of(context)!.weightAndPhotoRequired);
                                             return;
                                           }
                                           if(isReservation && (_reservationDateController.text.isEmpty || _reservationTimeController.text.isEmpty)) {
-                                            Loading.toast(text: "Veuillez remplir les champs de réservation");
+                                            Loading.toast(text: AppLocalizations.of(context)!.reservationFieldsMissing);
                                             return;
                                           }
                                           setState(() {
@@ -1526,7 +1527,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         backgroundColor: AppColors.orange700,
                                         shadow: false,
                                         child: AppText(
-                                          'Continuer',
+                                         AppLocalizations.of(context)!.continueButton,
                                           color: Colors.white,
                                           weight: FontWeight.w600,
                                           size: 16,
@@ -1563,7 +1564,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     AppText(
-                                      'Point de retrait',
+                                      AppLocalizations.of(context)!.departPoint,
                                       weight: FontWeight.w400,
                                       size: 11,
                                     ),
@@ -1594,7 +1595,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     AppText(
-                                      'Point de dépot',
+                                      AppLocalizations.of(context)!.dropPoint,
                                       weight: FontWeight.w400,
                                       size: 11,
                                     ),
@@ -1611,7 +1612,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           ),
                           SizedBox(height: 4.h),
                           AppText(
-                            "Détails du colis",
+                            AppLocalizations.of(context)!.parcelDetails,
                             weight: FontWeight.w600,
                             size: 16,
                           ),
@@ -1622,7 +1623,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Nature:',
+                                  AppLocalizations.of(context)!.natureLabel,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1632,7 +1633,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 width: 45.w,
                                 child: AppText(
                                   createOrder.natureId ==""
-                                      ? 'Non spécifié'
+                                      ? AppLocalizations.of(context)!.notSpecified
                                       : natures !=null? natures!.firstWhere((element)=>element.id ==createOrder.natureId).name! : '...',
                                   weight: FontWeight.w600,
                                   size: 14,
@@ -1648,7 +1649,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 SizedBox(
                                   width: 45.w,
                                   child: AppText(
-                                    'Élément(s):',
+                                    AppLocalizations.of(context)!.elements,
                                     weight: FontWeight.w400,
                                     size: 13,
                                     color: AppColors.black300,
@@ -1701,7 +1702,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Autres:',
+                                  AppLocalizations.of(context)!.others,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1735,7 +1736,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                         ),
                                     ],
                                 ):AppText(
-                                   "Non spécifié",
+                                 AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1751,7 +1752,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Poids:',
+                                  AppLocalizations.of(context)!.weight,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1760,7 +1761,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.weight?? "Non spécifié",
+                                  createOrder.weight??  AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1775,7 +1776,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Aide au déchargement/chargement  ',
+                                  AppLocalizations.of(context)!.helpLoadingUnloading,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1784,7 +1785,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.helpToChargement? "Oui": "Non",
+                                  createOrder.helpToChargement? AppLocalizations.of(context)!.yes: AppLocalizations.of(context)!.no,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1799,7 +1800,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Nombre d’étage:',
+                                AppLocalizations.of(context)!.floorNumber,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1823,7 +1824,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Description additionnelle:  ',
+                                AppLocalizations.of(context)!.additionalDescriptionLabel,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1848,7 +1849,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Date de récupération',
+                                  AppLocalizations.of(context)!.recoveryDate,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1871,7 +1872,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Heure de récupération',
+                                  AppLocalizations.of(context)!.dayTime,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1896,7 +1897,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Volume:',
+                                  AppLocalizations.of(context)!.volume,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1905,7 +1906,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.volumePlage ?? "Non spécifié",
+                                  createOrder.volumePlage ?? AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1921,7 +1922,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Hauteur:',
+                                  AppLocalizations.of(context)!.height,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1930,7 +1931,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.length !=null?  createOrder.length.toString() : "Non spécifié",
+                                  createOrder.length !=null?  createOrder.length.toString() : AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1943,7 +1944,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Longueur:',
+                                  AppLocalizations.of(context)!.length,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1952,7 +1953,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.height !=null?  createOrder.height.toString() : "Non spécifié",
+                                  createOrder.height !=null?  createOrder.height.toString() : AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -1965,7 +1966,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  'Largeur:',
+                                  AppLocalizations.of(context)!.width,
                                   weight: FontWeight.w400,
                                   size: 13,
                                   color: AppColors.black300,
@@ -1974,7 +1975,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                               SizedBox(
                                 width: 45.w,
                                 child: AppText(
-                                  createOrder.width !=null?  createOrder.width.toString() : "Non spécifié",
+                                  createOrder.width !=null?  createOrder.width.toString() : AppLocalizations.of(context)!.notSpecified,
                                   weight: FontWeight.w600,
                                   size: 14,
                                 ),
@@ -2027,13 +2028,13 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
 
                           SizedBox(height: 5.h),
-                          AppText("Paiement", weight: FontWeight.w600, size: 16),
+                          AppText( AppLocalizations.of(context)!.payment, weight: FontWeight.w600, size: 16),
                           SizedBox(height: 3.h),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               AppText(
-                                "Coût de la livraison",
+                                 AppLocalizations.of(context)!.deliveryCost,
                                 weight: FontWeight.w300,
                                 size: 13,
                                 color: AppColors.black300,
@@ -2079,7 +2080,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               AppText(
-                                "Paiement total",
+                                AppLocalizations.of(context)!.totalPayment,
                                 weight: FontWeight.w600,
                                 size: 13,
                                 color: AppColors.black300,
@@ -2105,7 +2106,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             loading: loading,
                             shadow: false,
                             child: AppText(
-                              'Confirmer et payer',
+                               AppLocalizations.of(context)!.confirmAndPay,
                               weight: FontWeight.w600,
                               size: 16,
                               color: AppColors.white50,
@@ -2134,7 +2135,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       GoogleMapController? mapController,
     ) async {
 
-    logd("je suis venu ici");
+    logd(AppLocalizations.of(context)!.logStepArrived);
     final response = await MapService.drawRoad(source, destination);
 
     if(response != null) {
@@ -2249,7 +2250,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           logd("Payment sheet initialized successfully");
           // show success dialog
           if(!mounted) return ;
-          Loading.toast(text: "Paiement effectué avec succès");
+          Loading.toast(text: AppLocalizations.of(context)!.paymentSuccessToast);
 
           // dispose order creation notifier
           ref.read(createOrderNotifier.notifier).dispose();
@@ -2264,7 +2265,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           });
           logd("Error initializing payment sheet: $result");
           // showErrorDialog(context, result);
-          Loading.toast(text: "Une erreur s'est produite lors de l'initialisation du paiement");
+          Loading.toast(text: AppLocalizations.of(context)!.paymentInitError);
         }
 
       } else {
@@ -2312,7 +2313,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
                           child: AppText(
-                            "À quelle catégorie appartient votre colis ?",
+                            AppLocalizations.of(context)!.categoryLabel,
                             size: 16,
                             weight: FontWeight.w600,
                           ),
@@ -2447,7 +2448,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             vertical: 2.h,
                           ),
                           child: AppText(
-                            "Quelle est la nature de votre colis ? (plusieurs choix sont possibles)",
+                            AppLocalizations.of(context)!.natureQuestion,
                             size: 16,
                             weight: FontWeight.w600,
                             align: TextAlign.center,
@@ -2463,7 +2464,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide(color: AppColors.black100),
                               ),
-                              hintText: 'Rechercher',
+                              hintText: AppLocalizations.of(context)!.searchPlaceholder,
                               prefixIcon: Icon(
                                 Icons.search,
                                 color: AppColors.black500,
@@ -2716,7 +2717,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             controller: controller,
                             autofocus: true,
                             decoration: InputDecoration(
-                                hintText: 'Rechercher le lieu',
+                                hintText: AppLocalizations.of(context)!.searchPlaceholder,
                                 prefixIcon: Icon(Icons.search),
                                 contentPadding: EdgeInsets.symmetric(vertical: 10),
                                 suffixIcon: controller.text.isNotEmpty
@@ -2837,7 +2838,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     final ImagePicker _picker = ImagePicker();
     if (_photos.length >= 2) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Vous pouvez ajouter au maximum deux photos.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.maxPhotosMessage)),
       );
       return;
     }
@@ -2849,7 +2850,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     final int sizeInBytes = await file.length();
 
     if (sizeInBytes > 3 * 1024 * 1024) {
-      Loading.toast(text: "L'image dépasse 2 Mo");
+      Loading.toast(text: AppLocalizations.of(context)!.imageTooLarge);
       return;
     }
 
@@ -2890,7 +2891,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     if (picked != null && picked != reservationDate) {
 
       if(picked.isBefore(DateTime.now())) {
-        Loading.toast(text: "La date de réservation ne peut pas être dans le passé");
+        Loading.toast(text: AppLocalizations.of(context)!.reservationDatePastError);
       }else{
         setState(() {
           reservationDate = picked;

@@ -46,7 +46,7 @@ class MailVerificationSucessfullScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 50),
                 child: AppButton(
                   child: AppText(
-                    appLocalizations.continous,
+                    appLocalizations.continuous,
                     weight: FontWeight.w600,
                     size: 16,
                     color: AppColors.white50,

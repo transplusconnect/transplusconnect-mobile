@@ -81,7 +81,7 @@ class DriverAuthStateScreen extends StatelessWidget {
                     onPressed: () {
                       context.go(AppRoute.startUpView);
                     },
-                    title: appLocalizations.continous,
+                    title: appLocalizations.continuous,
                   ),
                 ),
               ],
