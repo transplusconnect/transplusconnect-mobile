@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_storage/get_storage.dart';
@@ -275,13 +277,20 @@ class _DriverAuthInfosBankScreenState
                                     );
                                     context.go(AppRoute.driverAuthState);
                                   } else {
-                                    Loading.toast(
-                                      text:
-                                          AppLocalizations.of(
-                                            context,
-                                          )!.errorOccurred,
-                                      isAlert: true,
-                                    );
+
+                                    Map<String, dynamic> errors = jsonDecode(data!);
+                                    logd("Errors : $errors");
+
+                                    if (errors.containsKey('account_number')) {
+                                      Loading.toast(text: "Le numéro de compte doit être un IBAN valide.");
+                                    } else{
+                                      Loading.toast(
+                                        text: AppLocalizations.of(context)!
+                                            .errorOccurred,
+                                        isAlert: true,
+                                      );
+                                    }
+
                                   }
                                 }
                               }

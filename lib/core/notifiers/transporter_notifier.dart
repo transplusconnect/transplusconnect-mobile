@@ -36,7 +36,7 @@ class TransporterNotifier extends StateNotifier<Transporter> {
       result = "success";
       state = Transporter();
     }else{
-      result = 'error';
+      result = f.error;
     }
     isLoading = false;
     return result;

@@ -47,7 +47,7 @@ class TransporterRepository {
         f.data = response.data;
       } else {
         Map<String, dynamic> res = jsonDecode(response.toString());
-        f.error = res["error"];
+        f.error = jsonEncode(res["errors"]);
       }
     } on DioException catch (e) {
       logd(e.message);

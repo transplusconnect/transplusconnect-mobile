@@ -114,6 +114,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             setState(() {
               isDriver = true;
             });
+          }else{
+            setState(() {
+              isDriver = false;
+            });
           }
 
           if (!mounted) return;
@@ -389,7 +393,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 TapGestureRecognizer()
                                   ..onTap = () {
                                     log("on Tap");
-                                    context.go(AppRoute.register);
+                                    context.go(AppRoute.chooseRole);
                                   },
                             style: TextStyle(
                               color: AppColors.orange700,

@@ -55,6 +55,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               setState(() {
                 isDriver = true;
               });
+            }else{
+              setState(() {
+                isDriver = false;
+              });
             }
             if (!mounted) return;
             if(user.role == "Driver" && user.isDocumentsSent == 0){

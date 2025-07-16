@@ -75,6 +75,10 @@ class _MailVerificationScreenState
           setState(() {
             isDriver = true;
           });
+        }else{
+          setState(() {
+            isDriver = false;
+          });
         }
 
         if (!mounted) return;
