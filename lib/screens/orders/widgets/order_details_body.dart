@@ -7,6 +7,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
+import 'package:transplusconnect/core/models/used_transporter_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/utils/map_service.dart';
@@ -40,6 +41,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
    final TextEditingController reviewController = TextEditingController();
    final _key = GlobalKey<FormBuilderState>();
    int? rating;
+   UserTransporterModel? transporterModel;
 
 
   void getDeliveryTime() async{
@@ -61,7 +63,23 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
       loading = false;
     });
 
+  }
 
+  void getTransporterInfo() async {
+    setState(() {
+      loading = true;
+    });
+    final transporter = ref.read(transporterController);
+    FetchData f = await transporter.getTransporterById(widget.order.id);
+    if (f.data != null) {
+     transporterModel = UserTransporterModel.fromJson(f.data["data"]);
+      setState(() {
+        loading = false;
+      });
+    } else {
+      if (!mounted) return;
+      Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true, isSuccess: false);
+    }
   }
 
   void addReview() async {
@@ -101,6 +119,8 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
     }
+
+
   }
 
   @override
@@ -211,14 +231,17 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
         child: Column(
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+           if(!isDriver && status != DeliveryState.pending)
+            DeliveryTransporterWidget(driverName: ""),
+
             if (!isDriver && !(status == DeliveryState.accepted ||
                 status == DeliveryState.pending || status == DeliveryState.delivered ))
               Column(
                 children: [
-                  DeliveryTransporterWidget(),
                   loading ?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(
                     deliveryState: status!,
                     time: widget.order.expectedDeliveryTime ?? estimatedDeliveryTime,
+                    deliveryRouteDurationEstimated: widget.order.estimatedTime,
                   ),
                 ],
               ),
@@ -244,6 +267,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
               DeliveryOnComingTimeEstimation(
                 deliveryState: status!,
                 time: widget.order.expectedDeliveryTime ??estimatedDeliveryTime,
+                deliveryRouteDurationEstimated: widget.order.estimatedTime,
               ),
 
             // Package Details

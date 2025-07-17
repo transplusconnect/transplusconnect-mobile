@@ -142,10 +142,8 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
                                   height: 60,
                                   width: 60,
                                   decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image:
-                                          Assets.images.placeholder.provider(),
-                                    ),
+                                      image: DecorationImage(image: Assets.images.customerImage.provider(),fit: BoxFit.cover),
+
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                 ),
@@ -227,10 +225,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
                                   height: 60,
                                   width: 60,
                                   decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image:
-                                          Assets.images.placeholder.provider(),
-                                    ),
+                                    image: DecorationImage(image: Assets.images.driverImage.provider(),fit: BoxFit.cover),
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                 ),

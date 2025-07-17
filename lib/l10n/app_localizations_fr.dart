@@ -804,4 +804,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get others => 'Autres:';
+
+  @override
+  String get deliveryRouteEstimated => 'Durée de livraison estimée';
 }

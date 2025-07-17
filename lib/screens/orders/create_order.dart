@@ -71,7 +71,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   Future<void> _getCurrentLocation() async {
 
-    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
+    Loading.show("En cours ...");
     Position? p = await MapService.getCurrentPosition();
 
 

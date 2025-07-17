@@ -78,7 +78,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
     // TODO: implement initState
     super.initState();
     mapInit();
-    if(widget.order.isReserved ==1 && widget.order.status=="pending"){
+    if(widget.order.isReserved ==1 && widget.order.status == "pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
@@ -106,7 +106,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                 DeliveryIDWidget(id: widget.order.code,),
 
                 // Delivery State container
-                DeliveryContainerShowState(deliveryState: status),
+                DeliveryContainerShowState(deliveryState: widget.order.isReserved ==1 && widget.order.status == "pending"? DeliveryState.reservation: status),
               ],
             ),
 
@@ -142,7 +142,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
               ),
 
             if (status != DeliveryState.delivered)
-              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration),
+              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration, deliveryRouteDurationEstimated: widget.order.estimatedTime??"0"),
 
             loading
                 ?Center(child: CircularProgressIndicator(),)
@@ -320,15 +320,32 @@ class DeliveryIDWidget extends StatelessWidget {
 class DeliveryOnComingTimeEstimation extends StatelessWidget {
   const DeliveryOnComingTimeEstimation({
     super.key,
-    required this.deliveryState, required this.time,
+    required this.deliveryState, required this.time, required this.deliveryRouteDurationEstimated,
   });
   final String time;
   final DeliveryState deliveryState;
+  final String deliveryRouteDurationEstimated;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
-      child: Column(
+      child: deliveryState == DeliveryState.accepted || deliveryState == DeliveryState.pending?Column(
+        children: [
+
+
+          AppText(
+            AppLocalizations.of(context)!.deliveryRouteEstimated,
+            weight: FontWeight.w600,
+            size: 16,
+          ),
+          AppText(
+            convertTime(convertToSecondes(deliveryRouteDurationEstimated)),
+            weight: FontWeight.w700,
+            size: 30,
+          ),
+        ],
+      ):Column(
         children: [
           AppText(
             AppLocalizations.of(context)!.estimatedOncomingHour,

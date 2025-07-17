@@ -268,7 +268,8 @@
     "otherElementsRequired": "Spécifiez les autres éléments",
     "separateElementsWithComma": "Séparer les éléments par une virgule",
     "natureOfParcel": "Nature du colis",
-    "others": "Autres:"
+    "others": "Autres:",
+    "deliveryRouteEstimated": "Durée de livraison estimée"
 
 
 

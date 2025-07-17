@@ -1670,6 +1670,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autres:'**
   String get others;
+
+  /// No description provided for @deliveryRouteEstimated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée de livraison estimée'**
+  String get deliveryRouteEstimated;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

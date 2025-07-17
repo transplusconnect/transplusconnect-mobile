@@ -13,7 +13,7 @@ class PendingOrderNotifier extends StateNotifier<List<OrderModel>>{
 
   bool loading = false;
 
-  void getPendingOrders() async{
+   getPendingOrders() async{
 
     List<OrderModel> orders = [];
     loading = true;

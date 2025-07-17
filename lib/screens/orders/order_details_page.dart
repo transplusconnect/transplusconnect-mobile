@@ -1,9 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sizer/sizer.dart';
@@ -11,6 +12,7 @@ import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/tracking_order_service.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/core/widgets/slide_widget.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -46,13 +48,26 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
   String duration = "";
   GoogleMapController? _mapController;
 
+  Timer? _trackingTimer;
+
   void setOnRoad () async {
     final order = ref.read(orderControllerProvider);
     FetchData f = await order.setOnRoad(pageOrder!.id);
     logd(f);
     if (f.data != null) {
-
       if (!mounted) return;
+      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+
+      // update status in tracking order
+      await TrackingOrderService().updateStatus(
+        orderId: widget.order.id,
+        newStatus: "on_road",
+      );
+
+      // order is accepted, start tracking
+      startTracking(widget.order.id);
+      if (!mounted) return;
+      context.go("/");
       Loading.toast(text: "Status mis à jour", isSuccess: true);
     } else {
       if (!mounted) return;
@@ -68,6 +83,16 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
     if (f.data != null) {
       if (!mounted) return;
+      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      await TrackingOrderService().updateStatus(
+        orderId: widget.order.id,
+        newStatus: "on_road",
+      );
+
+      // start tracking
+      startTracking(widget.order.id);
+      if(!mounted) return;
+      context.go("/");
       Loading.toast(text: "Status mis à jour", isSuccess: true);
     } else {
       if (!mounted) return;
@@ -77,12 +102,16 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     }
   }
 
-  void deliver () async {
+  Future<void> deliver () async {
     final order = ref.read(orderControllerProvider);
     FetchData f = await order.deliver(pageOrder!.id);
 
     if (f.data != null) {
+      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      TrackingOrderService().updateStatus(orderId: widget.order.id, newStatus: "delivered");
       if (!mounted) return;
+
+      context.go("/");
       Loading.toast(text: "Status mis à jour", isSuccess: true);
     } else {
       if (!mounted) return;
@@ -158,6 +187,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
   void dispose() {
     // TODO: implement dispose
     _timer?.cancel();
+    _trackingTimer?.cancel();
+    _positionListener?.cancel();
     super.dispose();
   }
 
@@ -199,15 +230,9 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                     ? OrderDetailsBody( order: pageOrder!,)
                     : Stack(
                       children: [
-                        Container(
+                        SizedBox(
                           height: 100.h,
                           width: 100.w,
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: Assets.images.map.provider(),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
                           child: GoogleMap(
                               initialCameraPosition: CameraPosition(target: LatLng(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude))),
                               markers: _marker,
@@ -217,10 +242,24 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                                   _mapController = controller;
                                 });
 
-                                updateCameraLocation(
-                                  LatLng(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude)),
-                                  LatLng(double.parse(pageOrder!.locations[0].destinationLatitude), double.parse(pageOrder!.locations[0].destinationLongitude)),
-                                  controller,);                      
+                                if(isDriver && status == DeliveryState.on_road){
+                                  traceRoadToDepartPoint(controller);
+                                }else{
+                                  updateCameraLocation(
+                                    LatLng(double.parse(pageOrder!.locations[0].departureLatitude), double.parse(pageOrder!.locations[0].departureLongitude)),
+                                    LatLng(double.parse(pageOrder!.locations[0].destinationLatitude), double.parse(pageOrder!.locations[0].destinationLongitude)),
+                                    controller,
+                                  );
+                                }
+
+                                if (status == DeliveryState.on_road || status == DeliveryState.on_delivery) {
+                                  if (isDriver) {
+                                    startTracking(pageOrder!.id); //
+                                  } else {
+                                    listenToPositionFromFirestore(pageOrder!.id); //
+                                  }
+                                }
+
                             },
 
                           ),
@@ -233,7 +272,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                               ) => DraggableScrollableSheet(
                                 initialChildSize: 0.5,
                                 maxChildSize: 0.9,
-                                minChildSize: 0.3,
+                                minChildSize: 0.2,
                                 expand: true,
                                 // snap: true,
                                 // snapSizes: [60 / constraints.maxHeight, 0.5],
@@ -286,34 +325,38 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
                   ))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
-              child: Consumer(
-                  builder: (context, ref, child) {
+              child: Column(
+                children: [
+                  Consumer(
+                      builder: (context, ref, child) {
 
-                    final userTransporter = ref.watch(userTransPorterStaterNotifier);
+                        final userTransporter = ref.watch(userTransPorterStaterNotifier);
 
-                    return userTransporter!.isAccountValidated ==1?SlideButton(
-                      onSlideEnd: () async {
-                        if(status == DeliveryState.pending) {
-                          Loading.show();
-                          await acceptOrder(ref, pageOrder!.id,userTransporter.id, context.mounted, context, appLocalizations);
-                          Loading.dismiss();
-                        } else if (status == DeliveryState.accepted) {
-                          Loading.show();
-                          setOnRoad();
-                          Loading.dismiss();
-                        } else if (status == DeliveryState.on_road) {
-                          Loading.show();
-                          setOnDelivery();
-                          Loading.dismiss();
-                        } else if (status == DeliveryState.on_delivery) {
-                          Loading.show();
-                          deliver();
-                          Loading.dismiss();
-                        }
-                      },
-                      title: slideTitle(context, state: status),
-                    ):SizedBox();
-                  }
+                        return userTransporter!.isAccountValidated ==1?SlideButton(
+                          onSlideEnd: () async {
+                            if(status == DeliveryState.pending) {
+                              Loading.show();
+                              await acceptOrder(ref, pageOrder!.id,userTransporter.id, context.mounted, context, appLocalizations);
+                              Loading.dismiss();
+                            } else if (status == DeliveryState.accepted) {
+                              Loading.show();
+                              setOnRoad();
+                              Loading.dismiss();
+                            } else if (status == DeliveryState.on_road) {
+                              Loading.show();
+                              setOnDelivery();
+                              Loading.dismiss();
+                            } else if (status == DeliveryState.on_delivery) {
+                              Loading.show();
+                              deliver();
+                              Loading.dismiss();
+                            }
+                          },
+                          title: slideTitle(context, state: status),
+                        ):SizedBox();
+                      }
+                  ),
+                ],
               ),
             ),
         ],
@@ -341,7 +384,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
           destination: GeoPoint(double.parse(pageOrder!.locations[0].destinationLatitude), double.parse(pageOrder!.locations[0].destinationLongitude))
       );
       
-      if (!mounted) return;
+      if (!context.mounted) return;
+      context.go("/");
       Loading.toast(text: "Commande acceptée", isSuccess: true);
     }else{
       if (!mounted) return;
@@ -390,7 +434,6 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     }
 
     CameraUpdate cameraUpdate = CameraUpdate.newLatLngBounds(bounds, 50);
-
     return checkCameraLocation(cameraUpdate, mapController);
   }
 
@@ -404,4 +447,129 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       return checkCameraLocation(cameraUpdate, mapController);
     }
   }
+
+  traceRoadToDepartPoint(GoogleMapController mapController)async{
+
+    // first get the departure point
+    Position? p = await MapService.getCurrentPosition();
+    if(p!=null){
+      List<Placemark> placeMark = await placemarkFromCoordinates(p.latitude, p.longitude);
+      String placeInfo = "${placeMark[0].name} ${placeMark[0].locality} ${placeMark[0].subLocality} ${placeMark[0].street}";
+      AddressModel source = AddressModel(
+        address: placeInfo,
+        lat: p.latitude,
+        lng: p.longitude,
+      );
+      AddressModel destination = AddressModel(
+        address: pageOrder!.locations[0].departure,
+        lat: double.parse(pageOrder!.locations[0].departureLatitude),
+        lng: double.parse(pageOrder!.locations[0].departureLongitude),
+      );
+      drawRoadMap(source,destination, mapController);
+      updateCameraLocation(LatLng(source.lat, source.lng), LatLng(destination.lat, destination.lng), mapController);
+    }
+
+  }
+
+  drawRoadMap(
+      AddressModel source,
+      AddressModel destination,
+      GoogleMapController? mapController,
+      ) async {
+
+    logd(AppLocalizations.of(context)!.logStepArrived);
+    final response = await MapService.drawRoad(source, destination);
+
+    if(response != null) {
+
+      logd("${response["distance"]}");
+
+      setState(() {
+
+        _marker.add(Marker(markerId: MarkerId("point_actuel"), position: LatLng(source.lat, source.lng)));
+        _polylines.add(Polyline(
+          polylineId: PolylineId('oon_roard_route'),
+          points: response["points"],
+          color: Colors.purple,
+          width: 3,
+        ),);
+      });
+
+      updateCameraLocation(LatLng(source.lat, source.lng), LatLng(destination.lat, destination.lng), _mapController);
+
+    }
+
+  }
+
+
+
+  void startTracking(String orderId) {
+    _trackingTimer = Timer.periodic(Duration(seconds: 10), (timer) async {
+      final pos = await MapService.getCurrentPosition();
+
+      if(pos!=null){
+        final newPoint = GeoPoint(pos.latitude, pos.longitude);
+
+        // 🔸 Envoie vers Firestore
+        await TrackingOrderService().updatePosition(
+          orderId: orderId,
+          newPosition: newPoint,
+        );
+
+        // 🔸 Met à jour localement la carte
+        setState(() {
+          _marker.removeWhere((m) => m.markerId.value == 'transporter');
+          _marker.add(
+            Marker(
+              markerId: MarkerId('transporter'),
+              position: LatLng(newPoint.latitude, newPoint.longitude),
+              icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
+            ),
+          );
+
+
+        });
+        _mapController?.animateCamera(
+          CameraUpdate.newLatLng(
+            LatLng(newPoint.latitude, newPoint.longitude),
+          ),
+        );
+      }
+    });
+  }
+
+
+  StreamSubscription<DocumentSnapshot>? _positionListener;
+
+  void listenToPositionFromFirestore(String orderId) {
+    _positionListener = FirebaseFirestore.instance
+        .collection('tracking_orders')
+        .doc(orderId)
+        .snapshots()
+        .listen((doc) {
+      if (!doc.exists) return;
+      final data = doc.data()!;
+      final GeoPoint? position = data['current_position'];
+
+      if (position != null) {
+        final latLng = LatLng(position.latitude, position.longitude);
+
+        setState(() {
+          _marker.removeWhere((m) => m.markerId.value == 'transporter');
+          _marker.add(
+            Marker(
+              markerId: MarkerId('transporter'),
+              position: latLng,
+              icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueAzure),
+            ),
+          );
+          _mapController?.animateCamera(CameraUpdate.newLatLng(latLng));
+        });
+      }
+    });
+  }
+
+
+
+
 }

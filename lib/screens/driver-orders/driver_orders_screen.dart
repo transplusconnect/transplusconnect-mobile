@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
@@ -34,6 +36,9 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
   void initState() {
     super.initState();
     initScreen();
+    Timer.periodic(const Duration(minutes: 3), (timer) {
+      initScreen();
+    });
   }
   
   @override
@@ -41,7 +46,7 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
     final appLocalizations = AppLocalizations.of(context)!;
     final currentTransporterOrders = ref.watch(currentTransporterOrdersNotifier);
     final inProgressOrders = currentTransporterOrders.where((element)=>(element.status == 'on_road' || element.status == 'on_delivery'|| element.status=='accepted')).toList();
-    final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1).toList();
+    final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1 && element.status == "pending").toList();
 
     return DefaultTabController(
       length: 3,

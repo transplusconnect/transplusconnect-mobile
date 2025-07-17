@@ -40,6 +40,8 @@ class ApiRoute {
   // transporters routes
   static String transporters = 'transporters';
   static String userTransporterInfo = 'users/transporter';
+  static String getTransporterById(String id) => 'transporters/$id';
+
 
 
   // notifications routes

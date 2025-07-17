@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
@@ -11,6 +12,7 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 
 import '../../../core/apiService/parser_result.dart';
 import '../../../core/config/providers.dart';
+import '../../../core/config/tracking_order_service.dart';
 import '../../../core/utils/loading.dart';
 
 class OrderWidget extends ConsumerStatefulWidget {
@@ -46,6 +48,15 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
     if (f.data!=null){
       if (!mounted) return;
       Loading.toast(text: "Commande acceptée", isSuccess: true);
+      // create order on cloud firestore
+      TrackingOrderService().createTrackingOrder(
+          orderId: widget.order.id,
+          transporterId:widget.order.transporterId,
+          departure: GeoPoint(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
+          destination: GeoPoint(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude))
+      );
+      ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+
     }else{
       if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred, isAlert: true , isSuccess: false);

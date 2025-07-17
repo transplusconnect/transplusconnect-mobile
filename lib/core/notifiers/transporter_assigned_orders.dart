@@ -25,4 +25,17 @@ class TransporterAssignedOrdersStaterNotifier extends StateNotifier<List<OrderMo
     logd('state $state');
   }
 
+
+  changeOrderStatus(String orderId, String status) async {
+    final order = ref.read(orderControllerProvider);
+
+    state = state.map((order) {
+      if (order.id == orderId) {
+        return order.copyWith(status: status);
+      }
+      return order;
+    }).toList();
+
+  }
+
 }

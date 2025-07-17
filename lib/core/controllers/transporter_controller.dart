@@ -20,4 +20,12 @@ class TransporterController {
 
     return result;
   }
+
+
+  Future<FetchData> getTransporterById(String transporterId) async {
+    FetchData result = FetchData(data: null, error: "");
+    result = await ref.read(transporterRepository).getTransporterById(transporterId);
+
+    return result;
+  }
 }
