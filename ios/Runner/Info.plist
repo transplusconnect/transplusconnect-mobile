@@ -45,5 +45,19 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+
+
+	<key>NSCameraUsageDescription</key>
+    <string>Cette application nécessite l'accès à la caméra pour permettre la capture de photos.</string>
+
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Cette application nécessite l'accès à la bibliothèque de photos pour permettre l'envoi d'images.</string>
+
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Nous utilisons votre emplacement pour afficher des notifications locales.</string>
+
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>This app needs access to location when open.</string>
+
 </dict>
 </plist>
