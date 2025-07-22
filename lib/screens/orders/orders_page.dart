@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/core/widgets/circula_app_bar_botton.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
@@ -32,6 +34,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
   List<OrderModel> pendingOrders = [];
   List<OrderModel> inProgressOrders = [];
   bool _loading = false;
+  Timer? _timer;
 
   void getUserOrders() async {
     setState(() {
@@ -45,13 +48,18 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
 
     if (f.data != null) {
       orders = orderModelFromJson(jsonEncode(f.data['data']));
-      orders.map((e)=>{
+      pendingOrders= [];
+      inProgressOrders = [];
+      orders.forEach((e){
         if (e.status == 'pending'){
-          pendingOrders.add(e)
+
+          pendingOrders.add(e);
         }else if (e.status == 'on_road' || e.status == 'on_delivery' ){
-          inProgressOrders.add(e)
+          inProgressOrders.add(e);
         }
       });
+      logd("pending order: $pendingOrders");
+      setState(() {});
     } else {
       if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
@@ -63,9 +71,26 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
   @override
   void initState() {
     // TODO: implement initState
+
+
     getUserOrders();
+
+    _timer= Timer.periodic(
+      const Duration(minutes: 10),
+          (timer) {
+        getUserOrders();
+      },
+    );
     super.initState();
   }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _timer?.cancel();
+  }
+
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;

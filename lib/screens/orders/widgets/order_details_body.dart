@@ -127,7 +127,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
+     //hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
     init();
   }
 
@@ -716,31 +716,33 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 15),
-              child: CircleAvatar(
-                backgroundColor: AppColors.orange700,
-                radius: 18,
-                child: Assets.svgs.packWhite.svg(),
+        Expanded(
+          child: Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 5),
+                child: CircleAvatar(
+                  backgroundColor: AppColors.orange700,
+                  radius: 18,
+                  child: Assets.svgs.packWhite.svg(),
+                ),
               ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppText(title, size: 13, color: AppColors.black500),
-                if (subtitle != null)
-                  AppText(
-                    subtitle,
-                    weight: FontWeight.w700,
-                    size: 13,
-                    color: AppColors.black500,
-                  ),
-              ],
-            ),
-          ],
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppText(title, size: 13, color: AppColors.black500),
+                  if (subtitle != null)
+                    AppText(
+                      subtitle,
+                      weight: FontWeight.w700,
+                      size: 13,
+                      color: AppColors.black500,
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
         AppText(date ?? '-', size: 14, weight: FontWeight.w600),
       ],

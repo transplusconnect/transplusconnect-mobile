@@ -210,6 +210,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         _buildCircularButtonText(
                           icon: Assets.svgs.pack,
                           title: appLocalizations.followWare,
+                          onTap: (){
+                            logd(GetStorage().read(AppConstants.ACCESSTOKEN));
+                          }
                         ),
                       ],
                     ),

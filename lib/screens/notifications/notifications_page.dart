@@ -209,7 +209,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
               )
               : SingleChildScrollView(
                 child: loading?CircularProgressIndicator():
-                (notifications!.length>0 || notifications!=null)? Column(
+                (notifications!.isNotEmpty || notifications!=null)? Column(
                   children: [
                    ...notifications!.map((notification)=>NotificationItem(notification: notification))
                   ],
