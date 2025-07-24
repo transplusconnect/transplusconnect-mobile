@@ -59,5 +59,9 @@ class ApiRoute {
 
   // payment routes
   static String createPayment = 'payments';
+
+  // promotions routes
+  static String getAvailablePromotions = 'promotions/available';
+  static String checkPromotionUsability (String code)=>'promotions/usable/$code';
   
 }
