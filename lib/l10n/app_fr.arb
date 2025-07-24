@@ -269,7 +269,13 @@
     "separateElementsWithComma": "Séparer les éléments par une virgule",
     "natureOfParcel": "Nature du colis",
     "others": "Autres:",
-    "deliveryRouteEstimated": "Durée de livraison estimée"
+    "deliveryRouteEstimated": "Durée de livraison estimée",
+    "termsAndCondition": "Condition d'utilisation ",
+    "chooseImage": "Choisir une image",
+    "useCamera": "Utiliser la caméra",
+    "profileUpdated": "Votre image de profil a été mis à jour avec succès",
+    "chooseFromGallery": "Choisir depuis la galerie"
+
 
 
 

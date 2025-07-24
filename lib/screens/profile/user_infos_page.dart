@@ -308,6 +308,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
                             decoration: InputDecoration(
                               hintText: appLocalizations.email,
                             ),
+                            readOnly: true,
                           ),
                         ),
 

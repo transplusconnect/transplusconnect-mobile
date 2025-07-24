@@ -34,4 +34,11 @@ class AppRoute {
   // Profile
   static String payment = '/payment';
   static String userInfos = '/user-infos';
+
+
+  // privacy policy
+  static String privacyPolicy = '/privacy-policy';
+  static String termsAndConditions = '/terms-and-conditions';
+  static String privacyPolicyFromRegister = "$register/privacy-policy";
+  static String termsAndConditionsFromRegister = "$register/terms-and-conditions";
 }

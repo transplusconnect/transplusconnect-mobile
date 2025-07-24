@@ -64,11 +64,11 @@ shutKeyBoard(BuildContext context) {
   FocusScope.of(context).unfocus();
 }
 
-Future<String> uploadFileToFirebaseStorage(File file) async{
+Future<String> uploadFileToFirebaseStorage(File file, [String directoryPath= "orders_images"]) async{
   String fileName = DateTime.now().millisecondsSinceEpoch.toString() +
       file.path.split('/').last;
   final storageRef = FirebaseStorage.instance.ref().child(
-    'orders_images/$fileName',
+    '$directoryPath/$fileName',
   );
 
   final uploadTask = storageRef.putFile(file);

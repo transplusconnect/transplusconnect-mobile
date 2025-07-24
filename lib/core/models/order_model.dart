@@ -54,6 +54,8 @@ class OrderModel {
   OrderNature nature;
   List<OrderConstituant> constituants;
   List<LocationModel> locations;
+  TransporterOrderUser? transporterUser;
+
 
   OrderModel({
     required this.id,
@@ -98,6 +100,7 @@ class OrderModel {
     required this.nature,
     required this.constituants,
     required this.locations,
+    this.transporterUser
   });
 
   OrderModel copyWith({
@@ -144,6 +147,7 @@ class OrderModel {
     OrderNature? nature,
     List<OrderConstituant>? constituants,
     List<LocationModel>? locations,
+    TransporterOrderUser? transporterUser,
   }) =>
       OrderModel(
         id: id ?? this.id,
@@ -188,6 +192,8 @@ class OrderModel {
         nature: nature ?? this.nature,
         constituants: constituants ?? this.constituants,
         locations: locations ?? this.locations,
+        transporterUser: transporterUser ?? this.transporterUser,
+
       );
 
   factory OrderModel.fromJson(Map<String, dynamic> json) => OrderModel(
@@ -233,6 +239,8 @@ class OrderModel {
     nature: OrderNature.fromJson(json["nature"]),
     constituants: List<OrderConstituant>.from(json["constituants"].map((x) => OrderConstituant.fromJson(x))),
     locations: List<LocationModel>.from(json["locations"].map((x) => LocationModel.fromJson(x))),
+    transporterUser: json["transporter"] != null
+        ? TransporterOrderUser.fromJson(json["transporter"]['user']) : null,
   );
 
   Map<String, dynamic> toJson() => {
@@ -404,5 +412,64 @@ class Review {
     "content": content,
     "rating": rating,
     "user_id": userId,
+  };
+}
+
+class TransporterOrderUser {
+  String id;
+  String lastName;
+  String firstName;
+  String email;
+  String role;
+  String phoneNumber;
+  int verified;
+
+  TransporterOrderUser({
+    required this.id,
+    required this.lastName,
+    required this.firstName,
+    required this.email,
+    required this.role,
+    required this.phoneNumber,
+    required this.verified,
+  });
+
+  TransporterOrderUser copyWith({
+    String? id,
+    String? lastName,
+    String? firstName,
+    String? email,
+    String? role,
+    String? phoneNumber,
+    int? verified,
+  }) =>
+      TransporterOrderUser(
+        id: id ?? this.id,
+        lastName: lastName ?? this.lastName,
+        firstName: firstName ?? this.firstName,
+        email: email ?? this.email,
+        role: role ?? this.role,
+        phoneNumber: phoneNumber ?? this.phoneNumber,
+        verified: verified ?? this.verified,
+      );
+
+  factory TransporterOrderUser.fromJson(Map<String, dynamic> json) => TransporterOrderUser(
+    id: json["id"],
+    lastName: json["last_name"],
+    firstName: json["first_name"],
+    email: json["email"],
+    role: json["role"],
+    phoneNumber: json["phone_number"],
+    verified: json["verified"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "last_name": lastName,
+    "first_name": firstName,
+    "email": email,
+    "role": role,
+    "phone_number": phoneNumber,
+    "verified": verified,
   };
 }

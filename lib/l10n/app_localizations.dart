@@ -1676,6 +1676,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Durée de livraison estimée'**
   String get deliveryRouteEstimated;
+
+  /// No description provided for @termsAndCondition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Condition d\'utilisation '**
+  String get termsAndCondition;
+
+  /// No description provided for @chooseImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une image'**
+  String get chooseImage;
+
+  /// No description provided for @useCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser la caméra'**
+  String get useCamera;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre image de profil a été mis à jour avec succès'**
+  String get profileUpdated;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir depuis la galerie'**
+  String get chooseFromGallery;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

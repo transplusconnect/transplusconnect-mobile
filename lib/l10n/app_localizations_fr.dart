@@ -807,4 +807,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deliveryRouteEstimated => 'Durée de livraison estimée';
+
+  @override
+  String get termsAndCondition => 'Condition d\'utilisation ';
+
+  @override
+  String get chooseImage => 'Choisir une image';
+
+  @override
+  String get useCamera => 'Utiliser la caméra';
+
+  @override
+  String get profileUpdated => 'Votre image de profil a été mis à jour avec succès';
+
+  @override
+  String get chooseFromGallery => 'Choisir depuis la galerie';
 }

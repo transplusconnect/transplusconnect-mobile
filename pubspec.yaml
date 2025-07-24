@@ -71,6 +71,7 @@ dependencies:
   file_picker: ^10.1.9
   url_launcher: ^6.3.1
   cloud_firestore: ^5.6.11
+  webview_flutter: ^4.13.0
 
 
 dev_dependencies:

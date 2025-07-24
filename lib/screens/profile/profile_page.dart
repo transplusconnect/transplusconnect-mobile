@@ -1,17 +1,24 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
+import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/models/user_model.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/app_func.dart';
+import 'package:transplusconnect/core/utils/loading.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/widgets/circula_app_bar_botton.dart';
 import '../../gen/assets.gen.dart';
@@ -22,7 +29,6 @@ class ProfilePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appLocalizations = AppLocalizations.of(context)!;
-    bool accountVerified = Random.secure().nextBool();
     final user = ref.watch(userStateNotifier);
 
     return Scaffold(
@@ -62,15 +68,110 @@ class ProfilePage extends ConsumerWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                            ClipRRect(
-                            borderRadius: BorderRadius.circular(25),
-                            child: Image.asset(
-                              Assets.images.avatar.path,
-                              height: 50,
-                              width: 50,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                           SizedBox(
+                             height: 55,
+                              width: 55,
+                             child: Stack(
+                               children: [
+                                 GestureDetector(
+                                   onTap:(){
+                                     if(user.avatar!=null){
+                                       // show Image in full screen
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) => Stack(
+                                            children: [
+                                              Container(
+                                                height: 100.h,
+                                                width: 100.w,
+                                                color: AppColors.orange700,
+                                                child: InteractiveViewer(child: Image.network(user.avatar)),
+                                              ),
+                                              Positioned(
+                                                top: 10,
+                                                right: 10,
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    context.pop();
+                                                  },
+                                                  child: CircleAvatar(
+                                                    backgroundColor: AppColors.white50,
+                                                    child: Icon(Icons.close, color: AppColors.orange700,),
+                                                  ),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                     }
+                                   },
+                                   child: ClipRRect(
+                                     borderRadius: BorderRadius.circular(25),
+                                     child:user.avatar!=null? Image.network(user.avatar, fit: BoxFit.cover,): Image.asset(
+                                       Assets.images.avatar.path,
+                                       height: 55,
+                                       width: 55,
+                                       fit: BoxFit.cover,
+                                     ),
+                                   ),
+                                 ),
+                                    Positioned(
+                                      bottom: 5,
+                                      right: 0,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          // first ask if the want to use camera directly or choose image from gallery
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) => AlertDialog(
+                                              title: AppText(
+                                                appLocalizations.chooseImage,
+                                                size: 18,
+                                                weight: FontWeight.bold,
+                                              ),
+                                              content: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  ListTile(
+                                                    leading: Icon(Icons.camera_alt),
+                                                    title: AppText(appLocalizations.useCamera),
+                                                    onTap: () {
+                                                      context.pop();
+                                                      pickImageFromCamera(ref, user, ImageSource.camera);
+                                                    },
+                                                    ),
+
+                                                  ListTile(
+                                                      leading: Icon(Icons.photo_library),
+                                                      title: AppText(appLocalizations.chooseFromGallery),
+                                                      onTap: () {
+                                                        context.pop();
+                                                        pickImageFromCamera(ref, user, ImageSource.gallery);
+                                                      }),
+
+                                                ]),
+                                                 ));
+
+                                        },
+                                        child: Container(
+                                          height: 20,
+                                          width: 20,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.orange700,
+                                            shape: BoxShape.circle,
+
+                                          ),
+                                          child: Icon(
+                                            Icons.camera_alt_outlined,
+                                            size: 12,
+                                            color: AppColors.white50,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                               ],
+                             ),
+                           ),
                             SizedBox(width: 2.w),
                           // Email
                           Expanded(
@@ -224,8 +325,13 @@ class ProfilePage extends ConsumerWidget {
                       BlendMode.srcIn,
                     ),
                   ),
+                  onTap: (){
+                    ref.read(pageStateProvider.notifier).state = 1;
+                  },
                 ),
-                ListTile(
+
+                // paiement
+                /*ListTile(
                   onTap: () {
                     context.go(AppRoute.payment);
                   },
@@ -242,7 +348,9 @@ class ProfilePage extends ConsumerWidget {
                       BlendMode.srcIn,
                     ),
                   ),
-                ),
+                ),*/
+
+
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Assets.svgs.notification.svg(),
@@ -257,6 +365,9 @@ class ProfilePage extends ConsumerWidget {
                       BlendMode.srcIn,
                     ),
                   ),
+                  onTap: (){
+                    context.go(AppRoute.notifications);
+                  },
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -272,6 +383,12 @@ class ProfilePage extends ConsumerWidget {
                       BlendMode.srcIn,
                     ),
                   ),
+                  onTap: () {
+                    launchUrl(
+                      Uri.parse("https://transplusconnect.fr/contact/"),
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -287,6 +404,10 @@ class ProfilePage extends ConsumerWidget {
                       BlendMode.srcIn,
                     ),
                   ),
+                  onTap: () {
+                    logd("text");
+                    context.go(AppRoute.privacyPolicy);
+                  },
                 ),
 
                 Padding(
@@ -356,5 +477,48 @@ class ProfilePage extends ConsumerWidget {
     );
   }
 
+
+
+  pickImageFromCamera(WidgetRef ref,UserModel user, ImageSource source) async {
+    Loading.show("${AppLocalizations.of(ref.context)!.inProgess}...");
+    // Implement camera image picking logic here
+    final ImagePicker _picker = ImagePicker();
+    final XFile? image = await _picker.pickImage(
+      source: source,
+      imageQuality: 50,
+    );
+    if (image != null) {
+      final user_Controller = ref.read(userController);
+
+      /// upload to firebase storage
+      final imageUrl = await  uploadFileToFirebaseStorage(File(image.path),"profile_images");
+
+      Map<String,dynamic> data= {
+        "first_name": user.firstName,
+        "last_name": user.lastName,
+        "email": user.email,
+        "phone_number": user.phoneNumber,
+        "avatar": imageUrl,
+
+      };
+      FetchData f = await user_Controller.changeUserInfos(data);
+
+      if (f.data != null) {
+        ref.read(userStateNotifier.notifier).getUserInfo();
+        Loading.dismiss();
+        if(!ref.context.mounted) return;
+        Loading.toast(text: AppLocalizations.of(ref.context)!.profileUpdated,isSuccess: true);
+      } else {
+        logd("Error updating profile: ${f.error}");
+      }
+
+      logd("Image picked: ${image.path}");
+      // You can now use the image path to upload or display it
+    } else {
+      logd("No image selected.");
+    }
+    Loading.dismiss();
+
+  }
 
 }

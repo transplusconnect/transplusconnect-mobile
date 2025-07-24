@@ -456,7 +456,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 recognizer:
                                 TapGestureRecognizer()
                                   ..onTap = () {
-                                    log("on Tap");
+                                    context.go(AppRoute.termsAndConditionsFromRegister);
                                   },
                                 style: TextStyle(
                                   color: AppColors.orange700,
@@ -470,7 +470,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 recognizer:
                                 TapGestureRecognizer()
                                   ..onTap = () {
-                                    log("on Tap");
+                                    context.go(AppRoute.privacyPolicyFromRegister);
                                   },
                                 style: TextStyle(
                                   color: AppColors.orange700,

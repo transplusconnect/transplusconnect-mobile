@@ -23,6 +23,8 @@ import 'package:transplusconnect/screens/notifications/notifications_page.dart';
 import 'package:transplusconnect/screens/notifications/widgets/notification_item.dart';
 import 'package:transplusconnect/screens/onboarding/onboarding_screen.dart';
 import 'package:transplusconnect/screens/payment/payment_page.dart';
+import 'package:transplusconnect/screens/privacy_termes/privacy_policy_screen.dart';
+import 'package:transplusconnect/screens/privacy_termes/termes_and_condition_screen.dart';
 import 'package:transplusconnect/screens/profile/user_infos_page.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/screens/splash_screen/splash_screen.dart';
@@ -98,6 +100,14 @@ final myGoRouter = GoRouter(
               path: AppRoute.userInfos.substring(1),
               builder: (context, state) => UserInfosPage(),
             ),
+            GoRoute(
+              path: AppRoute.privacyPolicy.substring(1),
+              builder: (context, state) => PrivacyPolicyScreen(),
+            ),
+            GoRoute(
+              path: AppRoute.termsAndConditions.substring(1),
+              builder: (context, state) => TermesAndConditionScreen(),
+            ),
           ],
         ),
 
@@ -122,6 +132,16 @@ final myGoRouter = GoRouter(
         GoRoute(
           path: AppRoute.register,
           builder: (context, state) => RegisterScreen(),
+          routes: [
+            GoRoute(
+            path: AppRoute.privacyPolicy.substring(1),
+            builder: (context, state) => PrivacyPolicyScreen(),
+            ),
+            GoRoute(
+              path: AppRoute.termsAndConditions.substring(1),
+              builder: (context, state) => TermesAndConditionScreen(),
+            ),
+          ]
         ),
         GoRoute(
           path: AppRoute.mailVerification,
@@ -191,7 +211,10 @@ final myGoRouter = GoRouter(
         state.uri.path == "/choose-role" ||
         state.uri.path == "/register" ||
         state.uri.path == "/onboarding" ||
-        state.uri.path == "/mail-verification") {
+        state.uri.path == "/mail-verification" ||
+        state.uri.path == "/register/privacy-policy" ||
+        state.uri.path == "/register/terms-and-conditions"
+    ) {
       return null;
     } else {
       return GetStorage().read(AppConstants.ACCESSTOKEN) == null
