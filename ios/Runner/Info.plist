@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Transplusconnect</string>
+	<string>Trans+Connect</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -48,16 +48,16 @@
 
 
 	<key>NSCameraUsageDescription</key>
-    <string>Cette application nécessite l'accès à la caméra pour permettre la capture de photos.</string>
+    <string>Cette application a besoin d'accéder à la caméra pour capturer des images des marchandises à livrer et pour permettre le changement de la photo de profil.</string>
 
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Cette application nécessite l'accès à la bibliothèque de photos pour permettre l'envoi d'images.</string>
+    <string>Cette application a besoin d'accéder à votre galerie pour sélectionner des images des marchandises à livrer et pour modifier votre photo de profil.</string>
 
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>Nous utilisons votre emplacement pour afficher des notifications locales.</string>
+    <string>Cette application utilise votre localisation en arrière-plan afin de garantir un suivi continu et fluide des livraisons, même lorsque l’application est minimisée.</string>
 
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>This app needs access to location when open.</string>
+    <string>Cette application utilise votre position pour choisir les points de départ et d’arrivée d’une commande, et pour localiser les transporteurs en temps réel pendant la livraison.</string>
 
 </dict>
 </plist>
