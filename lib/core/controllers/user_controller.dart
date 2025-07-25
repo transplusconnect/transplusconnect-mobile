@@ -147,7 +147,8 @@ class UserController {
 
   Future<FetchData> socialLogin (String idToken) async{
     Map<String, dynamic> data = {
-      "idToken" : idToken
+      "idToken" : idToken,
+      "role": isDriver ? "Driver" : "Client",
     };
 
     FetchData result = FetchData(data: null, error: "");
@@ -158,7 +159,8 @@ class UserController {
 
   Future<FetchData> socialRegister (String idToken) async{
     Map<String, dynamic> data = {
-      "idToken" : idToken
+      "idToken" : idToken,
+      "role": isDriver ? "Driver" : "Client",
     };
 
     FetchData result = FetchData(data: null, error: "");

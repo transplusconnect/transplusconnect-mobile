@@ -265,7 +265,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authYourAccount => 'Authentifier votre compte conducteur TransPlusConnect';
 
   @override
-  String get authYourAccountMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+  String get authYourAccountMsg => 'Nous avons besoin d’authentifier votre compte pour votre sécurité et celle de nos clients.';
 
   @override
   String get beginAuth => 'Commencer l\'authentification';

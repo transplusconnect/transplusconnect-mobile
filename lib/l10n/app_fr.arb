@@ -88,7 +88,7 @@
     "privacy_policy": "Politiques de confidentialités",
 
     "authYourAccount": "Authentifier votre compte conducteur TransPlusConnect",
-    "authYourAccountMsg": "Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients",
+    "authYourAccountMsg": "Nous avons besoin d’authentifier votre compte pour votre sécurité et celle de nos clients.",
     "beginAuth": "Commencer l'authentification",
     "docsID": "Documents d'identité",
     "cniOrPassport": "Carte nationale d’identité ou passport valide",

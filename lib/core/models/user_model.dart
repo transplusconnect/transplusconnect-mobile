@@ -22,18 +22,15 @@ class UserModel {
   String role;
   String? phoneNumber;
   bool verified;
-  int isDocumentsSent;
+  int? isDocumentsSent;
   dynamic emailVerifiedAt;
   dynamic verificationCode;
-  String registrationCanal;
+  dynamic registrationCanal;
   dynamic lastSeenAt;
   dynamic firebaseToken;
   dynamic providerData;
   dynamic provider;
   dynamic refreshToken;
-  DateTime createdAt;
-  DateTime updatedAt;
-  dynamic deletedAt;
   dynamic stripeId;
   dynamic pmType;
   dynamic pmLastFour;
@@ -58,9 +55,6 @@ class UserModel {
     required this.providerData,
     required this.provider,
     required this.refreshToken,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.deletedAt,
     required this.stripeId,
     required this.pmType,
     required this.pmLastFour,
@@ -86,9 +80,6 @@ class UserModel {
     dynamic providerData,
     dynamic provider,
     dynamic refreshToken,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    dynamic deletedAt,
     dynamic stripeId,
     dynamic pmType,
     dynamic pmLastFour,
@@ -113,9 +104,6 @@ class UserModel {
         providerData: providerData ?? this.providerData,
         provider: provider ?? this.provider,
         refreshToken: refreshToken ?? this.refreshToken,
-        createdAt: createdAt ?? this.createdAt,
-        updatedAt: updatedAt ?? this.updatedAt,
-        deletedAt: deletedAt ?? this.deletedAt,
         stripeId: stripeId ?? this.stripeId,
         pmType: pmType ?? this.pmType,
         pmLastFour: pmLastFour ?? this.pmLastFour,
@@ -131,19 +119,16 @@ class UserModel {
     fcmToken: json["fcm_token"],
     role: json["role"],
     phoneNumber: json["phone_number"],
+    registrationCanal: json["registration_canal"],
     verified: verifiedFunction(json["verified"]),
     isDocumentsSent: json["is_documents_sent"],
     emailVerifiedAt: json["email_verified_at"],
     verificationCode: json["verification_code"],
-    registrationCanal: json["registration_canal"],
     lastSeenAt: json["last_seen_at"],
     firebaseToken: json["firebase_token"],
     providerData: json["provider_data"],
     provider: json["provider"],
     refreshToken: json["refresh_token"],
-    createdAt: DateTime.parse(json["created_at"]),
-    updatedAt: DateTime.parse(json["updated_at"]),
-    deletedAt: json["deleted_at"],
     stripeId: json["stripe_id"],
     pmType: json["pm_type"],
     pmLastFour: json["pm_last_four"],
@@ -169,9 +154,6 @@ class UserModel {
     "provider_data": providerData,
     "provider": provider,
     "refresh_token": refreshToken,
-    "created_at": createdAt.toIso8601String(),
-    "updated_at": updatedAt.toIso8601String(),
-    "deleted_at": deletedAt,
     "stripe_id": stripeId,
     "pm_type": pmType,
     "pm_last_four": pmLastFour,

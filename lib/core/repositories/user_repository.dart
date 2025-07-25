@@ -481,7 +481,7 @@ class UserRepository {
               },
               followRedirects: false,
               validateStatus: (status) {
-                return status! < 500;
+                return true;
               },
             ),
           );

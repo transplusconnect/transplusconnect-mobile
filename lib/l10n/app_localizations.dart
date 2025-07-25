@@ -600,7 +600,7 @@ abstract class AppLocalizations {
   /// No description provided for @authYourAccountMsg.
   ///
   /// In fr, this message translates to:
-  /// **'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients'**
+  /// **'Nous avons besoin d’authentifier votre compte pour votre sécurité et celle de nos clients.'**
   String get authYourAccountMsg;
 
   /// No description provided for @beginAuth.

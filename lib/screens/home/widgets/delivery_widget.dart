@@ -15,6 +15,7 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/role-choosing/choose_role.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 
 
@@ -32,7 +33,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
   Set<Marker> _marker ={};
   Set<Polyline> _polylines = {};
   String duration = "";
-  GoogleMapController? _mapController;
 
   late DeliveryState status;
 
@@ -125,10 +125,6 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                     zoom: 12,
                   ),
                   onMapCreated: (controller) {
-                    setState(() {
-                      _mapController = controller;
-                    });
-
                     updateCameraLocation(
                       LatLng(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
                       LatLng(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude)),
@@ -142,7 +138,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
               ),
 
             if (status != DeliveryState.delivered)
-              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration, deliveryRouteDurationEstimated: widget.order.estimatedTime??"0"),
+              loading?Center(child: CircularProgressIndicator(),):DeliveryOnComingTimeEstimation(deliveryState: status, time: widget.order.expectedDeliveryTime?? duration, deliveryRouteDurationEstimated: widget.order.estimatedTime),
 
             loading
                 ?Center(child: CircularProgressIndicator(),)
@@ -150,7 +146,10 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
 
             // Transporter
             if (!isDriver && status != DeliveryState.pending)
-              DeliveryTransporterWidget(),
+              DeliveryTransporterWidget(
+                driverName: "${widget.order.transporterUser?.firstName ?? ""} ${widget.order.transporterUser?.lastName ?? ""}",
+                phone: widget.order.transporterUser?.phoneNumber ?? "",
+              ),
           ],
         ),
       ),
@@ -427,8 +426,11 @@ class DeliveryTransporterWidget extends StatelessWidget {
   const DeliveryTransporterWidget({
     super.key,
     this.driverName = 'Denis Chateau',
+    this.phone = ""
+
   });
   final String driverName;
+  final String phone;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -463,18 +465,28 @@ class DeliveryTransporterWidget extends StatelessWidget {
               ),
             ],
           ),
-          Container(
-            margin: EdgeInsets.only(bottom: 10),
-            height: 45,
-            width: 45,
-            decoration: BoxDecoration(
-              color: AppColors.orange50,
-              borderRadius: BorderRadius.circular(22.5),
-              border: Border.all(color: AppColors.orange700),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(15.0),
-              child: Assets.svgs.call.svg(),
+          GestureDetector(
+            onTap: () {
+              if(phone.isNotEmpty){
+                launchUrl(
+                  Uri.parse('tel:$phone'),
+                  mode: LaunchMode.externalApplication,
+                );
+              }
+            },
+            child: Container(
+              margin: EdgeInsets.only(bottom: 10),
+              height: 45,
+              width: 45,
+              decoration: BoxDecoration(
+                color: AppColors.orange50,
+                borderRadius: BorderRadius.circular(22.5),
+                border: Border.all(color: AppColors.orange700),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(15.0),
+                child: Assets.svgs.call.svg(),
+              ),
             ),
           ),
         ],
