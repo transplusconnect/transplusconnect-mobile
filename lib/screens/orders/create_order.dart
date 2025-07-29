@@ -14,9 +14,11 @@ import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/config/providers.dart';
+import 'package:transplusconnect/core/controllers/promotion_controller.dart';
 import 'package:transplusconnect/core/models/address_model.dart';
 import 'package:transplusconnect/core/models/create_order_model.dart';
 import 'package:transplusconnect/core/models/nature_model.dart';
+import 'package:transplusconnect/core/models/promotion_model.dart';
 import 'package:transplusconnect/core/models/user_model.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/utils/app_func.dart';
@@ -67,6 +69,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
   final TextEditingController _reservationTimeController = TextEditingController();
   final TextEditingController _autresController = TextEditingController();
 
+  bool? isPromotionCodeValid;
+  Promotion? appliedPromotion;
 
 
   Future<void> _getCurrentLocation() async {
@@ -89,6 +93,23 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
     Loading.dismiss();
   }
 
+  void checkAvailablePromotion(String code) async{
+    final promotion = ref.read(promotionController);
+    FetchData f = await promotion.checkUsability(code);
+
+    if (f.data != null) {
+     setState(() {
+       isPromotionCodeValid = true;
+     });
+     if(f.data['data']){
+       appliedPromotion = Promotion.fromJson(f.data['data']);
+     }
+    } else {
+      setState(() {
+        isPromotionCodeValid = false;
+      });
+    }
+  }
 
 
 
@@ -2044,6 +2065,63 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                           ),
                           SizedBox(height: 1.h),
 
+                          isPromotionCodeValid==true? Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              AppText(
+                                "Promotion",
+                                weight: FontWeight.w300,
+                                size: 13,
+                                color: AppColors.black300,
+                              ),
+                              AppText(
+                                  isPromotionCodeValid == true && appliedPromotion!=null?"${appliedPromotion!.discount}%":"_%",
+                                  weight: FontWeight.w600,
+                                  size: 14),
+                            ],
+                          ): SizedBox(),
+                          SizedBox(height: 1.h),
+
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5, bottom: 8),
+                            child:Column(
+                                  children:[
+                                    FormBuilderTextField(
+                                      name: 'promotion',
+                                      onChanged: (value) {
+                                        if(value != null) checkAvailablePromotion(value);
+                                      },
+                                      decoration: InputDecoration(
+                                          hintText: 'CODEPROMO'
+                                      ),
+                                    ),
+                                    SizedBox(height:0.4.h),
+                                    isPromotionCodeValid != null?
+                                      isPromotionCodeValid == true?
+                                          Row(
+                                            children: [
+                                              Image.asset('${AppConstants.IMAGESBASE}badge-check.png'),
+                                              SizedBox(width:2.w),
+                                              AppText(
+                                                "Code promo valide ",
+                                                color: Colors.green,)
+                                            ],
+                                          ):
+                                          Row(
+                                            children: [
+                                              Image.asset('${AppConstants.IMAGESBASE}circle-x.png'),
+                                              SizedBox(width: 2.w,),
+                                              AppText(
+                                                "Code promo invalide ",
+                                                color: Colors.redAccent,)
+                                            ],
+                                          )
+                                        :SizedBox()
+                                  ]
+                            )
+
+                          ),
+
                       
                           /*// assurance
                           Row(
@@ -2085,7 +2163,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                 size: 13,
                                 color: AppColors.black300,
                               ),
-                              AppText("${createOrder.price}€", weight: FontWeight.w600, size: 14),
+                              isPromotionCodeValid==true && appliedPromotion!=null
+                                  ? AppText("${(createOrder.price*(100-appliedPromotion!.discount))/100}€", weight: FontWeight.w600, size: 14)
+                                  :AppText("${createOrder.price}€", weight: FontWeight.w600, size: 14),
                             ],
                           ),
                       
