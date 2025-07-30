@@ -128,7 +128,7 @@ class _MailVerificationScreenState
     FetchData f = await user.resendVerificationCode(widget.params["email"]);
 
     if (f.data != null) {
-      Loading.toast(text: "Email envoyé", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.emailSent, isSuccess: true);
     } else {
       if (!mounted) return;
       Loading.toast(

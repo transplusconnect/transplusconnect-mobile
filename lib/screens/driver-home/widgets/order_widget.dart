@@ -47,7 +47,7 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
     logd('accept order: $f');
     if (f.data!=null){
       if (!mounted) return;
-      Loading.toast(text: "Commande acceptée", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.orderAccepted, isSuccess: true);
       // create order on cloud firestore
       TrackingOrderService().createTrackingOrder(
           orderId: widget.order.id,

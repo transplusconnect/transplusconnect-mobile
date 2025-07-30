@@ -822,4 +822,186 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chooseFromGallery => 'Choisir depuis la galerie';
+
+  @override
+  String get emailAlreadyUsed => 'Mail déja en cours d\'utilisation';
+
+  @override
+  String get prepareDocuments => 'Veuillez préparer les informations et documents suivants avant de commencer :';
+
+  @override
+  String get addressDoc => '- Adresse complète (ligne 1, ligne 2, etc.)';
+
+  @override
+  String get siretDoc => '- Numéro SIRET';
+
+  @override
+  String get identityDoc => '- Carte d\'identité (recto et verso)';
+
+  @override
+  String get pictureDoc => '- Photo d\'identité récente';
+
+  @override
+  String get drivingLicenseDoc => '- Permis de conduire';
+
+  @override
+  String get grayCardDoc => '- Carte grise du véhicule';
+
+  @override
+  String get rcProDoc => '- Attestation RC professionnelle';
+
+  @override
+  String get technicalControlDoc => '- Contrôle technique du véhicule';
+
+  @override
+  String get bankAccountDoc => '- Numéro de compte bancaire (IBAN)';
+
+  @override
+  String get idCardFrontFace => 'Face avant de votre carte d\'identité nationale ou passport valide';
+
+  @override
+  String get importIdCardFrontFace => 'Importer le face avant de votre carte d\'identité nationale ou passport valide';
+
+  @override
+  String get idCardBackFace => 'Face arrière de votre carte d\'identité nationale ou passport valide';
+
+  @override
+  String get importIdCardBackFace => 'Importer le face avant de votre carte d\'identité nationale ou passport valide';
+
+  @override
+  String get carMaxVolume => 'Volume maximal du véhicule';
+
+  @override
+  String get selectVolume => 'Sélectionnez le volume';
+
+  @override
+  String get chooseVolume => 'Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.';
+
+  @override
+  String get birthday => 'Date de naissance';
+
+  @override
+  String get countryCode => 'Code pays';
+
+  @override
+  String get exampleCountryCode => 'Code ISO du pays, ex: FR';
+
+  @override
+  String get city => 'Ville';
+
+  @override
+  String get residenceCity => 'Ville de résidence';
+
+  @override
+  String get postalCode => 'Code postal';
+
+  @override
+  String get yourPostalCode => 'Code postal de votre adresse';
+
+  @override
+  String get addressLine1 => 'Adresse - Ligne 1';
+
+  @override
+  String get roadNameAndNumber => 'Numéro et nom de rue';
+
+  @override
+  String get addressLine2 => 'Adresse - Ligne 2';
+
+  @override
+  String get completeAddress => 'Complément d’adresse (Bâtiment, Appartement, etc.)';
+
+  @override
+  String get stripeConditions => 'Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ';
+
+  @override
+  String get acceptTOS => 'J’ai lu et j’accepte les ';
+
+  @override
+  String get stripeTOS => 'Conditions d’utilisation de Stripe';
+
+  @override
+  String get invalidIBAN => 'Le numéro de compte doit être un IBAN valide.';
+
+  @override
+  String get awaitingLocation => 'En attente de localisation...';
+
+  @override
+  String get orderAccepted => 'Commande acceptée';
+
+  @override
+  String get noOrderAvailable => 'Aucune commandes disponible';
+
+  @override
+  String get copyPromoCode => 'Copier le code de promotion';
+
+  @override
+  String get close => 'Fermer';
+
+  @override
+  String discount(Object discount) {
+    return 'Bénéficiez de $discount% de réduction sur vos expédition';
+  }
+
+  @override
+  String get consult => 'Consulter';
+
+  @override
+  String get view => 'Voir';
+
+  @override
+  String get statusUpdated => 'Status mis à jour';
+
+  @override
+  String get orderCreatedSuccessfully => 'Commande crée avec succès';
+
+  @override
+  String get orderProcessed => 'Votre commande a été traitée avec succès. Un conducteur récupérera votre commande dans les plus brefs délais';
+
+  @override
+  String get deliveryId => 'Identifiant de livraison';
+
+  @override
+  String get followOrder => 'Suivre votre commande';
+
+  @override
+  String get goHome => 'Retourné à l\'acceuil';
+
+  @override
+  String get lengthInCentimeter => 'Longueur(cm)';
+
+  @override
+  String get widthInCentimeter => 'Largeur(cm)';
+
+  @override
+  String get heightInCentimeter => 'Hauteur(cm)';
+
+  @override
+  String get promotion => 'Promotion';
+
+  @override
+  String get validPromoCode => 'Code promo valide ';
+
+  @override
+  String get invalidPromoCode => 'Code promo invalide ';
+
+  @override
+  String get pleaseAdComment => 'Veuillez ajouter un commentaire à vôtre avis';
+
+  @override
+  String get pleaseAdRating => 'Veuillez noter la commande avant de soumettre votre avis';
+
+  @override
+  String get accountDeletedSuccessfully => 'Compte supprimé avec succès';
+
+  @override
+  String get changePassword => 'Changement de mot de passe';
+
+  @override
+  String get wantToChangePassword => 'Voulez vous vraiement changer vôtre mot de passe';
+
+  @override
+  String get accountDeletion => 'Suppression de compte';
+
+  @override
+  String get wantToDeleteAccount => 'Voulez-vous vraiment supprimer votre compte: cette action est irréversible';
 }

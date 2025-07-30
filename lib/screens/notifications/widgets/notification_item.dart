@@ -105,7 +105,7 @@ class _NotificationItemState extends ConsumerState<NotificationItem> {
                                           context.go(AppRoute.orderDetails, extra: order);
                                         }
                                       },
-                                      title: "Voir",
+                                      title: appLocalizations.view,
                                     ),
                                   ),
                                 ],

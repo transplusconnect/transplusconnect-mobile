@@ -107,7 +107,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             context.go(AppRoute.startUpView);
           }
         }else if(fSocialRegister.error == "already-used"){
-          Loading.toast(text: "Mail déja en cours d'utilisation");
+          Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed);
         }else{
           if (!mounted) return;
           Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
@@ -117,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
     } else if (f.error == "already-used" ){
-      Loading.toast(text: " Mail déja en cours d'utilisation");
+      Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed;
     }else{
       Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }

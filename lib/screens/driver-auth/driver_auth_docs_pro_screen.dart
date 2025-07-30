@@ -111,9 +111,9 @@ class _DriverAuthDocsProScreenState
                         ref.read(transporterStateNotifier.notifier).editOrderVolume(convertirVolume(value));
                       },
                       initValue: volumePlag,
-                      title: "Volume maximal du véhicule",
-                      hintText: "Sélectionnez le volume",
-                      subTitle: "Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.",
+                      title: AppLocalizations.of(context)!.carMaxVolume,
+                      hintText: AppLocalizations.of(context)!.selectVolume,
+                      subTitle: AppLocalizations.of(context)!.chooseVolume,
                       items: ["1 à 3 m³", "3 à 5m³", "5 à 7m³", "7 à 10m³", "10 à 20m³", "Plus de 20m³"]
                   ),
 

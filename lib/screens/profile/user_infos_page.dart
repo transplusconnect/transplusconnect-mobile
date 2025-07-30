@@ -75,7 +75,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
 
   void changePassword() async {
     final user = ref.read(userController);
-    Loading.show("En cours...");
+    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
     FetchData f = await user.changePassword(_passwordController.text.trim(), _passwordConfirmationController.text.trim());
     Loading.dismiss();
     if (f.data!=null){
@@ -92,7 +92,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
 
   void deleteAccount() async {
     final user = ref.read(userController);
-    Loading.show("En cours...");
+    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
     FetchData f = await user.deleteAccount();
     Loading.dismiss();
     if (f.data!=null){
@@ -100,7 +100,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
       StorageManager.clear();
       context.go(AppRoute.chooseRole);
       Loading.toast(
-        text: "Compte supprimé avec succès",
+        text: AppLocalizations.of(context)!.accountDeletedSuccessfully,
         isSuccess: true,
       );
     }else{
@@ -114,8 +114,8 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
     showDialog(context: context, builder: (context)=>SizedBox(
       height: 50.h,
       child: AlertDialog(
-        title: AppText("Changement de mot de passe"),
-        content: AppText("Voulez vous vraiement changer vôtre mot de passe"),
+        title: AppText(AppLocalizations.of(context)!.changePassword),
+        content: AppText(AppLocalizations.of(context)!.wantToChangePassword),
         actions: [
           AppButton(onPressed: (){
               changePassword();
@@ -124,7 +124,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
             backgroundColor: Colors.white,
             borderColor: AppColors.orange700,
             child: AppText(
-              "Oui",
+              AppLocalizations.of(context)!.yes,
               color: AppColors.orange700,
               size: 16,
               weight: FontWeight.w600,
@@ -134,7 +134,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
           AppButton(onPressed: (){
             Navigator.pop(context);
           },
-            title: "Non",
+            title: AppLocalizations.of(context)!.no,
           )
         ],
 
@@ -144,8 +144,8 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
 
   void deleteAccountDialog() async {
     showDialog(context: context, builder: (context)=>AlertDialog(
-      title: AppText("Suppression de compte"),
-      content: AppText("Voulez-vous vraiment supprimer votre compte: cette action est irréversible"),
+      title: AppText(AppLocalizations.of(context)!.accountDeletion),
+      content: AppText(AppLocalizations.of(context)!.wantToDeleteAccount),
       actions: [
         AppButton(onPressed: ()=>{
           deleteAccount()
@@ -153,7 +153,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
         backgroundColor: Colors.white,
         borderColor: AppColors.orange700,
         child: AppText(
-            "Oui",
+            AppLocalizations.of(context)!.yes,
             color: AppColors.orange700,
             size: 16,
             weight: FontWeight.w600
@@ -163,7 +163,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
         AppButton(onPressed: ()=>{
           Navigator.pop(context),
         },
-        title: "Non",
+        title: AppLocalizations.of(context)!.no,
         )
       ],
     ));

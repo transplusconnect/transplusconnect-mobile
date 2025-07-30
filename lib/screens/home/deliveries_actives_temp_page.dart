@@ -97,7 +97,7 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
                   physics: BouncingScrollPhysics(),
                   child:_loading?Center(child: CircularProgressIndicator(),):
                   orders.isEmpty?
-                      Center(child: AppText("Aucune commandes disponible"),)
+                      Center(child: AppText(AppLocalizations.of(context)!.noOrderAvailable),)
                       :Column(
                     children: [
                       ...orders.map((order)=>DeliveryWidget(order: order))

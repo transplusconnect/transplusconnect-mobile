@@ -4,6 +4,7 @@ import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/utils/app_constants.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
+import 'package:transplusconnect/l10n/app_localizations.dart';
 
 import '../../core/utils/app_color.dart';
 
@@ -36,9 +37,10 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                 ),
               ),
               SizedBox(height: 5.h,),
-              AppText('Commande crée avec succès', weight: FontWeight.w600, size: 20,),
+              AppText(AppLocalizations.of(context)!.orderCreatedSuccessfully, weight: FontWeight.w600, size: 20,),
               SizedBox(height:3.h),
-              AppText('Votre commande a été traitée avec succès. Un conducteur récupérera votre commande dans les plus brefs délais ',
+              AppText(
+                AppLocalizations.of(context)!.orderProcessed,
                 weight: FontWeight.w400,
                 size: 16,
                 align: TextAlign.center,
@@ -61,7 +63,8 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      AppText("Identifiant de livraison",
+                      AppText(
+                        AppLocalizations.of(context)!.deliveryId,
                         weight: FontWeight.w400,
                         size: 11,
                       ),
@@ -74,7 +77,7 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                 ],
               ),
               SizedBox(height: 3.h,),
-              AppText("Suivre votre commande", weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
+              AppText(AppLocalizations.of(context)!.followOrder, weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
               SizedBox(height: 6.h,),
               AppButton(
                 onPressed: () {
@@ -85,7 +88,7 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                 },
                 backgroundColor: AppColors.orange700,
               shadow: false,
-              child: AppText("Retourné à l'acceuil",
+              child: AppText(AppLocalizations.of(context)!.goHome,
                 color: Colors.white,
                 weight: FontWeight.w600,
                 size: 16,

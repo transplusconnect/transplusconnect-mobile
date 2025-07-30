@@ -68,7 +68,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       startTracking(widget.order.id);
       if (!mounted) return;
       context.go("/");
-      Loading.toast(text: "Status mis à jour", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.statusUpdated, isSuccess: true);
     } else {
       if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
@@ -93,7 +93,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       startTracking(widget.order.id);
       if(!mounted) return;
       context.go("/");
-      Loading.toast(text: "Status mis à jour", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.statusUpdated, isSuccess: true);
     } else {
       if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
@@ -386,7 +386,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       
       if (!context.mounted) return;
       context.go("/");
-      Loading.toast(text: "Commande acceptée", isSuccess: true);
+      Loading.toast(text: appLocalization.orderAccepted, isSuccess: true);
     }else{
       if (!mounted) return;
       Loading.toast(text: appLocalization.errorOccurred, isAlert: true , isSuccess: false);

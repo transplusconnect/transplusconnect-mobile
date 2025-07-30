@@ -177,7 +177,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       controller: reviewController,
                       name: 'review-content',
                       validator: FormBuilderValidators.required(
-                        errorText: 'Veuillez ajouter un commentaire à vôtre avis'
+                        errorText: appLocalizations.pleaseAdComment
                       ),
                       decoration: InputDecoration(
                         hintText: appLocalizations.addOpinion,
@@ -193,7 +193,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                   onPressed: () {
                     if(_key.currentState!.validate()){
                       if(rating==null){
-                        Loading.toast(text: "Veuillez noter la commande avant de soumettre votre avis");
+                        Loading.toast(text: appLocalizations.pleaseAdRating);
                       }
                       addReview();
                     }
@@ -394,7 +394,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                           SizedBox(
                             width: 45.w,
                             child: AppText(
-                              'Date de récupération',
+                              appLocalizations.recoveryDate,
                               weight: FontWeight.w400,
                               size: 13,
                               color: AppColors.black300,
@@ -419,7 +419,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         SizedBox(
                           width: 45.w,
                           child: AppText(
-                            'Heure de récupération',
+                            appLocalizations.pickupTime,
                             weight: FontWeight.w400,
                             size: 13,
                             color: AppColors.black300,
@@ -446,7 +446,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Hauteur:',
+                          appLocalizations.height,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,
@@ -468,7 +468,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Longueur:',
+                          appLocalizations.length,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,
@@ -490,7 +490,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Largeur:',
+                          appLocalizations.width,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,

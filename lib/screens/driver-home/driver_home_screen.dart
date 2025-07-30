@@ -110,7 +110,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                         AppText(
                           addressModel != null
                               ? addressModel!.address
-                              : "En attente de localisation...",
+                              : AppLocalizations.of(context)!.awaitingLocation,
                           color: AppColors.orange700,
                           weight: FontWeight.w600,
                           size: 16,
