@@ -24,7 +24,7 @@ class OrderModel {
   String type;
   String volume;
   String? description;
-  String estimatedTime;
+  int estimatedTime;
   String estimatedPrice;
   String estimatedDistance;
   int? floorNumber;
@@ -38,6 +38,7 @@ class OrderModel {
   int isReserved;
   dynamic expectedDeliveryDate;
   dynamic expectedDeliveryTime;
+  bool isReviewed;
   dynamic transporterId;
   String deliveryPrice;
   String helpLoadingPrice;
@@ -84,6 +85,7 @@ class OrderModel {
     required this.isReserved,
     required this.expectedDeliveryDate,
     required this.expectedDeliveryTime,
+    required this.isReviewed,
     required this.transporterId,
     required this.deliveryPrice,
     required this.helpLoadingPrice,
@@ -116,7 +118,7 @@ class OrderModel {
     String? type,
     String? volume,
     String? description,
-    String? estimatedTime,
+    int? estimatedTime,
     String? estimatedPrice,
     String? estimatedDistance,
     int? floorNumber,
@@ -130,6 +132,7 @@ class OrderModel {
     int? isReserved,
     dynamic expectedDeliveryDate,
     dynamic expectedDeliveryTime,
+    bool? isReviewed,
     dynamic transporterId,
     String? deliveryPrice,
     String? helpLoadingPrice,
@@ -176,6 +179,7 @@ class OrderModel {
         isReserved: isReserved ?? this.isReserved,
         expectedDeliveryDate: expectedDeliveryDate ?? this.expectedDeliveryDate,
         expectedDeliveryTime: expectedDeliveryTime ?? this.expectedDeliveryTime,
+        isReviewed: isReviewed ?? this.isReviewed,
         transporterId: transporterId ?? this.transporterId,
         deliveryPrice: deliveryPrice ?? this.deliveryPrice,
         helpLoadingPrice: helpLoadingPrice ?? this.helpLoadingPrice,
@@ -223,6 +227,7 @@ class OrderModel {
     isReserved: json["is_reserved"],
     expectedDeliveryDate: json["expected_delivery_date"],
     expectedDeliveryTime: json["expected_delivery_time"],
+    isReviewed: json["is_reviewed"]==1 ? true:false,
     transporterId: json["transporter_id"],
     deliveryPrice: json["delivery_price"],
     helpLoadingPrice: json["help_loading_price"],
@@ -270,6 +275,7 @@ class OrderModel {
     "is_reserved": isReserved,
     "expected_delivery_date": expectedDeliveryDate,
     "expected_delivery_time": expectedDeliveryTime,
+    "is_reviewed":isReviewed,
     "transporter_id": transporterId,
     "delivery_price": deliveryPrice,
     "help_loading_price": helpLoadingPrice,

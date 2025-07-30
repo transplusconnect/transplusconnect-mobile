@@ -19,7 +19,7 @@ class CreateOrderModel {
   AddressModel? deliveryAddress;
   double distance = 0.0;
   double price = 0.0;
-  String  estimatedDuration = "0 min";
+  int  estimatedDuration = 0; //estimated duration in seconds
   Set<Polyline> polylines = {};
    Set<Marker> markers = {};
    bool helpToChargement = false;
@@ -41,7 +41,7 @@ class CreateOrderModel {
     required this.deliveryAddress,
     this.distance = 0.0,
     this.price = 0.0,
-    this.estimatedDuration = "0.0",
+    this.estimatedDuration = 0,
     this.polylines = const {},
     this.markers = const {},
     this.helpToChargement = false,
@@ -65,7 +65,7 @@ class CreateOrderModel {
     AddressModel? deliveryAddress,
     double? distance,
     double? price,
-    String? estimatedDuration,
+    int? estimatedDuration,
     Set<Polyline>? polylines,
     Set<Marker>? markers,
     bool? helpToChargement,
@@ -110,7 +110,7 @@ class CreateOrderModel {
     deliveryAddress: json["deliveryAddress"] != null ? AddressModel.fromJson(json["deliveryAddress"]) : null,
     distance: json["distance"]?.toDouble() ?? 0.0,
     price: json["price"]?.toDouble() ?? 0.0,
-    estimatedDuration: json["estimatedDuration"]?.toDouble() ?? 0.0,
+    estimatedDuration: json["estimatedDuration"]?.toInt() ?? 0,
     polylines:  {},
     markers: {},
     helpToChargement: json["helpToChargement"] ?? false,
