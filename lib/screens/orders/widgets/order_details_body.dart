@@ -134,7 +134,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
-    if (!isDriver && status == DeliveryState.delivered && !hasGiveOpinion) {
+    if (!isDriver && status == DeliveryState.delivered && widget.order.isReviewed==false) {
       return SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5.w),

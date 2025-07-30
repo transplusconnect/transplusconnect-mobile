@@ -323,7 +323,7 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
   });
   final String time;
   final DeliveryState deliveryState;
-  final String deliveryRouteDurationEstimated;
+  final int deliveryRouteDurationEstimated;
 
   @override
   Widget build(BuildContext context) {
@@ -339,7 +339,7 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
             size: 16,
           ),
           AppText(
-            convertTime(convertToSecondes(deliveryRouteDurationEstimated)),
+            convertTime(deliveryRouteDurationEstimated),
             weight: FontWeight.w700,
             size: 30,
           ),

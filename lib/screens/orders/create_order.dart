@@ -101,8 +101,9 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
      setState(() {
        isPromotionCodeValid = true;
      });
-     if(f.data['data']){
+     if(f.data!=null){
        appliedPromotion = Promotion.fromJson(f.data['data']);
+       logd('Promotion value:$appliedPromotion');
      }
     } else {
       setState(() {
@@ -2220,14 +2221,14 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
     if(response != null) {
 
-      logd("${response["distance"]}");
+      logd("estimated duration value :${response["durationInSecond"]}");
 
       CreateOrderModel order = CreateOrderModel(
         natureId: '',
         elements: [],
         recoveryAddress: source                                                               ,
         deliveryAddress: destination,
-        estimatedDuration: response["duration"],
+        estimatedDuration: response["durationInSecond"],
         distance: double.parse(response["distance"].toString()),
         price: ref.read(createOrderNotifier.notifier).calculateDistancePrice(double.parse(response["distance"].toString())),
         polylines: {}..add(
