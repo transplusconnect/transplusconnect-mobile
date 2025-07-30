@@ -149,6 +149,7 @@ class UserController {
     Map<String, dynamic> data = {
       "idToken" : idToken,
       "role": isDriver ? "Driver" : "Client",
+      "fcmToken": StorageManager.retrieveStringValue(AppConstants.FCMTOKEN),
     };
 
     FetchData result = FetchData(data: null, error: "");
@@ -161,6 +162,7 @@ class UserController {
     Map<String, dynamic> data = {
       "idToken" : idToken,
       "role": isDriver ? "Driver" : "Client",
+      "fcmToken": StorageManager.retrieveStringValue(AppConstants.FCMTOKEN),
     };
 
     FetchData result = FetchData(data: null, error: "");

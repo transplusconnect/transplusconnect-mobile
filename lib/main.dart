@@ -21,7 +21,8 @@ void main() async {
   );
   await GetStorage.init();
   await dotenv.load(fileName: ".env");
-  Stripe.publishableKey = 'pk_test_51LiLwTIrR1vC02aymN1PAiqHSchffXw9aNo9YKJIahVvflX0H8E7mnVeRY0BMNAPsfYgFHO6LNIiliCUa84vAQb500l3pBMaoF';
+  Stripe.publishableKey = '${dotenv.env['STRIPE_KEY']}';
+  Stripe.merchantIdentifier = 'merchant.com.transplusconnect';
 
   await Stripe.instance.applySettings();
 

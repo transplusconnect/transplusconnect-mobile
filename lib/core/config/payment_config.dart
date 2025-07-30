@@ -18,8 +18,9 @@ class StripeService {
         paymentSheetParameters: SetupPaymentSheetParameters(
           paymentIntentClientSecret: paymentIntendId,
           merchantDisplayName: 'TRANSPLUSCONNECT',
-          
-          appearance: PaymentSheetAppearance(
+            allowsDelayedPaymentMethods: true,
+
+            appearance: PaymentSheetAppearance(
             colors: PaymentSheetAppearanceColors(
               primary: AppColors.orange700,
               background: Colors.white,

@@ -2321,6 +2321,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       if(fetchData.data != null) {
         logd("Payment created successfully: ${fetchData.data}");
 
+
+        logd("Initializing payment sheet with secret: ${fetchData.data["secret"]}");
         // init payment sheet
         if(!mounted) return ;
         String result = await StripeService.initPaymentSheet(context, fetchData.data["secret"], user);
@@ -2851,6 +2853,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                       if(_mapController != null && order.recoveryAddress != null && order.deliveryAddress != null){
                                         updateRoadMap(order.recoveryAddress!, order.deliveryAddress!, _mapController);
                                       }
+
                                       context.pop();
                                     }
 
