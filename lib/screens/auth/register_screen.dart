@@ -117,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
     } else if (f.error == "already-used" ){
-      Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed;
+      Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed);
     }else{
       Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }

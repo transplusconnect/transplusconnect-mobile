@@ -112,7 +112,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       if (!mounted) return;
 
       context.go("/");
-      Loading.toast(text: "Status mis à jour", isSuccess: true);
+      Loading.toast(text: AppLocalizations.of(context)!.statusUpdated, isSuccess: true);
     } else {
       if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.errorOccurred,
@@ -125,12 +125,12 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     late OrderModel newOrder ;
     final order = ref.read(orderControllerProvider);
     FetchData f = await order.getOrderById(pageOrder!.id);
-    logd("Updated data request : $f");
     if (f.data != null) {
      newOrder = OrderModel.fromJson(f.data['data']);
      if (!mounted) return;
      setState(() {
        pageOrder = newOrder;
+       logd("Updated data request : ${pageOrder!.id},${pageOrder!.status}");
      });
     } else {
       if (!mounted) return;
@@ -177,7 +177,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       pageOrder = widget.order;
     });
     mapInit();
-    _timer = Timer.periodic(Duration(minutes: 1), (timer) {
+    _timer = Timer.periodic(Duration(seconds: 10), (timer) {
       updateOrderData();
     });
     super.initState();

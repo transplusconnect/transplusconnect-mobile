@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -42,7 +43,6 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
    final _key = GlobalKey<FormBuilderState>();
    int? rating;
    UserTransporterModel? transporterModel;
-
 
   void getDeliveryTime() async{
     setState(() {
@@ -112,29 +112,23 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
   }
 
-  void init () async {
+  @override
+  void initState() {
+     //hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
     getDeliveryTime();
+    super.initState();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     if(widget.order.isReserved ==1 && widget.order.status == "pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
     }
-
-
-  }
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-     //hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
-    init();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
-    if (!isDriver && status == DeliveryState.delivered && widget.order.isReviewed==false) {
+    if (!isDriver && status == DeliveryState.delivered && widget.order.isReviewed==false && hasGiveOpinion==false) {
       return SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5.w),

@@ -66,7 +66,7 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
   void initState() {
     super.initState();
     getUserOrders();
-    _timer = Timer.periodic(Duration(minutes: 1), (timer) {
+    _timer = Timer.periodic(Duration(seconds: 10), (timer) {
       updateOrdersPeriodically();
     });
 
