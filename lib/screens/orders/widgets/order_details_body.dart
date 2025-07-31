@@ -307,6 +307,34 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                     ),
                   ),
 
+                  // constituants
+                  if(widget.order.constituants.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 45.w,
+                            child: AppText(
+                              '${appLocalizations.elements} :',
+                              size: 13,
+                              color: AppColors.black300,
+                            ),
+                          ),
+                          for(var i = 0; i < widget.order.constituants.length; i++)
+                            Expanded(
+                              child: AppText(
+                                widget.order.constituants[i].name,
+                                size: 14,
+                                weight: FontWeight.w600,
+                                color: AppColors.black500,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+
                   // weight
                   Padding(
                     padding: const EdgeInsets.only(top: 10),

@@ -73,8 +73,8 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                   ),
                 ],
               ),
-              SizedBox(height: 3.h,),
-              AppText("Suivre votre commande", weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
+             // SizedBox(height: 3.h,),
+            //  AppText("Suivre votre commande", weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
               SizedBox(height: 6.h,),
               AppButton(
                 onPressed: () {
