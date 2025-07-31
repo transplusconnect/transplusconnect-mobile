@@ -23,7 +23,7 @@ class _PromotionCardState extends State<PromotionCard> {
 
   void promoCodeDialog() async {
     showDialog(context: context, builder: (context)=>AlertDialog(
-      title: AppText("Copier le code de promotion"),
+      title: AppText(AppLocalizations.of(context)!.copyPromoCode),
       content: SizedBox(
         height: 10.h,
         child: Column(
@@ -56,7 +56,7 @@ class _PromotionCardState extends State<PromotionCard> {
         AppButton(onPressed: (){
           Navigator.pop(context);
         },
-          title: "Fermer",
+          title: AppLocalizations.of(context)!.close,
         )
       ],
 
@@ -99,7 +99,7 @@ class _PromotionCardState extends State<PromotionCard> {
                       bottom: 8,
                     ),
                     child: AppText(
-                      "Bénéficiez de ${widget.promotion.discount}% de réduction sur vos expédition",
+                      appLocalizations.discount(widget.promotion.discount),
                       size: 9,
                     ),
                   ),

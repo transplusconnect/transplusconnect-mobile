@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/l10n/app_localizations.dart';
 
 class DriverAuthTextFieldWidget extends StatelessWidget {
   const DriverAuthTextFieldWidget({
@@ -52,7 +53,7 @@ class DriverAuthTextFieldWidget extends StatelessWidget {
             initialValue: initValue,
             validator:isBan ? FormBuilderValidators.match(
               RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$'),
-              errorText: 'Le numéro de compte doit être un IBAN valide.',
+              errorText: AppLocalizations.of(context)!.invalidIBAN,
             ): FormBuilderValidators.email(errorText: 'Message'),
            // keyboardType: TextInputType.numberWithOptions(),
             keyboardType: keyboardType,

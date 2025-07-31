@@ -149,7 +149,7 @@ class _NotificationDetailsPageState extends ConsumerState<NotificationDetailsPag
                           context.go(AppRoute.orderDetails, extra: order);
                         }
                       },
-                      title: "Consulter"),
+                      title: appLocalizations.consult),
 
                   Padding(
                     padding: const EdgeInsets.only(top: 20, bottom: 20),

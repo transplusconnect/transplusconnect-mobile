@@ -1706,6 +1706,366 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisir depuis la galerie'**
   String get chooseFromGallery;
+
+  /// No description provided for @emailAlreadyUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mail déja en cours d\'utilisation'**
+  String get emailAlreadyUsed;
+
+  /// No description provided for @prepareDocuments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez préparer les informations et documents suivants avant de commencer :'**
+  String get prepareDocuments;
+
+  /// No description provided for @addressDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Adresse complète (ligne 1, ligne 2, etc.)'**
+  String get addressDoc;
+
+  /// No description provided for @siretDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Numéro SIRET'**
+  String get siretDoc;
+
+  /// No description provided for @identityDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Carte d\'identité (recto et verso)'**
+  String get identityDoc;
+
+  /// No description provided for @pictureDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Photo d\'identité récente'**
+  String get pictureDoc;
+
+  /// No description provided for @drivingLicenseDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Permis de conduire'**
+  String get drivingLicenseDoc;
+
+  /// No description provided for @grayCardDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Carte grise du véhicule'**
+  String get grayCardDoc;
+
+  /// No description provided for @rcProDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Attestation RC professionnelle'**
+  String get rcProDoc;
+
+  /// No description provided for @technicalControlDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Contrôle technique du véhicule'**
+  String get technicalControlDoc;
+
+  /// No description provided for @bankAccountDoc.
+  ///
+  /// In fr, this message translates to:
+  /// **'- Numéro de compte bancaire (IBAN)'**
+  String get bankAccountDoc;
+
+  /// No description provided for @idCardFrontFace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Face avant de votre carte d\'identité nationale ou passport valide'**
+  String get idCardFrontFace;
+
+  /// No description provided for @importIdCardFrontFace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer le face avant de votre carte d\'identité nationale ou passport valide'**
+  String get importIdCardFrontFace;
+
+  /// No description provided for @idCardBackFace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Face arrière de votre carte d\'identité nationale ou passport valide'**
+  String get idCardBackFace;
+
+  /// No description provided for @importIdCardBackFace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer le face avant de votre carte d\'identité nationale ou passport valide'**
+  String get importIdCardBackFace;
+
+  /// No description provided for @carMaxVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume maximal du véhicule'**
+  String get carMaxVolume;
+
+  /// No description provided for @selectVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionnez le volume'**
+  String get selectVolume;
+
+  /// No description provided for @chooseVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.'**
+  String get chooseVolume;
+
+  /// No description provided for @birthday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de naissance'**
+  String get birthday;
+
+  /// No description provided for @countryCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code pays'**
+  String get countryCode;
+
+  /// No description provided for @exampleCountryCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code ISO du pays, ex: FR'**
+  String get exampleCountryCode;
+
+  /// No description provided for @city.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get city;
+
+  /// No description provided for @residenceCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville de résidence'**
+  String get residenceCity;
+
+  /// No description provided for @postalCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code postal'**
+  String get postalCode;
+
+  /// No description provided for @yourPostalCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code postal de votre adresse'**
+  String get yourPostalCode;
+
+  /// No description provided for @addressLine1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse - Ligne 1'**
+  String get addressLine1;
+
+  /// No description provided for @roadNameAndNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro et nom de rue'**
+  String get roadNameAndNumber;
+
+  /// No description provided for @addressLine2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse - Ligne 2'**
+  String get addressLine2;
+
+  /// No description provided for @completeAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complément d’adresse (Bâtiment, Appartement, etc.)'**
+  String get completeAddress;
+
+  /// No description provided for @stripeConditions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, '**
+  String get stripeConditions;
+
+  /// No description provided for @acceptTOS.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai lu et j’accepte les '**
+  String get acceptTOS;
+
+  /// No description provided for @stripeTOS.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d’utilisation de Stripe'**
+  String get stripeTOS;
+
+  /// No description provided for @invalidIBAN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le numéro de compte doit être un IBAN valide.'**
+  String get invalidIBAN;
+
+  /// No description provided for @awaitingLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de localisation...'**
+  String get awaitingLocation;
+
+  /// No description provided for @orderAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande acceptée'**
+  String get orderAccepted;
+
+  /// No description provided for @noOrderAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune commandes disponible'**
+  String get noOrderAvailable;
+
+  /// No description provided for @copyPromoCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le code de promotion'**
+  String get copyPromoCode;
+
+  /// No description provided for @close.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get close;
+
+  /// No description provided for @discount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénéficiez de {discount}% de réduction sur vos expédition'**
+  String discount(Object discount);
+
+  /// No description provided for @consult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consulter'**
+  String get consult;
+
+  /// No description provided for @view.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get view;
+
+  /// No description provided for @statusUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Status mis à jour'**
+  String get statusUpdated;
+
+  /// No description provided for @orderCreatedSuccessfully.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande crée avec succès'**
+  String get orderCreatedSuccessfully;
+
+  /// No description provided for @orderProcessed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre commande a été traitée avec succès. Un conducteur récupérera votre commande dans les plus brefs délais'**
+  String get orderProcessed;
+
+  /// No description provided for @deliveryId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant de livraison'**
+  String get deliveryId;
+
+  /// No description provided for @followOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre votre commande'**
+  String get followOrder;
+
+  /// No description provided for @goHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retourné à l\'acceuil'**
+  String get goHome;
+
+  /// No description provided for @lengthInCentimeter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Longueur(cm)'**
+  String get lengthInCentimeter;
+
+  /// No description provided for @widthInCentimeter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Largeur(cm)'**
+  String get widthInCentimeter;
+
+  /// No description provided for @heightInCentimeter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hauteur(cm)'**
+  String get heightInCentimeter;
+
+  /// No description provided for @promotion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Promotion'**
+  String get promotion;
+
+  /// No description provided for @validPromoCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code promo valide '**
+  String get validPromoCode;
+
+  /// No description provided for @invalidPromoCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code promo invalide '**
+  String get invalidPromoCode;
+
+  /// No description provided for @pleaseAdComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez ajouter un commentaire à vôtre avis'**
+  String get pleaseAdComment;
+
+  /// No description provided for @pleaseAdRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez noter la commande avant de soumettre votre avis'**
+  String get pleaseAdRating;
+
+  /// No description provided for @accountDeletedSuccessfully.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte supprimé avec succès'**
+  String get accountDeletedSuccessfully;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changement de mot de passe'**
+  String get changePassword;
+
+  /// No description provided for @wantToChangePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voulez vous vraiement changer vôtre mot de passe'**
+  String get wantToChangePassword;
+
+  /// No description provided for @accountDeletion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression de compte'**
+  String get accountDeletion;
+
+  /// No description provided for @wantToDeleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voulez-vous vraiment supprimer votre compte: cette action est irréversible'**
+  String get wantToDeleteAccount;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

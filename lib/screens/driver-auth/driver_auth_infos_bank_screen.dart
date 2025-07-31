@@ -113,7 +113,7 @@ class _DriverAuthInfosBankScreenState
 
                   // birthday
                   DriverDatePickerWidget(
-                    title: 'Date de naissance',
+                    title: AppLocalizations.of(context)!.birthday,
                     subTitle: 'Ex: 1990-06-10',
                     initialDate:birthday,
                     onChanged: (val) {
@@ -127,8 +127,8 @@ class _DriverAuthInfosBankScreenState
 
                   // Country code
                   DriverAuthTextFieldWidget(
-                    title: 'Code pays',
-                    subTitle: 'Code ISO du pays, ex: FR',
+                    title: AppLocalizations.of(context)!.countryCode,
+                    subTitle: AppLocalizations.of(context)!.exampleCountryCode,
                     hintText: 'Ex: FR',
                     initValue: countryCode?.toUpperCase(),
                     onChanged: (val) {
@@ -143,8 +143,8 @@ class _DriverAuthInfosBankScreenState
 
                   // City
                   DriverAuthTextFieldWidget(
-                    title: 'Ville',
-                    subTitle: 'Ville de résidence',
+                    title: AppLocalizations.of(context)!.city,
+                    subTitle: AppLocalizations.of(context)!.residenceCity,
                     hintText: 'Ex: Paris',
                     initValue: city?.toUpperCase(),
                     onChanged: (val) {
@@ -156,8 +156,8 @@ class _DriverAuthInfosBankScreenState
 
                   // Postal Code
                   DriverAuthTextFieldWidget(
-                    title: 'Code postal',
-                    subTitle: 'Code postal de votre adresse',
+                    title: AppLocalizations.of(context)!.postalCode,
+                    subTitle: AppLocalizations.of(context)!.yourPostalCode,
                     hintText: 'Ex: 75001',
                     initValue: postalCode,
                     onChanged: (val) {
@@ -171,8 +171,8 @@ class _DriverAuthInfosBankScreenState
 
                   // Address Line 1
                   DriverAuthTextFieldWidget(
-                    title: 'Adresse - Ligne 1',
-                    subTitle: 'Numéro et nom de rue',
+                    title: AppLocalizations.of(context)!.addressLine1,
+                    subTitle: AppLocalizations.of(context)!.roadNameAndNumber,
                     hintText: '12 rue de la Paix',
                     initValue: addressLine_1?.toUpperCase(),
                     onChanged: (val) {
@@ -187,8 +187,8 @@ class _DriverAuthInfosBankScreenState
 
                   // Address Line 2
                   DriverAuthTextFieldWidget(
-                    title: 'Adresse - Ligne 2',
-                    subTitle: 'Complément d’adresse (Bâtiment, Appartement, etc.)',
+                    title: AppLocalizations.of(context)!.addressLine2,
+                    subTitle: AppLocalizations.of(context)!.completeAddress,
                     hintText: 'Bâtiment A',
                     initValue: addressLine_2,
                     onChanged: (val) {
@@ -201,7 +201,7 @@ class _DriverAuthInfosBankScreenState
                   ),
 
                   AppText(
-                    "Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ",size:16.sp, color: AppColors.black500,),
+                    AppLocalizations.of(context)!.stripeConditions,size:16.sp, color: AppColors.black500,),
                   SizedBox(height: 10,),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,9 +225,9 @@ class _DriverAuthInfosBankScreenState
                               text: TextSpan(
                                 style: TextStyle(fontSize: 14, color: Colors.black),
                                 children: [
-                                  TextSpan(text: "J’ai lu et j’accepte les "),
+                                  TextSpan(text:AppLocalizations.of(context)!.acceptTOS),
                                   TextSpan(
-                                    text: "Conditions d’utilisation de Stripe",
+                                    text: AppLocalizations.of(context)!.stripeTOS,
                                     style: TextStyle(
                                       color: AppColors.orange700,
                                       decoration: TextDecoration.underline,
@@ -282,7 +282,7 @@ class _DriverAuthInfosBankScreenState
                                     logd("Errors : $errors");
 
                                     if (errors.containsKey('account_number')) {
-                                      Loading.toast(text: "Le numéro de compte doit être un IBAN valide.");
+                                      Loading.toast(text: AppLocalizations.of(context)!.invalidIBAN);
                                     } else{
                                       Loading.toast(
                                         text: AppLocalizations.of(context)!

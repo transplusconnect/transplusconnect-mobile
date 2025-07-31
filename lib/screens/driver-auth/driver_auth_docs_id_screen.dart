@@ -78,8 +78,8 @@ class _DriverAuthDocsIdScreenState extends ConsumerState<DriverAuthDocsIdScreen>
                           .read(transporterStateNotifier.notifier)
                           .editIdentityCardFrontUrl(url);
                     },
-                    title: "Face avant de votre carte d'identité nationale ou passport valide",
-                    subTitle: "Importer le face avant de votre carte d'identité nationale ou passport valide",
+                    title: AppLocalizations.of(context)!.idCardFrontFace,
+                    subTitle: AppLocalizations.of(context)!.importIdCardFrontFace,
                   ),
 
                   DriverAuthImportFilesWidget(
@@ -90,8 +90,8 @@ class _DriverAuthDocsIdScreenState extends ConsumerState<DriverAuthDocsIdScreen>
                           .read(transporterStateNotifier.notifier)
                           .editIdentityCardBackUrl(url);
                     },
-                    title: "Face arrière de votre carte d'identité nationale ou passport valide",
-                    subTitle: "Importer le face avant de votre carte d'identité nationale ou passport valide",
+                    title: AppLocalizations.of(context)!.idCardBackFace,
+                    subTitle: AppLocalizations.of(context)!.importIdCardBackFace,
                   ),
 
                   DriverAuthImportFilesWidget(

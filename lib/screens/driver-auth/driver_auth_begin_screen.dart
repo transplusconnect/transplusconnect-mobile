@@ -58,12 +58,12 @@ class DriverAuthBeginScreen extends StatelessWidget {
                   SizedBox(height: 15),
 
                   Text(
-                    "Veuillez préparer les informations et documents suivants avant de commencer :",
+                    AppLocalizations.of(context)!.prepareDocuments,
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 16),
-                  Text("- Adresse complète (ligne 1, ligne 2, etc.)",
+                  Text(AppLocalizations.of(context)!.addressDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
                   ),
                   /*Text("- Ville",
@@ -73,42 +73,42 @@ class DriverAuthBeginScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
                   ),*/
                   Text(
-                    "- Numéro SIRET",
+                    AppLocalizations.of(context)!.siretDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Carte d'identité (recto et verso)",
+                    AppLocalizations.of(context)!.identityDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Photo d'identité récente",
+                    AppLocalizations.of(context)!.pictureDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Permis de conduire",
+                    AppLocalizations.of(context)!.drivingLicenseDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Carte grise du véhicule",
+                    AppLocalizations.of(context)!.grayCardDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Attestation RC professionnelle",
+                    AppLocalizations.of(context)!.rcProDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Contrôle technique du véhicule",
+                    AppLocalizations.of(context)!.technicalControlDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),
                   Text(
-                      "- Numéro de compte bancaire (IBAN)",
+                    AppLocalizations.of(context)!.bankAccountDoc,
                     style: TextStyle(fontSize: 15, ), textAlign: TextAlign.left,
 
                   ),

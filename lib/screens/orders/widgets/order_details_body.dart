@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -42,7 +43,6 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
    final _key = GlobalKey<FormBuilderState>();
    int? rating;
    UserTransporterModel? transporterModel;
-
 
   void getDeliveryTime() async{
     setState(() {
@@ -112,29 +112,23 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
 
   }
 
-  void init () async {
+  @override
+  void initState() {
+     //hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
     getDeliveryTime();
+    super.initState();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = AppLocalizations.of(context)!;
     if(widget.order.isReserved ==1 && widget.order.status == "pending"){
       status = DeliveryState.reservation;
     }else{
       status = DeliveryState.values.firstWhere((e)=>e.name == widget.order.status);
     }
-
-
-  }
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-     //hasGiveOpinion = widget.order.reviews.isNotEmpty ? true :false;
-    init();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
-    if (!isDriver && status == DeliveryState.delivered && widget.order.isReviewed==false) {
+    if (!isDriver && status == DeliveryState.delivered && widget.order.isReviewed==false && hasGiveOpinion==false) {
       return SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5.w),
@@ -177,7 +171,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       controller: reviewController,
                       name: 'review-content',
                       validator: FormBuilderValidators.required(
-                        errorText: 'Veuillez ajouter un commentaire à vôtre avis'
+                        errorText: appLocalizations.pleaseAdComment
                       ),
                       decoration: InputDecoration(
                         hintText: appLocalizations.addOpinion,
@@ -193,7 +187,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                   onPressed: () {
                     if(_key.currentState!.validate()){
                       if(rating==null){
-                        Loading.toast(text: "Veuillez noter la commande avant de soumettre votre avis");
+                        Loading.toast(text: appLocalizations.pleaseAdRating);
                       }
                       addReview();
                     }
@@ -422,7 +416,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                           SizedBox(
                             width: 45.w,
                             child: AppText(
-                              'Date de récupération',
+                              appLocalizations.recoveryDate,
                               weight: FontWeight.w400,
                               size: 13,
                               color: AppColors.black300,
@@ -447,7 +441,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                         SizedBox(
                           width: 45.w,
                           child: AppText(
-                            'Heure de récupération',
+                            appLocalizations.pickupTime,
                             weight: FontWeight.w400,
                             size: 13,
                             color: AppColors.black300,
@@ -474,7 +468,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Hauteur:',
+                          appLocalizations.height,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,
@@ -496,7 +490,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Longueur:',
+                          appLocalizations.length,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,
@@ -518,7 +512,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                       SizedBox(
                         width: 45.w,
                         child: AppText(
-                          'Largeur:',
+                          appLocalizations.width,
                           weight: FontWeight.w400,
                           size: 13,
                           color: AppColors.black300,

@@ -75,7 +75,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   Future<void> _getCurrentLocation() async {
 
-    Loading.show("En cours ...");
+    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
     Position? p = await MapService.getCurrentPosition();
 
 
@@ -1080,7 +1080,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           Expanded(
                                             child: Column(
                                               children: [
-                                                AppText("Longueur(cm)"),
+                                                AppText(appLocalizations.lengthInCentimeter),
                                                 SizedBox(height: 3,),
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
@@ -1102,7 +1102,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           Expanded(
                                             child: Column(
                                               children: [
-                                                AppText("Largeur(cm)"),
+                                                AppText(appLocalizations.widthInCentimeter),
                                                 SizedBox(height: 3,),
 
                                                 TextFormField(
@@ -1125,7 +1125,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                           Expanded(
                                             child: Column(
                                               children: [
-                                                AppText("Hauteur(cm)"),
+                                                AppText(appLocalizations.heightInCentimeter),
                                                 SizedBox(height: 3,),
                                                 TextFormField(
                                                   keyboardType: TextInputType.number,
@@ -2070,7 +2070,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               AppText(
-                                "Promotion",
+                                appLocalizations.promotion,
                                 weight: FontWeight.w300,
                                 size: 13,
                                 color: AppColors.black300,
@@ -2104,7 +2104,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                               Image.asset('${AppConstants.IMAGESBASE}badge-check.png'),
                                               SizedBox(width:2.w),
                                               AppText(
-                                                "Code promo valide ",
+                                                appLocalizations.validPromoCode,
                                                 color: Colors.green,)
                                             ],
                                           ):
@@ -2113,7 +2113,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
                                               Image.asset('${AppConstants.IMAGESBASE}circle-x.png'),
                                               SizedBox(width: 2.w,),
                                               AppText(
-                                                "Code promo invalide ",
+                                                appLocalizations.invalidPromoCode,
                                                 color: Colors.redAccent,)
                                             ],
                                           )

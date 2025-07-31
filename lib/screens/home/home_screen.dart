@@ -126,7 +126,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         AppText(
                           addressModel != null
                               ? addressModel!.address
-                              : "En attente de localisation...",
+                              : appLocalizations.awaitingLocation,
                           color: AppColors.orange700,
                           weight: FontWeight.w600,
                           size: 16,
@@ -221,7 +221,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 size: 20,
                               ),
                               AppText(
-                                'Dernières mise à jour il y a 1 min',
+                                appLocalizations.lastUpdate("1min"),
                                 weight: FontWeight.w400,
                                 size: 14,
                               ),
