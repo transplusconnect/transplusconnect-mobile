@@ -76,8 +76,8 @@ class _SuccessfulOrderCreationState extends State<SuccessfulOrderCreation> {
                   ),
                 ],
               ),
-              SizedBox(height: 3.h,),
-              AppText(AppLocalizations.of(context)!.followOrder, weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
+             // SizedBox(height: 3.h,),
+             // AppText(AppLocalizations.of(context)!.followOrder, weight: FontWeight.w600, color: AppColors.orange700, size: 16, decoration: TextDecoration.underline,),
               SizedBox(height: 6.h,),
               AppButton(
                 onPressed: () {

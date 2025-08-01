@@ -110,6 +110,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
               ],
             ),
 
+            SizedBox(height: 10,),
             // Map
             if (!isDriver &&
                 (status != DeliveryState.accepted &&
@@ -145,7 +146,7 @@ class _DeliveryWidgetState extends ConsumerState<DeliveryWidget> {
                 :DeliveryWithdrawalDepositPoints(withdrawalPoint: widget.order.locations[0].departure, depositPoint: widget.order.locations[0].destination,),
 
             // Transporter
-            if (!isDriver && status != DeliveryState.pending)
+            if (!isDriver && status != DeliveryState.pending && status != DeliveryState.reservation)
               DeliveryTransporterWidget(
                 driverName: "${widget.order.transporterUser?.firstName ?? ""} ${widget.order.transporterUser?.lastName ?? ""}",
                 phone: widget.order.transporterUser?.phoneNumber ?? "",
@@ -329,7 +330,7 @@ class DeliveryOnComingTimeEstimation extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
-      child: deliveryState == DeliveryState.accepted || deliveryState == DeliveryState.pending?Column(
+      child: deliveryState == DeliveryState.accepted || deliveryState == DeliveryState.pending || deliveryState == DeliveryState.reservation?Column(
         children: [
 
 

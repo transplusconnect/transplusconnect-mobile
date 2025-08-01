@@ -71,8 +71,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
   void initState() {
     super.initState();
     _getCurrentLocation();
-    Timer.periodic(const Duration(minutes: 3), (timer) {
-      _getCurrentLocation();
+    Timer.periodic(const Duration(minutes: 2), (timer) {
       initScreen();
     });
     initScreen();

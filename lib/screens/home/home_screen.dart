@@ -208,7 +208,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
                     // Deliveries actives
                     Padding(
-                      padding: const EdgeInsets.only(top: 30, bottom: 20),
+                      padding: const EdgeInsets.only(top: 30, bottom: 5),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [

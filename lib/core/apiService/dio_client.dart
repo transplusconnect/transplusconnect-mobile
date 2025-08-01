@@ -14,8 +14,8 @@ class DioClient {
       ) {
     dio
       ..options.baseUrl = baseUrl
-      ..options.connectTimeout = const Duration(seconds: 30)
-      ..options.receiveTimeout = const Duration(seconds: 30)
+      ..options.connectTimeout = const Duration(minutes: 3)
+      ..options.receiveTimeout = const Duration(minutes: 3)
       ..httpClientAdapter
       ..options.headers = {
         'content-type': 'application/json',
