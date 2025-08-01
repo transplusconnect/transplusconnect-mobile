@@ -87,7 +87,7 @@ class NotificationService {
     } else{
       token = await FirebaseMessaging.instance.getAPNSToken();
     }
-    return token!;
+    return token;
   }
 
   void display(RemoteMessage message) async {
