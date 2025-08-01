@@ -200,7 +200,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           icon: Assets.svgs.pack,
                           title: appLocalizations.followWare,
                           onTap: (){
-                            logd(GetStorage().read(AppConstants.ACCESSTOKEN));
+                            ref.read(pageStateProvider.notifier).state = 1;
                           }
                         ),
                       ],
@@ -244,7 +244,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     SizedBox(
                       height: 50.h,
                       width: 100.w,
-                      child:DeliveriesActivesTempPage() ,
+                      child:DeliveriesActivesTempPage(onMainPage: true,) ,
                     ),
 
 

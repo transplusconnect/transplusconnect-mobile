@@ -75,7 +75,6 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
 
   Future<void> _getCurrentLocation() async {
 
-    Loading.show(AppLocalizations.of(context)!.loadingInProgress);
     Position? p = await MapService.getCurrentPosition();
 
 
@@ -2348,6 +2347,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
           });
           logd("Error initializing payment sheet: $result");
           // showErrorDialog(context, result);
+          if(!mounted) return ;
           Loading.toast(text: AppLocalizations.of(context)!.paymentInitError);
         }
 

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/apiService/parser_result.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/models/order_model.dart';
@@ -14,7 +15,8 @@ import 'package:transplusconnect/screens/home/widgets/delivery_widget.dart';
 import '../../l10n/app_localizations.dart';
 
 class DeliveriesActivesTempPage extends ConsumerStatefulWidget {
-  const DeliveriesActivesTempPage({super.key});
+  final bool onMainPage;
+  const DeliveriesActivesTempPage({super.key, this.onMainPage = false});
 
   @override
   ConsumerState<DeliveriesActivesTempPage> createState() => _DeliveriesActivesTempPageState();
@@ -53,6 +55,7 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
     if(f.data!=null){
       newOrders = orderModelFromJson(jsonEncode(f.data['data']));
       newOrders = newOrders.take(6).toList();
+      if (!mounted) return;
       setState(() {
           orders = newOrders;
       });
@@ -82,7 +85,7 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
+        leading: widget.onMainPage? Container(): IconButton(
           onPressed: () {
             context.go('/');
           },
@@ -90,23 +93,26 @@ class _DeliveriesActivesTempPageState extends ConsumerState<DeliveriesActivesTem
         ),
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                  physics: BouncingScrollPhysics(),
-                  child:_loading?Center(child: CircularProgressIndicator(),):
-                  orders.isEmpty?
-                      Center(child: AppText(AppLocalizations.of(context)!.noOrderAvailable),)
-                      :Column(
-                    children: [
-                      ...orders.map((order)=>DeliveryWidget(order: order))
-                    ],
-                  )
+        child: Padding(
+          padding: widget.onMainPage? EdgeInsets.zero : EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                    physics: BouncingScrollPhysics(),
+                    child:_loading?Center(child: CircularProgressIndicator(),):
+                    orders.isEmpty?
+                        Center(child: AppText(AppLocalizations.of(context)!.noOrderAvailable),)
+                        :Column(
+                      children: [
+                        ...orders.map((order)=>DeliveryWidget(order: order))
+                      ],
+                    )
 
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
