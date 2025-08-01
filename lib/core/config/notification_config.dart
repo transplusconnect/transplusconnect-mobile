@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -80,7 +81,12 @@ class NotificationService {
   }
 
   static getToken() async {
-    String? token = await FirebaseMessaging.instance.getToken();
+    String? token;
+    if(Platform.isAndroid){
+      token = await FirebaseMessaging.instance.getToken();
+    } else{
+      token = await FirebaseMessaging.instance.getAPNSToken();
+    }
     return token!;
   }
 
