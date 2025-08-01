@@ -69,56 +69,62 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   googleAuthentication () async {
 
-    final user = ref.read(userController);
-    FetchData f = await user.signInWithGoogle();
+    try{
+      final user = ref.read(userController);
+      FetchData f = await user.signInWithGoogle();
 
-    if(f.data !=null){
-      String? idToken = await f.data.user!.getIdToken();
-      if(context.mounted && idToken != null){
-        Loading.show();
-        FetchData fSocialRegister =  await ref.read(userController).socialRegister(idToken);
-        Loading.dismiss();
-        if(fSocialRegister.data!=null){
-          StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, fSocialRegister.data["access_token"]);
-          StorageManager.saveStringValue(AppConstants.USERID, fSocialRegister.data["user"]["id"]);
-          UserModel userModel = UserModel.fromJson(fSocialRegister.data['user']);
+      if(f.data !=null){
+        String? idToken = await f.data.user!.getIdToken();
+        if(context.mounted && idToken != null){
+          Loading.show();
+          FetchData fSocialRegister =  await ref.read(userController).socialRegister(idToken);
+          Loading.dismiss();
+          if(fSocialRegister.data!=null){
+            StorageManager.saveStringValue(AppConstants.ACCESSTOKEN, fSocialRegister.data["access_token"]);
+            StorageManager.saveStringValue(AppConstants.USERID, fSocialRegister.data["user"]["id"]);
+            UserModel userModel = UserModel.fromJson(fSocialRegister.data['user']);
 
 
-          await ref.read(userStateNotifier.notifier).initState(userModel);
-          if (userModel.role == 'Driver') {
-            setState(() {
-              isDriver = true;
-            });
-          }
-
-          if (!mounted) return;
-          Loading.toast(
-            text: AppLocalizations.of(context)!.loggedIn,
-            isSuccess: true,
-          );
-
-          if (isDriver) {
-            if(userModel.isDocumentsSent == 1){
-              context.go(AppRoute.startUpView);
-            }else{
-              context.go(AppRoute.driverAuthBegin, extra: f.data);
+            await ref.read(userStateNotifier.notifier).initState(userModel);
+            if (userModel.role == 'Driver') {
+              setState(() {
+                isDriver = true;
+              });
             }
-          } else {
-            context.go(AppRoute.startUpView);
+
+            if (!mounted) return;
+            Loading.toast(
+              text: AppLocalizations.of(context)!.loggedIn,
+              isSuccess: true,
+            );
+
+            if (isDriver) {
+              if(userModel.isDocumentsSent == 1){
+                context.go(AppRoute.startUpView);
+              }else{
+                context.go(AppRoute.driverAuthBegin, extra: f.data);
+              }
+            } else {
+              context.go(AppRoute.startUpView);
+            }
+          }else if(fSocialRegister.error == "already-used"){
+            Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed);
+          }else{
+            if (!mounted) return;
+            Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
           }
-        }else if(fSocialRegister.error == "already-used"){
-          Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed);
         }else{
           if (!mounted) return;
           Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
         }
+      } else if (f.error == "already-used" ){
+        Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed);
       }else{
-      if (!mounted) return;
         Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
       }
-    } else if (f.error == "already-used" ){
-      Loading.toast(text: AppLocalizations.of(context)!.emailAlreadyUsed;
-    }else{
+    } catch (e) {
+      print("Error during Google authentication: $e");
+      if (!mounted) return;
       Loading.toast(text: AppLocalizations.of(context)!.registerFailed, isAlert: true);
     }
   }
@@ -319,6 +325,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               textCapitalization: TextCapitalization.none,
                               decoration: InputDecoration(
                                 hintText: appLocalizations.password,
+                                errorMaxLines: 3,
                                 suffixIcon: IconButton(
                                   onPressed: () {
                                     setState(() {
