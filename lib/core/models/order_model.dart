@@ -427,7 +427,7 @@ class TransporterOrderUser {
   String firstName;
   String email;
   String role;
-  String phoneNumber;
+  String? phoneNumber;
   int verified;
 
   TransporterOrderUser({
@@ -436,7 +436,7 @@ class TransporterOrderUser {
     required this.firstName,
     required this.email,
     required this.role,
-    required this.phoneNumber,
+     this.phoneNumber,
     required this.verified,
   });
 

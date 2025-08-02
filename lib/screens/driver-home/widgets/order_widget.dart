@@ -140,10 +140,10 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
                         spacing: 10,
                         children: [
                           orderDetail(
-                            title: widget.order.expectedDeliveryDate,
+                            title: widget.order.expectedDeliveryDate?? appLocalizations.notSpecified,
                             image: Assets.svgs.calendar,
                           ),
-                          orderDetail(title: widget.order.expectedDeliveryTime, image: Assets.svgs.time),
+                          orderDetail(title: widget.order.expectedDeliveryTime?? appLocalizations.notSpecified, image: Assets.svgs.time),
                         ],
                       ),
                     ),
