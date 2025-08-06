@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -76,12 +77,16 @@ class NotificationService {
       }
     });
     logd("::::::::::::Permission authorized:::::::::::::::::");
-    await FirebaseMessaging.instance.subscribeToTopic("Armaturae");
   }
 
   static getToken() async {
-    String? token = await FirebaseMessaging.instance.getToken();
-    return token!;
+    String? token;
+    if(Platform.isAndroid){
+      token = await FirebaseMessaging.instance.getToken();
+    } else{
+      token = await FirebaseMessaging.instance.getAPNSToken();
+    }
+    return token;
   }
 
   void display(RemoteMessage message) async {

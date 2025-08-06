@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -339,53 +340,60 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
 
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 20),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Divider(
-                                  color: AppColors.black100,
-                                  height: 0,
-                                  endIndent: 10,
-                                ),
-                              ),
-                              AppText(
-                                appLocalizations.or,
-                                weight: FontWeight.w600,
-                                size: 14,
-                                color: AppColors.black500,
-                              ),
-                              Expanded(
-                                child: Divider(
-                                  color: AppColors.black100,
-                                  height: 0,
-                                  indent: 10,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        AppButton(
-                          onPressed: () {
-                            FocusScope.of(context).unfocus();
-                            googleAuthentication();
-                          },
-                          backgroundColor: AppColors.white50,
-                          borderColor: AppColors.orange700,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                        Visibility(
+                          visible: Platform.isAndroid,
+                          child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(right: 5),
-                                child: Assets.svgs.pack.svg(),
+                                padding: const EdgeInsets.symmetric(vertical: 20),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.black100,
+                                        height: 0,
+                                        endIndent: 10,
+                                      ),
+                                    ),
+                                    AppText(
+                                      appLocalizations.or,
+                                      weight: FontWeight.w600,
+                                      size: 14,
+                                      color: AppColors.black500,
+                                    ),
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.black100,
+                                        height: 0,
+                                        indent: 10,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              AppText(
-                                appLocalizations.continuousWithGoogle,
-                                color: AppColors.orange700,
-                                size: 16,
-                                weight: FontWeight.w600,
+
+                              AppButton(
+                                onPressed: () {
+                                  FocusScope.of(context).unfocus();
+                                  googleAuthentication();
+                                },
+                                backgroundColor: AppColors.white50,
+                                borderColor: AppColors.orange700,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(right: 5),
+                                      child: Assets.svgs.pack.svg(),
+                                    ),
+                                    AppText(
+                                      appLocalizations.continuousWithGoogle,
+                                      color: AppColors.orange700,
+                                      size: 16,
+                                      weight: FontWeight.w600,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),

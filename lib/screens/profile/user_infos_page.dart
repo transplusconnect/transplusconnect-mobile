@@ -42,12 +42,12 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
   final _passwordController = TextEditingController();
   final _passwordConfirmationController = TextEditingController();
 
-  changeUserInfos(Map<String, dynamic> data) async {
+  changeUserInfos(Map<String, dynamic> data,String userId) async {
     setState(() {
       loadingSave = true;
     });
     final user = ref.read(userController);
-    FetchData f = await user.changeUserInfos(data);
+    FetchData f = await user.changeUserInfos(data,userId);
 
     logd(f.error);
     if (f.data != null) {
@@ -341,7 +341,7 @@ class _UserInfosPageState extends ConsumerState<UserInfosPage> {
                         AppButton(
                           onPressed: () {
                             if (userInfosChanged.isNotEmpty) {
-                              changeUserInfos(userInfosChanged);
+                              changeUserInfos(userInfosChanged, userModel.id);
                             }
                           },
                           loading: loadingSave,

@@ -46,7 +46,7 @@ class _DriverOrdersPageState extends ConsumerState<DriverOrdersPage> {
     final appLocalizations = AppLocalizations.of(context)!;
     final currentTransporterOrders = ref.watch(currentTransporterOrdersNotifier);
     final inProgressOrders = currentTransporterOrders.where((element)=>(element.status == 'on_road' || element.status == 'on_delivery'|| element.status=='accepted')).toList();
-    final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1 && element.status == "pending").toList();
+    final reservedOrders = currentTransporterOrders.where((element)=>element.isReserved == 1 && element.status == "accepted").toList();
 
     return DefaultTabController(
       length: 3,

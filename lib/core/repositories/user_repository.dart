@@ -204,13 +204,13 @@ class UserRepository {
     return f;
   }
 
-  Future<FetchData> changeUserInfos(Map<String, dynamic> data) async {
+  Future<FetchData> changeUserInfos(Map<String, dynamic> data, String userId) async {
     FetchData f = FetchData(data: null, error: null);
-    final userId = StorageManager.retrieveStringValue(AppConstants.USERID);
     final token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
 
     try {
       final url = '${ApiRoute.baseAPIUrl}${ApiRoute.users}/$userId';
+      logd(url);
 
       Response response = await ref
           .read(dio)
@@ -229,6 +229,8 @@ class UserRepository {
               },
             ),
           );
+
+      logd(response.data);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         f.data = response.data;
