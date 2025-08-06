@@ -60,6 +60,11 @@ class StorageManager {
     return foodList;
   }
 
+  static retrieveDateTimeValue(String parameterName) {
+    DateTime? value = GetStorage().read(parameterName);
+    return value;
+  }
+
   static deleteValue(String parameterName) async {
     GetStorage().remove(parameterName);
   }
