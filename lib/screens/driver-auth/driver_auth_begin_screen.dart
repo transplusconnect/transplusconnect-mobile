@@ -1,15 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/core/config/app_routes.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
+import 'package:transplusconnect/core/utils/upload_progress_storage.dart';
 import 'package:transplusconnect/core/widgets/app_button.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
-class DriverAuthBeginScreen extends StatelessWidget {
+import '../../core/config/providers.dart';
+
+class DriverAuthBeginScreen extends ConsumerStatefulWidget {
   const DriverAuthBeginScreen({super.key});
 
+  @override
+  ConsumerState<DriverAuthBeginScreen> createState() => _DriverAuthBeginScreenState();
+}
+
+class _DriverAuthBeginScreenState extends ConsumerState<DriverAuthBeginScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask((){
+      ref.read(transporterStateNotifier.notifier).loadDocuments();
+    });
+  }
   @override
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;

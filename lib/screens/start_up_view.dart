@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:transplusconnect/core/utils/app_color.dart';
 import 'package:transplusconnect/core/config/providers.dart';
 import 'package:transplusconnect/core/widgets/app_text.dart';
+import 'package:transplusconnect/core/widgets/no_network_widget.dart';
 import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 import 'package:transplusconnect/screens/driver-home/driver_home_screen.dart';
@@ -32,7 +33,7 @@ class _StartUpViewState extends ConsumerState<StartUpView> {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
     int selectedPage = ref.watch(pageStateProvider);
-
+    checkInternetConnection(ref: ref, context: context);
     return Scaffold(
       extendBody: true,
       body: Stack(

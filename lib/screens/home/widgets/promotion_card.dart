@@ -44,6 +44,8 @@ class _PromotionCardState extends State<PromotionCard> {
                     icon: Icon(Icons.copy),
                     onPressed: () async {
                       await Clipboard.setData(ClipboardData(text: widget.promotion.code));
+                      if(!mounted) return;
+                      Loading.toast(text: AppLocalizations.of(context)!.promoCodeCopied , isSuccess: true);
                     },
                   ),
                 ],

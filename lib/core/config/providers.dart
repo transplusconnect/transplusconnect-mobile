@@ -24,8 +24,10 @@ import 'package:transplusconnect/core/repositories/transporter_repository.dart';
 import 'package:transplusconnect/core/repositories/user_repository.dart';
 
 import '../apiService/dio_client.dart';
+import '../controllers/connection_controller.dart';
 import '../controllers/order_controller.dart';
 import '../models/user_model.dart';
+import '../notifiers/connection_notifier.dart';
 import '../notifiers/transporter_assigned_orders.dart';
 import '../notifiers/user_notifier.dart';
 import '../repositories/order_repository.dart';
@@ -52,6 +54,7 @@ final transporterController = Provider((ref) => TransporterController(ref));
 final paymentControllerProvider = Provider((ref) => PaymentController(ref));
 final notificationController = Provider((ref)=>NotificationController(ref));
 final promotionController = Provider((ref)=>PromotionController(ref));
+final connectionController = Provider((ref)=>ConnectionController(ref));
 
 // notifier
 final transporterStateNotifier =
@@ -84,4 +87,8 @@ StateNotifierProvider<PendingOrderNotifier, List<OrderModel>>(
 final currentTransporterOrdersNotifier =
 StateNotifierProvider<TransporterAssignedOrdersStaterNotifier, List<OrderModel>>(
         (ref) => TransporterAssignedOrdersStaterNotifier(ref),
+);
+
+final connectionStateNotifier = StateNotifierProvider<ConnectionNotifier, bool>(
+    (ref)=>ConnectionNotifier(ref: ref),
 );
