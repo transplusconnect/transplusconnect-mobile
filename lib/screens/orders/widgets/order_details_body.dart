@@ -425,7 +425,7 @@ class _OrderDetailsBodyState extends ConsumerState<OrderDetailsBody> {
                           SizedBox(
                             width: 45.w,
                             child: AppText(
-                              widget.order.expectedDeliveryDate,
+                              widget.order.expectedDeliveryDate?? "-",
                               weight: FontWeight.w600,
                               size: 14,
                             ),

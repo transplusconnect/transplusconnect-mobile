@@ -116,7 +116,7 @@ class ProfilePage extends ConsumerWidget {
                                    ),
                                  ),
                                     Positioned(
-                                      bottom: 5,
+                                      bottom: 2,
                                       right: 0,
                                       child: GestureDetector(
                                         onTap: () {
@@ -499,9 +499,10 @@ class ProfilePage extends ConsumerWidget {
         "email": user.email,
         "phone_number": user.phoneNumber,
         "avatar": imageUrl,
-
       };
-      FetchData f = await user_Controller.changeUserInfos(data);
+
+      logd(data);
+      FetchData f = await user_Controller.changeUserInfos(data, user.id);
 
       if (f.data != null) {
         ref.read(userStateNotifier.notifier).getUserInfo();

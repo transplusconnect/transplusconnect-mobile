@@ -121,7 +121,7 @@ class User {
   String firstName;
   String email;
   String role;
-  String phoneNumber;
+  String? phoneNumber;
   int verified;
 
   User({
@@ -130,7 +130,7 @@ class User {
     required this.firstName,
     required this.email,
     required this.role,
-    required this.phoneNumber,
+     this.phoneNumber,
     required this.verified,
   });
 

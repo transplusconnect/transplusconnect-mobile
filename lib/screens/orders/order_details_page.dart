@@ -56,7 +56,8 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     logd(f);
     if (f.data != null) {
       if (!mounted) return;
-      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+       ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      await ref.read(currentTransporterOrdersNotifier.notifier).transporterAssignedOrders();
 
       // update status in tracking order
       await TrackingOrderService().updateStatus(
@@ -83,7 +84,9 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
 
     if (f.data != null) {
       if (!mounted) return;
-      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+       ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      await ref.read(currentTransporterOrdersNotifier.notifier).transporterAssignedOrders();
+
       await TrackingOrderService().updateStatus(
         orderId: widget.order.id,
         newStatus: "on_road",
@@ -107,7 +110,9 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     FetchData f = await order.deliver(pageOrder!.id);
 
     if (f.data != null) {
-      await ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+       ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      await ref.read(currentTransporterOrdersNotifier.notifier).transporterAssignedOrders();
+
       TrackingOrderService().updateStatus(orderId: widget.order.id, newStatus: "delivered");
       if (!mounted) return;
 
@@ -208,6 +213,9 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
           padding: const EdgeInsets.all(4.0),
           child: CircularAppBarBotton(
             onTap: () {
+              if(isDriver){
+                ref.read(currentTransporterOrdersNotifier.notifier).transporterAssignedOrders();
+              }
               context.go('/');
             },
           ),

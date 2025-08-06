@@ -15,30 +15,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get client => 'Client';
 
   @override
-  String get clientRoleMsg =>
-      'Particuliers ou entreprises souhaitant déplacer des marchandises.';
+  String get clientRoleMsg => 'Particuliers ou entreprises souhaitant déplacer des marchandises.';
 
   @override
   String get drivers => 'Conducteurs';
 
   @override
-  String get driverRoleMsg =>
-      'Propriétaires de camions utilitaires (indépendants ou affiliés).';
+  String get driverRoleMsg => 'Propriétaires de camions utilitaires (indépendants ou affiliés).';
 
   @override
   String get beginTitle => 'La garantie pour vos expéditions sans stress';
 
   @override
-  String get beginTitleDriver =>
-      'Choisissez votre livraison et prenez le volant';
+  String get beginTitleDriver => 'Choisissez votre livraison et prenez le volant';
 
   @override
-  String get beginSubTitle =>
-      'Trouvez un utilitaire parfaitement adapté à vos besoins : choisissez votre destination, nous nous occupons du reste';
+  String get beginSubTitle => 'Trouvez un utilitaire parfaitement adapté à vos besoins : choisissez votre destination, nous nous occupons du reste';
 
   @override
-  String get beginSubTitleDriver =>
-      'Choisissez vos courses, roulez quand vous voulez, et gagnez à votre rythme.';
+  String get beginSubTitleDriver => 'Choisissez vos courses, roulez quand vous voulez, et gagnez à votre rythme.';
 
   @override
   String get dragToBegin => 'Glissez pour commencer';
@@ -98,8 +93,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifYourMails => 'Vérifier vos mails';
 
   @override
-  String get codeSend =>
-      'Un code à 05 chiffres vient d\'être envoyé à l\'adresse';
+  String get codeSend => 'Un code à 05 chiffres vient d\'être envoyé à l\'adresse';
 
   @override
   String get codeNotReceive => 'Vous n\'avez pas eu de code ?';
@@ -111,12 +105,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifCode => 'Vérifier le code';
 
   @override
-  String get emailVerifSuccessfully =>
-      'Votre adresse email est vérifié avec succès';
+  String get emailVerifSuccessfully => 'Votre adresse email est vérifié avec succès';
 
   @override
-  String get beginApp =>
-      'Vous pouvez commencer votre expérience avec TransPlusConnect';
+  String get beginApp => 'Vous pouvez commencer votre expérience avec TransPlusConnect';
 
   @override
   String get continuous => 'Continuer';
@@ -137,8 +129,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createAccount => 'Créez-en un !';
 
   @override
-  String get forgetPasswordMsg =>
-      'Entrer votre adresse mail. Nous vous enverrons un code pour vous authentifier';
+  String get forgetPasswordMsg => 'Entrer votre adresse mail. Nous vous enverrons un code pour vous authentifier';
 
   @override
   String get sendMeCode => 'M\'envoyer le code';
@@ -147,8 +138,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get changingPassword => 'Modification de mot de passe';
 
   @override
-  String get changingPasswordMsg =>
-      'Créez un nouveau mot de passe que vous utilisez pour vous connecter';
+  String get changingPasswordMsg => 'Créez un nouveau mot de passe que vous utilisez pour vous connecter';
 
   @override
   String get confirmPassword => 'Confirmer le mot de passe';
@@ -272,12 +262,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacy_policy => 'Politiques de confidentialités';
 
   @override
-  String get authYourAccount =>
-      'Authentifier votre compte conducteur TransPlusConnect';
+  String get authYourAccount => 'Authentifier votre compte conducteur TransPlusConnect';
 
   @override
-  String get authYourAccountMsg =>
-      'Nous avons besoin d’authentifier votre compte pour votre sécurité et celle de nos clients.';
+  String get authYourAccountMsg => 'Nous avons besoin d’authentifier votre compte pour votre sécurité et celle de nos clients.';
 
   @override
   String get beginAuth => 'Commencer l\'authentification';
@@ -289,8 +277,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cniOrPassport => 'Carte nationale d’identité ou passport valide';
 
   @override
-  String get importCniOrPassport =>
-      'Importer votre carte nationale d’identité ou votre passport valide';
+  String get importCniOrPassport => 'Importer votre carte nationale d’identité ou votre passport valide';
 
   @override
   String get importFilesHere => 'Importez vos fichiers ici.';
@@ -302,8 +289,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get photoID => 'Photo d’identité numérique ou photo récente';
 
   @override
-  String get importPhotoID =>
-      'Importer une photo numérique ou une photo récente pour reconnaissance faciale';
+  String get importPhotoID => 'Importer une photo numérique ou une photo récente pour reconnaissance faciale';
 
   @override
   String get next => 'Suivant';
@@ -315,22 +301,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get carCard => 'Carte grise du véhicule';
 
   @override
-  String get importCarCard =>
-      'Importer la carte grise de votre véhicule. Nous vérifierons s’il est adapté aux transports';
+  String get importCarCard => 'Importer la carte grise de votre véhicule. Nous vérifierons s’il est adapté aux transports';
 
   @override
   String get assuranceAndTransport => 'Assurance RC Pro et transport';
 
   @override
-  String get importAssuranceAndTransport =>
-      'Importer votre assurance RC et transport. Pour protection des clients et des marchandises transportées.';
+  String get importAssuranceAndTransport => 'Importer votre assurance RC et transport. Pour protection des clients et des marchandises transportées.';
 
   @override
   String get techControle => 'Contrôle technique à jour';
 
   @override
-  String get importTechControle =>
-      'Importer votre contrôle technique à jour. Pour protection des clients et des marchandises transportées.';
+  String get importTechControle => 'Importer votre contrôle technique à jour. Pour protection des clients et des marchandises transportées.';
 
   @override
   String get docsPro => 'Documents professionnels';
@@ -348,8 +331,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nbSIRET => 'Numéro SIRET';
 
   @override
-  String get importNbSIRET =>
-      'Importer votre numéro SIRET pour la vérification de votre statut d’auto-entrepreneur';
+  String get importNbSIRET => 'Importer votre numéro SIRET pour la vérification de votre statut d’auto-entrepreneur';
 
   @override
   String get enterNbSIRET => 'Entrez votre numéro SIRET';
@@ -358,12 +340,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get infosBank => 'Informations bancaires ?';
 
   @override
-  String get permitBuildMsg =>
-      'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+  String get permitBuildMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
 
   @override
-  String get nbSIRETMsg =>
-      'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
+  String get nbSIRETMsg => 'Afin de pouvoir visualiser les commandes disponibles sur l’application, nous avons besoin d’authentifier votre commande pour votre sécurité et celle de nos clients';
 
   @override
   String get authMyAccount => 'Authentifier mon compte';
@@ -372,15 +352,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get infosInPending => 'Vos informations sont en cours de vérification';
 
   @override
-  String get infosInPendingMsg =>
-      'Nous vous tiendrons informé de son évolution. En attendant, vous pouvez voir les annonces.';
+  String get infosInPendingMsg => 'Nous vous tiendrons informé de son évolution. En attendant, vous pouvez voir les annonces.';
 
   @override
   String get getFiles => 'Parcourir mes fichiers';
 
   @override
-  String get resetPasswordCodeSent =>
-      'Code de réinitialisation envoyé. Vérifiez votre email.';
+  String get resetPasswordCodeSent => 'Code de réinitialisation envoyé. Vérifiez votre email.';
 
   @override
   String get errorOccurred => 'Une erreur s\'est produite, veuillez réessayer';
@@ -392,8 +370,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get changeMade => 'Changement éffectué';
 
   @override
-  String get enterValidPassword =>
-      'Le mot de passe doit contenir au moins six (06) caratères';
+  String get enterValidPassword => 'Le mot de passe doit contenir au moins six (06) caratères';
 
   @override
   String get loggedIn => 'Connexion réussi';
@@ -423,8 +400,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get required => 'Champs requis';
 
   @override
-  String get enterValidPhone =>
-      'Veuillez fournir un numéro de téléphone valide';
+  String get enterValidPhone => 'Veuillez fournir un numéro de téléphone valide';
 
   @override
   String get wrongPassword => 'Mot de passe incorrect';
@@ -498,15 +474,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rib => 'votre IBAN';
 
   @override
-  String get ribMsg =>
-      'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre IBAN';
+  String get ribMsg => 'Afin de pouvoir vous faire des virements bancaires, veuillez bien entrer votre IBAN';
 
   @override
   String get enterRIB => 'Entrer votre IBAN';
 
   @override
-  String get driverAuthSubmitSuccessfully =>
-      'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
+  String get driverAuthSubmitSuccessfully => 'Vos informations pour devenir conducteur ont été soumis avec succès !!!';
 
   @override
   String get makeAsRead => 'Marquer comme lu';
@@ -551,8 +525,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteAccount => 'Suppression de compte';
 
   @override
-  String get deleteAccountMsg =>
-      'Toutes les données seront supprimées permanement.';
+  String get deleteAccountMsg => 'Toutes les données seront supprimées permanement.';
 
   @override
   String get delete => 'Supprimer';
@@ -570,8 +543,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountPending => 'Votre compte est en cours d\'authentification';
 
   @override
-  String get accountPendingMsg =>
-      'Vos informations sont en coursde vérification. Vous recevrez une notification dès que tout est prêt !';
+  String get accountPendingMsg => 'Vos informations sont en coursde vérification. Vous recevrez une notification dès que tout est prêt !';
 
   @override
   String get weekGain => 'Revenus générés cette semaine';
@@ -583,8 +555,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cancel => 'Annuler';
 
   @override
-  String get userInfosChangeSuccessfull =>
-      'Mise à jour de vos informations éffectuée avec succès';
+  String get userInfosChangeSuccessfull => 'Mise à jour de vos informations éffectuée avec succès';
 
   @override
   String get accountNotValidated => 'Votre compte n\'est pas encore validé';
@@ -610,8 +581,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stepFourTitle => 'Récapitulatif de la livraison';
 
   @override
-  String get defineStartEnd =>
-      'Définissez le point de départ et la destination de votre colis';
+  String get defineStartEnd => 'Définissez le point de départ et la destination de votre colis';
 
   @override
   String get currentLocation => 'Ma position actuelle';
@@ -620,8 +590,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chooseDestination => 'Choisir la destination';
 
   @override
-  String get pleaseSelectAddresses =>
-      'Veuillez choisir les adresses de départ et de destination';
+  String get pleaseSelectAddresses => 'Veuillez choisir les adresses de départ et de destination';
 
   @override
   String get distance => 'Distance';
@@ -633,8 +602,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chooseDropoff => 'Choisir la destination';
 
   @override
-  String get chooseBothAddresses =>
-      'Veuillez choisir les adresses de départ et de destination';
+  String get chooseBothAddresses => 'Veuillez choisir les adresses de départ et de destination';
 
   @override
   String get estimatedDistance => 'Distance estimée';
@@ -682,12 +650,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paymentSuccessToast => 'Paiement effectué avec succès';
 
   @override
-  String get paymentInitError =>
-      'Une erreur s\'est produite lors de l\'initialisation du paiement';
+  String get paymentInitError => 'Une erreur s\'est produite lors de l\'initialisation du paiement';
 
   @override
-  String get natureQuestion =>
-      'Quelle est la nature de votre colis ? (plusieurs choix sont possibles)';
+  String get natureQuestion => 'Quelle est la nature de votre colis ? (plusieurs choix sont possibles)';
 
   @override
   String get searchPlaceholder => 'Rechercher';
@@ -711,8 +677,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get imageTooLarge => 'L\'image dépasse 2 Mo';
 
   @override
-  String get reservationDatePastError =>
-      'La date de réservation ne peut pas être dans le passé';
+  String get reservationDatePastError => 'La date de réservation ne peut pas être dans le passé';
 
   @override
   String get categoryLabel => 'Catégorie';
@@ -754,8 +719,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get add => 'Ajouter';
 
   @override
-  String get dimensionsTitle =>
-      'Dimensions approximatives des objets les plus grands-(cm)';
+  String get dimensionsTitle => 'Dimensions approximatives des objets les plus grands-(cm)';
 
   @override
   String get volumeRange => 'Plage du volume';
@@ -770,12 +734,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get estimatedWeight => 'Poids total estimé';
 
   @override
-  String get reservationFieldsMissing =>
-      'Veuillez remplir les champs de réservation';
+  String get reservationFieldsMissing => 'Veuillez remplir les champs de réservation';
 
   @override
-  String get weightAndPhotoRequired =>
-      'Veuillez renseigner le poids et ajouter au moins une photo';
+  String get weightAndPhotoRequired => 'Veuillez renseigner le poids et ajouter au moins une photo';
 
   @override
   String get volumeRequired => 'Veuillez sélectionner le volume du colis';
@@ -790,8 +752,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get descriptionRequired => 'Veuillez fournir la description du colis';
 
   @override
-  String get additionalDescription =>
-      'Entrez toute description additionnelle ou vos instructions de livraison';
+  String get additionalDescription => 'Entrez toute description additionnelle ou vos instructions de livraison';
 
   @override
   String get parcelDetails => 'Détails du colis';
@@ -836,8 +797,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherElementsRequired => 'Spécifiez les autres éléments';
 
   @override
-  String get separateElementsWithComma =>
-      'Séparer les éléments par une virgule';
+  String get separateElementsWithComma => 'Séparer les éléments par une virgule';
 
   @override
   String get natureOfParcel => 'Nature du colis';
@@ -858,8 +818,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get useCamera => 'Utiliser la caméra';
 
   @override
-  String get profileUpdated =>
-      'Votre image de profil a été mis à jour avec succès';
+  String get profileUpdated => 'Votre image de profil a été mis à jour avec succès';
 
   @override
   String get chooseFromGallery => 'Choisir depuis la galerie';
@@ -868,8 +827,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emailAlreadyUsed => 'Mail déja en cours d\'utilisation';
 
   @override
-  String get prepareDocuments =>
-      'Veuillez préparer les informations et documents suivants avant de commencer :';
+  String get prepareDocuments => 'Veuillez préparer les informations et documents suivants avant de commencer :';
 
   @override
   String get addressDoc => '- Adresse complète (ligne 1, ligne 2, etc.)';
@@ -899,20 +857,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankAccountDoc => '- Numéro de compte bancaire (IBAN)';
 
   @override
-  String get idCardFrontFace =>
-      'Face avant de votre carte d\'identité nationale ou passport valide';
+  String get idCardFrontFace => 'Face avant de votre carte d\'identité nationale ou passport valide';
 
   @override
-  String get importIdCardFrontFace =>
-      'Importer le face avant de votre carte d\'identité nationale ou passport valide';
+  String get importIdCardFrontFace => 'Importer le face avant de votre carte d\'identité nationale ou passport valide';
 
   @override
-  String get idCardBackFace =>
-      'Face arrière de votre carte d\'identité nationale ou passport valide';
+  String get idCardBackFace => 'Face arrière de votre carte d\'identité nationale ou passport valide';
 
   @override
-  String get importIdCardBackFace =>
-      'Importer le face avant de votre carte d\'identité nationale ou passport valide';
+  String get importIdCardBackFace => 'Importer le face avant de votre carte d\'identité nationale ou passport valide';
 
   @override
   String get carMaxVolume => 'Volume maximal du véhicule';
@@ -921,8 +875,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get selectVolume => 'Sélectionnez le volume';
 
   @override
-  String get chooseVolume =>
-      'Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.';
+  String get chooseVolume => 'Indiquez la capacité maximale de votre véhicule pour le transport afin de filtrer les commandes adaptées.';
 
   @override
   String get birthday => 'Date de naissance';
@@ -955,12 +908,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addressLine2 => 'Adresse - Ligne 2';
 
   @override
-  String get completeAddress =>
-      'Complément d’adresse (Bâtiment, Appartement, etc.)';
+  String get completeAddress => 'Complément d’adresse (Bâtiment, Appartement, etc.)';
 
   @override
-  String get stripeConditions =>
-      'Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ';
+  String get stripeConditions => 'Pour activer votre compte et recevoir des paiements, vous devez lire et accepter les Conditions Générales d’Utilisation de Stripe, ';
 
   @override
   String get acceptTOS => 'J’ai lu et j’accepte les ';
@@ -1004,8 +955,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderCreatedSuccessfully => 'Commande crée avec succès';
 
   @override
-  String get orderProcessed =>
-      'Votre commande a été traitée avec succès. Un conducteur récupérera votre commande dans les plus brefs délais';
+  String get orderProcessed => 'Votre commande a été traitée avec succès. Un conducteur récupérera votre commande dans les plus brefs délais';
 
   @override
   String get deliveryId => 'Identifiant de livraison';
@@ -1038,8 +988,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pleaseAdComment => 'Veuillez ajouter un commentaire à vôtre avis';
 
   @override
-  String get pleaseAdRating =>
-      'Veuillez noter la commande avant de soumettre votre avis';
+  String get pleaseAdRating => 'Veuillez noter la commande avant de soumettre votre avis';
 
   @override
   String get accountDeletedSuccessfully => 'Compte supprimé avec succès';
@@ -1048,13 +997,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get changePassword => 'Changement de mot de passe';
 
   @override
-  String get wantToChangePassword =>
-      'Voulez vous vraiement changer vôtre mot de passe';
+  String get wantToChangePassword => 'Voulez vous vraiement changer vôtre mot de passe';
 
   @override
   String get accountDeletion => 'Suppression de compte';
 
   @override
-  String get wantToDeleteAccount =>
-      'Voulez-vous vraiment supprimer votre compte: cette action est irréversible';
+  String get wantToDeleteAccount => 'Voulez-vous vraiment supprimer votre compte: cette action est irréversible';
 }

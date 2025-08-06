@@ -77,7 +77,6 @@ class NotificationService {
       }
     });
     logd("::::::::::::Permission authorized:::::::::::::::::");
-    await FirebaseMessaging.instance.subscribeToTopic("Armaturae");
   }
 
   static getToken() async {

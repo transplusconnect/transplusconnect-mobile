@@ -72,9 +72,9 @@ class UserController {
     return result;
   }
 
-  Future<FetchData> changeUserInfos(Map<String, dynamic> data) async{
+  Future<FetchData> changeUserInfos(Map<String, dynamic> data, String userId) async{
     FetchData result = FetchData(data: null, error: "");
-    result = await ref.read(userRepository).changeUserInfos(data);
+    result = await ref.read(userRepository).changeUserInfos(data, userId);
 
     return result;
   }

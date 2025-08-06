@@ -33,7 +33,7 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
 
 
 
-  void acceptOrder () async {
+  void acceptOrder (String transporterId) async {
     setState(() {
       _loading_accept_order = true;
     });
@@ -51,11 +51,13 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
       // create order on cloud firestore
       TrackingOrderService().createTrackingOrder(
           orderId: widget.order.id,
-          transporterId:widget.order.transporterId,
+          transporterId:transporterId,
           departure: GeoPoint(double.parse(widget.order.locations[0].departureLatitude), double.parse(widget.order.locations[0].departureLongitude)),
           destination: GeoPoint(double.parse(widget.order.locations[0].destinationLatitude), double.parse(widget.order.locations[0].destinationLongitude))
       );
       ref.read(pendingOrderStateNotifierProvider.notifier).getPendingOrders();
+      // get user transporter orders
+      ref.read(userTransPorterStaterNotifier.notifier).getUserTransporter();
 
     }else{
       if (!mounted) return;
@@ -140,10 +142,10 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
                         spacing: 10,
                         children: [
                           orderDetail(
-                            title: widget.order.expectedDeliveryDate,
+                            title: widget.order.expectedDeliveryDate?? appLocalizations.notSpecified,
                             image: Assets.svgs.calendar,
                           ),
-                          orderDetail(title: widget.order.expectedDeliveryTime, image: Assets.svgs.time),
+                          orderDetail(title: widget.order.expectedDeliveryTime?? appLocalizations.notSpecified, image: Assets.svgs.time),
                         ],
                       ),
                     ),
@@ -172,11 +174,11 @@ class _OrderWidgetState extends ConsumerState<OrderWidget> {
             ),
           ):SizedBox(),
 
-          myOrderState == OrderState.pending?AppButton(
+          myOrderState == OrderState.pending || myOrderState == OrderState.reservation?AppButton(
             loading: _loading_accept_order,
             onPressed: () {
               if(userTransporter.isAccountValidated != null && userTransporter.isAccountValidated == 1){
-                acceptOrder();
+                acceptOrder(userTransporter.id);
               }else{
                 Loading.toast(text: appLocalizations.accountNotValidated, isAlert: true, isSuccess: false);
               }

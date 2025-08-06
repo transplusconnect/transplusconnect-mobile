@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -91,50 +92,70 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   googleAuthentication() async {
-    final user = ref.read(userController);
-    FetchData f = await user.signInWithGoogle();
-    if (f.data != null) {
-      String? idToken = await f.data.user!.getIdToken();
-      if (context.mounted && idToken != null) {
-        Loading.show();
-        FetchData fSocialLogin = await ref
-            .read(userController)
-            .socialLogin(idToken);
-        Loading.dismiss();
-        if (fSocialLogin.data != null) {
-          UserModel userModel = UserModel.fromJson(fSocialLogin.data['user']);
-          StorageManager.saveStringValue(
-            AppConstants.ACCESSTOKEN,
-            fSocialLogin.data['access_token'],
-          );
+    try {
+      final user = ref.read(userController);
+      FetchData f = await user.signInWithGoogle();
+      if (f.data != null) {
+        String? idToken = await f.data.user!.getIdToken();
+        if (context.mounted && idToken != null) {
+          Loading.show();
+          FetchData fSocialLogin = await ref
+              .read(userController)
+              .socialLogin(idToken);
+          Loading.dismiss();
+          if (fSocialLogin.data != null) {
+            StorageManager.saveStringValue(
+              AppConstants.ACCESSTOKEN,
+              fSocialLogin.data['access_token'],
+            );
 
-          StorageManager.saveStringValue(AppConstants.USERID, userModel.id);
-          await ref.read(userStateNotifier.notifier).initState(userModel);
-          if (userModel.role == 'Driver') {
-            setState(() {
-              isDriver = true;
-            });
-          }else{
-            setState(() {
-              isDriver = false;
-            });
-          }
+            final f2 = await user.getUserInfo();
 
-          if (!mounted) return;
-          Loading.toast(
-            text: AppLocalizations.of(context)!.loggedIn,
-            isSuccess: true,
-          );
+            if(f2.data !=null){
+              UserModel userModel = UserModel.fromJson(f2.data['data']?[0] ?? f2.data);
+              ref.read(userStateNotifier.notifier).initState(userModel);
 
-          if (isDriver) {
-            if(userModel.isDocumentsSent == 1){
-              context.go(AppRoute.driverHomeScreen);
-            }else{
-              context.go(AppRoute.driverAuthBegin, extra: f.data);
+              if (fSocialLogin.data["user"]["role"] == 'Driver') {
+                setState(() {
+                  isDriver = true;
+                });
+              }else{
+                setState(() {
+                  isDriver = false;
+                });
+              }
 
+              if (!mounted) return;
+              Loading.toast(
+                text: AppLocalizations.of(context)!.loggedIn,
+                isSuccess: true,
+              );
+              if (isDriver) {
+                if(userModel.isDocumentsSent == 1){
+                  context.go(AppRoute.driverHomeScreen);
+                }else{
+                  context.go(AppRoute.driverAuthBegin, extra: f.data);
+
+                }
+              } else {
+                context.go(AppRoute.startUpView);
+              }
+            } else {
+              if (!mounted) return;
+
+              Loading.toast(
+                text: AppLocalizations.of(context)!.connectionFailed,
+                isAlert: true,
+              );
             }
+
           } else {
-            context.go(AppRoute.startUpView);
+            if (!mounted) return;
+
+            Loading.toast(
+              text: AppLocalizations.of(context)!.connectionFailed,
+              isAlert: true,
+            );
           }
         } else {
           if (!mounted) return;
@@ -152,13 +173,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           isAlert: true,
         );
       }
-    } else {
-      if (!mounted) return;
+    } on Exception catch (e) {
+      logd('Google authentication error: $e');
 
-      Loading.toast(
-        text: AppLocalizations.of(context)!.connectionFailed,
-        isAlert: true,
-      );
+    } catch (e) {
+      logd('Unexpected error during Google authentication: $e');
+
     }
   }
 
@@ -320,53 +340,60 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
 
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 20),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Divider(
-                                  color: AppColors.black100,
-                                  height: 0,
-                                  endIndent: 10,
-                                ),
-                              ),
-                              AppText(
-                                appLocalizations.or,
-                                weight: FontWeight.w600,
-                                size: 14,
-                                color: AppColors.black500,
-                              ),
-                              Expanded(
-                                child: Divider(
-                                  color: AppColors.black100,
-                                  height: 0,
-                                  indent: 10,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        AppButton(
-                          onPressed: () {
-                            FocusScope.of(context).unfocus();
-                            googleAuthentication();
-                          },
-                          backgroundColor: AppColors.white50,
-                          borderColor: AppColors.orange700,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                        Visibility(
+                          visible: Platform.isAndroid,
+                          child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(right: 5),
-                                child: Assets.svgs.pack.svg(),
+                                padding: const EdgeInsets.symmetric(vertical: 20),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.black100,
+                                        height: 0,
+                                        endIndent: 10,
+                                      ),
+                                    ),
+                                    AppText(
+                                      appLocalizations.or,
+                                      weight: FontWeight.w600,
+                                      size: 14,
+                                      color: AppColors.black500,
+                                    ),
+                                    Expanded(
+                                      child: Divider(
+                                        color: AppColors.black100,
+                                        height: 0,
+                                        indent: 10,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              AppText(
-                                appLocalizations.continuousWithGoogle,
-                                color: AppColors.orange700,
-                                size: 16,
-                                weight: FontWeight.w600,
+
+                              AppButton(
+                                onPressed: () {
+                                  FocusScope.of(context).unfocus();
+                                  googleAuthentication();
+                                },
+                                backgroundColor: AppColors.white50,
+                                borderColor: AppColors.orange700,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(right: 5),
+                                      child: Assets.svgs.pack.svg(),
+                                    ),
+                                    AppText(
+                                      appLocalizations.continuousWithGoogle,
+                                      color: AppColors.orange700,
+                                      size: 16,
+                                      weight: FontWeight.w600,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
