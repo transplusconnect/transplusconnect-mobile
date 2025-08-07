@@ -334,5 +334,6 @@
     "changePassword": "Changement de mot de passe",
     "wantToChangePassword": "Voulez vous vraiement changer vôtre mot de passe",
     "accountDeletion": "Suppression de compte",
-    "wantToDeleteAccount": "Voulez-vous vraiment supprimer votre compte: cette action est irréversible"
+    "wantToDeleteAccount": "Voulez-vous vraiment supprimer votre compte: cette action est irréversible",
+    "promoCodeCopied": "Code de promotion copié"
 }

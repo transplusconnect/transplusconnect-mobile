@@ -55,7 +55,10 @@ class _DriverAuthImportFilesWidgetState
   }
 
   Future<void> uploadFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['jpg','jpeg','png','pdf']
+    );
     if (result == null || result.files.single.path == null) return;
 
     setState(() {

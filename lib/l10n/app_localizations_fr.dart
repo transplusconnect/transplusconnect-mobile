@@ -1004,4 +1004,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wantToDeleteAccount => 'Voulez-vous vraiment supprimer votre compte: cette action est irréversible';
+
+  @override
+  String get promoCodeCopied => 'Code de promotion copié';
 }

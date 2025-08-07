@@ -2066,6 +2066,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voulez-vous vraiment supprimer votre compte: cette action est irréversible'**
   String get wantToDeleteAccount;
+
+  /// No description provided for @promoCodeCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de promotion copié'**
+  String get promoCodeCopied;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
