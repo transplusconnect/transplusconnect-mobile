@@ -225,7 +225,7 @@ class OrderRepository {
     return f;
   }
 
-  Future<FetchData> setOnRoad (String id) async {
+  Future<FetchData> setOnRoad (String id, int travelDuration) async {
     FetchData f = FetchData(data: null, error: null);
     String? token = StorageManager.retrieveStringValue(AppConstants.ACCESSTOKEN);
     try{
@@ -233,6 +233,9 @@ class OrderRepository {
 
       Response response =  await ref.read(dio).patch(
         url,
+        data:{
+          "travel_duration": travelDuration
+        },
         options: Options(
             headers: {
               "accept":"application/json",
