@@ -33,7 +33,6 @@ class _StartUpViewState extends ConsumerState<StartUpView> {
   Widget build(BuildContext context) {
     final appLocalizations = AppLocalizations.of(context)!;
     int selectedPage = ref.watch(pageStateProvider);
-    checkInternetConnection(ref: ref, context: context);
     return Scaffold(
       extendBody: true,
       body: Stack(

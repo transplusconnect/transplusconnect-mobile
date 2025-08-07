@@ -54,7 +54,6 @@ final transporterController = Provider((ref) => TransporterController(ref));
 final paymentControllerProvider = Provider((ref) => PaymentController(ref));
 final notificationController = Provider((ref)=>NotificationController(ref));
 final promotionController = Provider((ref)=>PromotionController(ref));
-final connectionController = Provider((ref)=>ConnectionController(ref));
 
 // notifier
 final transporterStateNotifier =
@@ -87,8 +86,4 @@ StateNotifierProvider<PendingOrderNotifier, List<OrderModel>>(
 final currentTransporterOrdersNotifier =
 StateNotifierProvider<TransporterAssignedOrdersStaterNotifier, List<OrderModel>>(
         (ref) => TransporterAssignedOrdersStaterNotifier(ref),
-);
-
-final connectionStateNotifier = StateNotifierProvider<ConnectionNotifier, bool>(
-    (ref)=>ConnectionNotifier(ref: ref),
 );
