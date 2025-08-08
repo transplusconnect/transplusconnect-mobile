@@ -47,12 +47,35 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
   Set<Polyline> _polylines = {};
   String duration = "";
   GoogleMapController? _mapController;
+  AddressModel? currentLocation;
 
   Timer? _trackingTimer;
 
+  Future<void> _getCurrentLocation() async {
+
+    Position? p = await MapService.getCurrentPosition();
+    if(p!=null){
+      List<Placemark> placeMark = await placemarkFromCoordinates(p.latitude, p.longitude);
+      String placeInfo = "${placeMark[0].name} ${placeMark[0].locality} ${placeMark[0].subLocality} ${placeMark[0].street}";
+      currentLocation = AddressModel(address: placeInfo, lat: p.latitude, lng: p.longitude,placeId: null);
+    }
+
+    Loading.dismiss();
+  }
+
+  Future<int> getTravelDurationEstimate() async{
+    final packageLocation = AddressModel(address: pageOrder!.locations[0].departure, lat: double.parse(pageOrder!.locations[0].departureLatitude), lng: double.parse(pageOrder!.locations[0].departureLongitude) );
+    final road = await MapService.drawRoad(currentLocation!, packageLocation);
+    if(road!=null){
+      return road["durationInSecond"];
+    }else{
+      return 0;
+    }
+  }
+
   void setOnRoad () async {
     final order = ref.read(orderControllerProvider);
-    FetchData f = await order.setOnRoad(pageOrder!.id);
+    FetchData f = await order.setOnRoad(pageOrder!.id, await getTravelDurationEstimate());
     logd(f);
     if (f.data != null) {
       if (!mounted) return;
@@ -182,6 +205,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
       pageOrder = widget.order;
     });
     mapInit();
+    _getCurrentLocation();
     _timer = Timer.periodic(Duration(seconds: 10), (timer) {
       updateOrderData();
     });

@@ -2287,6 +2287,8 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       "estimated_price": createOrder.price.toString(),
       "estimated_distance": createOrder.distance.toString(),
       "is_reserved": isReservation,
+      "reservation_date":isReservation ? _reservationDateController.text:null,
+      "reservation_time":isReservation ? _reservationTimeController.text:null,
       "expected_delivery_date": "2025-04-17",
       "expected_delivery_time": "14:00",
       "floor_number": createOrder.nbrEtage,
@@ -2979,7 +2981,7 @@ class _CreateOrderState extends ConsumerState<CreateOrder> {
       }else{
         setState(() {
           reservationDate = picked;
-          _reservationDateController.text = "${picked.day}/${picked.month}/${picked.year}";
+          _reservationDateController.text = "${picked.year}-${picked.month}-${picked.day}";
         });
       }
     }
