@@ -1,20 +1,34 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sizer/sizer.dart';
 import 'package:transplusconnect/gen/fonts.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
-
+import 'firebase_options.dart';
 import 'core/config/router_config.dart';
 import 'core/utils/app_color.dart';
 
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await GetStorage.init();
+  await dotenv.load(fileName: ".env");
+  Stripe.publishableKey = '${dotenv.env['STRIPE_KEY']}';
+  Stripe.merchantIdentifier = 'merchant.com.transplusconnect';
 
+  await Stripe.instance.applySettings();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(ProviderScope(overrides: [], child: const MyApp()));
 }
 
@@ -57,7 +71,7 @@ class MyApp extends ConsumerWidget {
             useMaterial3: true,
           ),
           routerConfig: myGoRouter,
-          builder: FToastBuilder(),
+          builder: EasyLoading.init(),
         );
       },
     );

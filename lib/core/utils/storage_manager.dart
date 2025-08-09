@@ -26,9 +26,9 @@ class StorageManager {
     GetStorage().write(parameterName, value);
   }
 
-  static String retrieveStringValue(String parameterName) {
+  static String? retrieveStringValue(String parameterName) {
     String? value = GetStorage().read<String>(parameterName);
-    return value ?? "";
+    return value ;
   }
 
   static saveDynamicValue(String parameterName, dynamic value) {
@@ -58,6 +58,11 @@ class StorageManager {
   static retrieveStringListValue(String parameterName) {
     List<String>? foodList = GetStorage().read(parameterName);
     return foodList;
+  }
+
+  static retrieveDateTimeValue(String parameterName) {
+    DateTime? value = GetStorage().read(parameterName);
+    return value;
   }
 
   static deleteValue(String parameterName) async {

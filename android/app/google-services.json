@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "352639369344",
+    "project_id": "transplusconnect",
+    "storage_bucket": "transplusconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352639369344:android:f75eabffda23de91362665",
+        "android_client_info": {
+          "package_name": "com.transplusconnect.transplusconnect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "352639369344-kmichot2u7vvjlueejfbmb6ge3pjfklt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.transplusconnect.transplusconnect",
+            "certificate_hash": "69241fe29bf53c401d4be425e4a9a3dbd0a0af4f"
+          }
+        },
+        {
+          "client_id": "352639369344-ksnst4cel8cr86uccrt20nf4vnao8i30.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.transplusconnect.transplusconnect",
+            "certificate_hash": "5ba1142274cbb23cd3e457682bade78130bb5915"
+          }
+        },
+        {
+          "client_id": "352639369344-r8dckleogq60van0gvi32p53kr7l4q40.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.transplusconnect.transplusconnect",
+            "certificate_hash": "42cc2c11d6ba96492ece079e6782980d7b7cc6d8"
+          }
+        },
+        {
+          "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC81DSIooVJ-CLwi83JPy34oZEhLi84UlQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "352639369344-t6e1ovr3a0r8ptb9ivegjnspsb6sdft1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "352639369344-94uvcoc3c5i6fsrqdon7skje0ub1fa07.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.transplusconnect.transplusconnect"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

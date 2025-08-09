@@ -9,7 +9,9 @@ import 'package:transplusconnect/gen/assets.gen.dart';
 import 'package:transplusconnect/l10n/app_localizations.dart';
 
 class SlideButton extends StatefulWidget {
-  const SlideButton({super.key});
+  const SlideButton({super.key, this.title, this.onSlideEnd});
+  final String? title;
+  final void Function()? onSlideEnd;
 
   @override
   State<SlideButton> createState() => _SlideButtonState();
@@ -82,7 +84,11 @@ class _SlideButtonState extends State<SlideButton>
   }
 
   void _onSlideComplete() {
-    context.go(AppRoute.register);
+    if (widget.onSlideEnd != null) {
+      widget.onSlideEnd!();
+    } else {
+      context.go(AppRoute.register);
+    }
   }
 
   @override
@@ -100,7 +106,7 @@ class _SlideButtonState extends State<SlideButton>
             width: myWidth - _position,
             height: 75,
             decoration: BoxDecoration(
-              color: AppColors.black400,
+              color: AppColors.black100,
               borderRadius: BorderRadius.circular(40),
             ),
             child: CardLoading(
@@ -144,7 +150,7 @@ class _SlideButtonState extends State<SlideButton>
             opacity:
                 1 - (_position / (myWidth - 70)), // Diminue progressivement
             child: AppText(
-              appLocalizations.dragToBegin,
+              widget.title ?? appLocalizations.dragToBegin,
               weight: FontWeight.w600,
               size: 14,
               color: AppColors.white100,
